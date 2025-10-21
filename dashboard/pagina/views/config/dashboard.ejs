@@ -1,0 +1,55 @@
+<%- include("../partials/header", { bot, user, path, title: "Seleccionar Servidor" }) %>
+  <head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      <link rel="stylesheet" href="/setting.css">
+             <link rel="stylesheet" href="/dash.css">
+  </head>
+         
+
+         <div class="background"> 
+          <h1 id="titulo-2" class="inicio" >Lista de servidores</h1>
+         </div>
+
+<center><div >
+<div>
+<pre><a>Selecciona un servidor para configurar el bot,
+estas configuraciones pueden llegar a ser extensas o cortas, puedes personalizar el bot totalmente a tu gusto
+para más información usa el comando</a><code style="color:#151e3f"> /help</code></pre>
+ 
+</div>
+</div></center>
+  
+    <br>
+
+<div class="Container">
+  <% user.guilds.forEach(guild => {
+      const permsOnGuild = new perms(guild.permissions);
+      if(!permsOnGuild.has("MANAGE_GUILD")) return;
+  %>
+<div class="menu"> 
+   <!--  <div class="info"><a onclick="window.location.href='/dashboard/<%- guild.id %>/server'" class="boton"><i style="margin-top:10px;" class="fa fa-book"></i></a> </div> -->
+        <%- guild.icon ? `<img class="IconG" src="https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}" />` : `<img  class="IconG" src="https://cdn.discordapp.com/avatars/${bot.id}/${bot.avatarURL}" />` %>    
+<h1 class="texto3" style=''><hp ><%= guild.name %></hp></h1>
+ 
+        
+        <% if (bot.guilds.cache.get(guild.id)) { %>
+     
+         <button class="button2" id="titulo-2" name="button" tyle="button" onclick="window.location.href='/dashboard/<%- guild.id %>/webplayer'">Configurar</button>
+
+
+        <% } else { %>
+
+         <!--- <a href="<%= `https://discord.com/oauth2/authorize?client_id=739231660721045524&scope=bot&guild_id=${guild.id}&redirect_uri=https%3A//kazutobot.ml/invitado&permissions=1642824461566&response_type=code&scope=bot%20applications.commands&prompt=none`  %>" class="btn draw-border">Invitar Bot</a> -->
+          <button class="button" id="titulo-2" name="button" tyle="button" onclick="window.open('<%= `https://discord.com/oauth2/authorize?client_id=739231660721045524&scope=bot&guild_id=${guild.id}&redirect_uri=https%3A//kazutobot.ml/invitado&permissions=1642824461566&response_type=code&scope=bot%20applications.commands&prompt=none`  %>','_blank')" >Añadir</button>
+        
+        <% } %>
+
+    </div>
+  <%
+      });
+  %>
+    <div style="margin-top:2%">
+ 
+</div>
+</div>
+

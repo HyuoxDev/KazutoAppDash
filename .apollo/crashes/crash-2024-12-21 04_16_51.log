@@ -1,0 +1,100 @@
+at fileLoader (/home/container/node_modules/ejs/lib/ejs.js:293:18)
+    at handleCache (/home/container/node_modules/ejs/lib/ejs.js:233:16)
+    at includeFile (/home/container/node_modules/ejs/lib/ejs.js:323:10)
+    at include (/home/container/node_modules/ejs/lib/ejs.js:701:16)
+    at eval ("/home/container/dashboard/pagina/views/config/dashboard.ejs":10:17)
+    at dashboard (/home/container/node_modules/ejs/lib/ejs.js:703:17)
+    at tryHandleCache (/home/container/node_modules/ejs/lib/ejs.js:274:36)
+    at View.exports.renderFile [as engine] (/home/container/node_modules/ejs/lib/ejs.js:491:10)
+[33m29[39m
+[33m29[39m
+[33m29[39m
+[33m29[39m
+[33m29[39m
+[33m29[39m
+[33m29[39m
+ReferenceError: /home/container/dashboard/pagina/views/inicio.ejs:13
+    11|     <meta name="keywords" content="unNameDevWeb, unName, unNameDev, Kazuto Bot">
+    12|     <script src="https://kit.fontawesome.com/884ab2fe9d.js" crossorigin="anonymous"></script>
+ >> 13|     <title>Kazuto ↾ <%= title %></title>
+    14|     <link rel="icon" href="/files/kazutoicon.png">
+    15|     <style>
+    16|         :root {
+
+title is not defined
+    at eval ("/home/container/dashboard/pagina/views/inicio.ejs":12:26)
+    at inicio (/home/container/node_modules/ejs/lib/ejs.js:703:17)
+    at tryHandleCache (/home/container/node_modules/ejs/lib/ejs.js:274:36)
+    at View.exports.renderFile [as engine] (/home/container/node_modules/ejs/lib/ejs.js:491:10)
+    at View.render (/home/container/node_modules/express/lib/view.js:135:8)
+    at tryRender (/home/container/node_modules/express/lib/application.js:657:10)
+    at Function.render (/home/container/node_modules/express/lib/application.js:609:3)
+    at ServerResponse.render (/home/container/node_modules/express/lib/response.js:1039:7)
+    at ServerResponse.res.render (/home/container/node_modules/express-flash/lib/express-flash.js:29:16)
+    at renderTemplate (/home/container/dashboard/dashboard.js:104:9)
+ReferenceError: /home/container/dashboard/pagina/views/inicio.ejs:13
+    11|     <meta name="keywords" content="unNameDevWeb, unName, unNameDev, Kazuto Bot">
+    12|     <script src="https://kit.fontawesome.com/884ab2fe9d.js" crossorigin="anonymous"></script>
+ >> 13|     <title>Kazuto ↾ <%= title %></title>
+    14|     <link rel="icon" href="/files/kazutoicon.png">
+    15|     <style>
+    16|         :root {
+
+title is not defined
+    at eval ("/home/container/dashboard/pagina/views/inicio.ejs":12:26)
+    at inicio (/home/container/node_modules/ejs/lib/ejs.js:703:17)
+    at tryHandleCache (/home/container/node_modules/ejs/lib/ejs.js:274:36)
+    at View.exports.renderFile [as engine] (/home/container/node_modules/ejs/lib/ejs.js:491:10)
+    at View.render (/home/container/node_modules/express/lib/view.js:135:8)
+    at tryRender (/home/container/node_modules/express/lib/application.js:657:10)
+    at Function.render (/home/container/node_modules/express/lib/application.js:609:3)
+    at ServerResponse.render (/home/container/node_modules/express/lib/response.js:1039:7)
+    at ServerResponse.res.render (/home/container/node_modules/express-flash/lib/express-flash.js:29:16)
+    at renderTemplate (/home/container/dashboard/dashboard.js:104:9)
+ReferenceError: /home/container/dashboard/pagina/views/inicio.ejs:13
+    11|     <meta name="keywords" content="unNameDevWeb, unName, unNameDev, Kazuto Bot">
+    12|     <script src="https://kit.fontawesome.com/884ab2fe9d.js" crossorigin="anonymous"></script>
+ >> 13|     <title>Kazuto ↾ <%= title %></title>
+    14|     <link rel="icon" href="/files/kazutoicon.png">
+    15|     <style>
+    16|         :root {
+
+title is not defined
+    at eval ("/home/container/dashboard/pagina/views/inicio.ejs":12:26)
+    at inicio (/home/container/node_modules/ejs/lib/ejs.js:703:17)
+    at tryHandleCache (/home/container/node_modules/ejs/lib/ejs.js:274:36)
+    at View.exports.renderFile [as engine] (/home/container/node_modules/ejs/lib/ejs.js:491:10)
+    at View.render (/home/container/node_modules/express/lib/view.js:135:8)
+    at tryRender (/home/container/node_modules/express/lib/application.js:657:10)
+    at Function.render (/home/container/node_modules/express/lib/application.js:609:3)
+    at ServerResponse.render (/home/container/node_modules/express/lib/response.js:1039:7)
+    at ServerResponse.res.render (/home/container/node_modules/express-flash/lib/express-flash.js:29:16)
+    at renderTemplate (/home/container/dashboard/dashboard.js:104:9)
+ReferenceError: /home/container/dashboard/pagina/views/inicio.ejs:13
+    11|     <meta name="keywords" content="unNameDevWeb, unName, unNameDev, Kazuto Bot">
+    12|     <script src="https://kit.fontawesome.com/884ab2fe9d.js" crossorigin="anonymous"></script>
+ >> 13|     <title>Kazuto ↾ <%= title %></title>
+    14|     <link rel="icon" href="/files/kazutoicon.png">
+    15|     <style>
+    16|         :root {
+
+title is not defined
+    at eval ("/home/container/dashboard/pagina/views/inicio.ejs":12:26)
+    at inicio (/home/container/node_modules/ejs/lib/ejs.js:703:17)
+    at tryHandleCache (/home/container/node_modules/ejs/lib/ejs.js:274:36)
+    at View.exports.renderFile [as engine] (/home/container/node_modules/ejs/lib/ejs.js:491:10)
+    at View.render (/home/container/node_modules/express/lib/view.js:135:8)
+    at tryRender (/home/container/node_modules/express/lib/application.js:657:10)
+    at Function.render (/home/container/node_modules/express/lib/application.js:609:3)
+    at ServerResponse.render (/home/container/node_modules/express/lib/response.js:1039:7)
+    at ServerResponse.res.render (/home/container/node_modules/express-flash/lib/express-flash.js:29:16)
+    at renderTemplate (/home/container/dashboard/dashboard.js:104:9)
+[33m29[39m
+/home/container/node_modules/passport/lib/http/request.js:65
+    if (typeof done != 'function') { throw new Error('req#logout requires a callback function'); }
+                                     ^
+
+Error: req#logout requires a callback function
+    at IncomingMessage.req.logout.req.logOut [90m(/home/container/[39mnode_modules/[4mpassport[24m/lib/http/request.js:65:44[90m)[39m
+    at Immediate.<anonymous> [90m(/home/container/[39mdashboard/dashboard.js:146:11[90m)[39m
+[90m    at processImmediate (node:internal/timers:468:21)[39m

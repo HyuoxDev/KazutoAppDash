@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Kelson+Sans:wght@400;700&family=Source+Sans+Pro:wght@400;700&display=swap');
+
+
+.containertos {
+   font-family: 'Kelson Sans', 'Source Sans Pro', sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 5px 5px black;
+  border-radius: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0;
+  color: #ffcc00;
+  animation: rainbow 5s infinite;
+}
+
+@keyframes rainbow {
+  0% { color: #ffcc00; }
+  20% { color: #f5c000; }
+  40% { color: #eba300; }
+  60% { color: #e19000; }
+  80% { color: #d77b00; }
+  100% { color: #cd6700; }
+}
+
+main {
+  margin-bottom: 30px;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 0 0 10px;
+  color: #5865f2;
+}
+
+ul {
+  list-style-type: disc;
+  margin-left: 20px;
+}
+
+
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 20px;
+  height: 20px;
+}
+
+.icon-gold {
+  fill: #d4af37;
+}

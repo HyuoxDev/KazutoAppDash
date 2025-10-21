@@ -1,0 +1,438 @@
+<%- include("partials/header", { bot, user, path, title: "Branding" }) %>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    /* Dark Theme Variables */
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #2C2F33;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --transition-speed: 0.4s;
+    --ease-type: ease-in-out;
+}
+
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #f0f0f0;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 8rem 2rem;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.hero * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Color Sections */
+.color-section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: 3rem;
+    text-align: center;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.color-card {
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all var(--transition-speed) var(--ease-type);
+    border: 1px solid var(--card-border);
+}
+
+.color-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px var(--card-hover-shadow);
+}
+
+.color-preview {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.color-info {
+    padding: 1.5rem;
+    background: var(--surface);
+}
+
+.color-info h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.color-info p {
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* Assets Section */
+.assets-section {
+    padding: 4rem 0;
+}
+
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.asset-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    transition: all var(--transition-speed) var(--ease-type);
+}
+
+.asset-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px var(--card-hover-shadow);
+}
+
+.asset-preview {
+    margin-bottom: 2rem;
+}
+
+.asset-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.download-button {
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-speed) var(--ease-type);
+    font-weight: 500;
+}
+
+.download-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Typography Section */
+.typography-section {
+    padding: 4rem 0;
+}
+
+.type-example {
+    background: var(--surface);
+    padding: 2.5rem;
+    margin-left: 10px;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--card-border);
+    transition: all var(--transition-speed) var(--ease-type);
+}
+
+.type-example:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--card-hover-shadow);
+}
+
+.type-example h1 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.type-example p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .color-grid,
+    .asset-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .type-example {
+        padding: 1.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Kazuto Bot</h1>
+        <p>Queremos dar la mejor experiencia de música de alta calidad de audio para los usuarios.</p>
+    </div>
+
+        <section class="color-section">
+            <h2 class="section-title">Colores del tema oscuro</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-preview" style="background: #5865F2">Primary</div>
+                    <div class="color-info">
+                        <h3>Primary</h3>
+                        <p>#5865F2</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #4752C4">Primary Dark</div>
+                    <div class="color-info">
+                        <h3>Primary Dark</h3>
+                        <p>#4752C4</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #EB459E">Accent</div>
+                    <div class="color-info">
+                        <h3>Accent</h3>
+                        <p>#EB459E</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #57F287">Success</div>
+                    <div class="color-info">
+                        <h3>Success</h3>
+                        <p>#57F287</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #1a1b1e">Background</div>
+                    <div class="color-info">
+                        <h3>Background</h3>
+                        <p>#1a1b1e</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #2a2b30">Surface</div>
+                    <div class="color-info">
+                        <h3>Surface</h3>
+                        <p>#2a2b30</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="color-section">
+            <h2 class="section-title">Colores del tema claro</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-preview" style="background: #5865F2">Primary</div>
+                    <div class="color-info">
+                        <h3>Primary</h3>
+                        <p>#5865F2</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #4752C4">Primary Dark</div>
+                    <div class="color-info">
+                        <h3>Primary Dark</h3>
+                        <p>#4752C4</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #f0f0f0">Secondary</div>
+                    <div class="color-info">
+                        <h3>Secondary</h3>
+                        <p>#f0f0f0</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #ffffff">Background</div>
+                    <div class="color-info">
+                        <h3>Background</h3>
+                        <p>#ffffff</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background: #f5f5f7">Surface</div>
+                    <div class="color-info">
+                        <h3>Surface</h3>
+                        <p>#f5f5f7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="assets-section">
+            <h2 class="section-title">Brand Assets</h2>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <div class="asset-preview">
+                        <div style="width: 150px; height: 150px; background: var(--gradient-primary); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;"><img src="/files/logo.png"></div>
+                    </div>
+                    <a href="#" class="download-button">
+                        <i class="fas fa-download"></i> Download Logo
+                    </a>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-preview">
+                        <div style="width: 150px; height: 150px; background: var(--gradient-secondary); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white;"><img src="/files/kazutoicon.png"></div>
+                    </div>
+                    <a href="#" class="download-button">
+                        <i class="fas fa-download"></i> Download Avatar
+                    </a>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-preview">
+                        <div style="height: 100px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;"><img src="/files/banner.png"></div>
+                    </div>
+                    <a href="#" class="download-button">
+                        <i class="fas fa-download"></i> Download Banner
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="typography-section">
+            <h2 class="section-title">Typography</h2>
+            <div class="type-example">
+                <h1 style="font-weight: 800;">Display Heading</h1>
+                <p>Font: Inter Black / 40px</p>
+            </div>
+            <div class="type-example">
+                <h2 style="font-size: 2rem; font-weight: 700;">Heading</h2>
+                <p>Font: Inter Bold / 32px</p>
+            </div>
+            <div class="type-example">
+                <p style="font-size: 1rem;">Body Text</p>
+                <p>Font: Inter Regular / 16px</p>
+            </div>
+        </section>
+    </div>

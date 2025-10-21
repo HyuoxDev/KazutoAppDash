@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee&display=swap');
+ *{
+  font-family: 'Poppins', sans-serif;
+}
+#titulo-2{
+    font-family: 'Bungee';
+}
+.card__image2 {
+  height: 160px;
+  width: 160px;
+  border-radius: 50%;
+  border: 5px solid #272133;
+  margin-top: 50px;
+  box-shadow: 0 10px 50px rgba(235, 25, 110, 1);
+}
+
+.con{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide-content{
+  margin: 0 40px;
+}
+.card{
+  width: 280px;
+  border-radius: 25px;
+  background-color: #272133;
+  border: 3px solid black;
+}
+.image-content,
+.card-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 14px;
+}
+.image-content{
+  position: relative;
+  row-gap: 5px;
+}
+.buttondone:hover{
+  background: #47df69;
+}
+.buttondone {
+   padding: 10px 24px;
+ border-radius: 5px;
+ outline: none;
+ border: none;
+ font-size: 15px;
+ color: #fff;
+   font-family: 'Bungee';
+  
+ cursor: pointer;
+    background-color: #20ce48;
+}
+.overlay{
+  position: absolute;
+  left: 0;
+  top: 5px;
+  height: 100%;
+  width: 100%;
+  background: #ececf6;
+  border-radius: 25px;
+}
+
+.card-image {
+  position: relative;
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  background: #333838;
+  padding: 3px;
+}
+.card-image .card-img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid black;
+}
+.name{
+  font-size: 18px;
+  font-weight: 500;
+  color:white;
+}
+.description{
+  font-size: 14px;
+  color: #707070;
+  text-align: center;
+}
+.button{
+  border: none;
+  font-size: 14px;
+   font-family: 'Bungee';
+  color: #fff;
+  padding: 8px 16px;
+  background-color: #3d3d3d;
+  border-radius: 6px;
+  margin: 14px;
+  cursos: pointer;
+  transition: all 03.s ease;
+}
+
+.button:hover{
+  background: #726d61;
+}
+.button-info{
+  border: none;
+  font-size: 14px;
+   font-family: 'Bungee';
+  color: #333;
+  padding: 8px 16px;
+  background-color: #f1dfa2;
+  border-radius: 6px;
+  margin: 14px;
+  cursos: pointer;
+  transition: all 03.s ease;
+}
+.button-info:hover{
+  background: #fcf586;
+}
+.InputField{
+    padding: 14px 16px;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: #fff;
+  background-color: #272727;
+  border-radius: 5px;
+border: 1px solid #3f3f3f;
+  outline: none;
+  width: 35%;
+  :focus {
+    outline: 1px solid #ffffff5a;
+  },
+}
+.buttonback {
+   padding: 10px 24px;
+ border-radius: 5px;
+ outline: none;
+ border: none;
+ font-size: 15px;
+ color: #fff;
+ font-family: 'DM Sans';
+ cursor: pointer;
+    background-color: #f13b57;
+}

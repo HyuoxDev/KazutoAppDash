@@ -1,0 +1,1049 @@
+<%- include("partials/header", { bot, title: "Información" }) %>
+
+<head>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<style>
+:root {
+    /* Color System */
+    --team-color-primary: #5865F2;
+    --team-color-primary-light: #7289da;
+    --team-color-primary-dark: #4752C4;
+    --team-color-secondary: #57F287;
+    --team-color-accent: #EB459E;
+    --team-color-gold: #FFD700;
+    --team-color-success: #57F287;
+    --team-color-warning: #faa61a;
+    
+    /* Backgrounds */
+    --team-bg-primary: #0a0b0d;
+    --team-bg-secondary: #16181d;
+    --team-bg-tertiary: #1e2124;
+    --team-bg-elevated: #232428;
+    --team-bg-card: #1a1b1e;
+    
+    /* Text Colors */
+    --team-text-primary: #ffffff;
+    --team-text-secondary: #b9bbbe;
+    --team-text-muted: #72767d;
+    
+    /* Borders & Effects */
+    --team-border-color: rgba(255, 255, 255, 0.05);
+    --team-divider: rgba(255, 255, 255, 0.08);
+    --team-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --team-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --team-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --team-shadow-premium: 0 0 40px rgba(88, 101, 242, 0.3);
+    
+    /* Transitions */
+    --team-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --team-transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --team-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Gradients */
+    --team-gradient-primary: linear-gradient(135deg, var(--team-color-primary), var(--team-color-accent));
+    --team-gradient-secondary: linear-gradient(135deg, var(--team-color-secondary), var(--team-color-primary));
+    --team-gradient-gold: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+[data-theme="light"] {
+    --team-bg-primary: #ffffff;
+    --team-bg-secondary: #f6f6f7;
+    --team-bg-tertiary: #ebedef;
+    --team-bg-elevated: #ffffff;
+    --team-bg-card: #ffffff;
+    --team-text-primary: #060607;
+    --team-text-secondary: #4e5058;
+    --team-text-muted: #80848e;
+    --team-border-color: rgba(0, 0, 0, 0.08);
+    --team-divider: rgba(0, 0, 0, 0.1);
+    --team-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --team-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --team-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--team-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--team-color-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--team-color-primary-dark);
+}
+
+body {
+    background: var(--team-bg-primary);
+    color: var(--team-text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.team-hero {
+    position: relative;
+    text-align: center;
+    padding: 6rem 2rem;
+    background: radial-gradient(circle at center, rgba(88, 101, 242, 0.15), transparent 70%);
+    overflow: hidden;
+    margin-bottom: 4rem;
+}
+
+.team-hero__particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.team-hero__particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: team-float 15s infinite linear;
+}
+
+@keyframes team-float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.team-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.team-hero__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: var(--team-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+}
+
+.team-hero__subtitle {
+    font-size: 1.25rem;
+    color: var(--team-text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.team-hero__stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.team-hero__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-hero__stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--team-color-primary);
+    line-height: 1;
+}
+
+.team-hero__stat-label {
+    font-size: 0.875rem;
+    color: var(--team-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   SEARCH SECTION
+   ======================================== */
+.team-search {
+    max-width: 600px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+}
+
+.team-search__wrapper {
+    position: relative;
+}
+
+.team-search__input {
+    width: 100%;
+    padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+    background: var(--team-bg-card);
+    border: 2px solid var(--team-border-color);
+    border-radius: 16px;
+    color: var(--team-text-primary);
+    font-size: 1rem;
+    transition: all var(--team-transition-base);
+    box-shadow: var(--team-shadow-sm);
+}
+
+.team-search__input:focus {
+    outline: none;
+    border-color: var(--team-color-primary);
+    box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.1);
+}
+
+.team-search__input::placeholder {
+    color: var(--team-text-muted);
+}
+
+.team-search__icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--team-text-muted);
+    font-size: 1.25rem;
+    transition: color var(--team-transition-base);
+    pointer-events: none;
+}
+
+.team-search__input:focus + .team-search__icon {
+    color: var(--team-color-primary);
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.team-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
+
+/* ========================================
+   SECTION HEADER
+   ======================================== */
+.team-section {
+    margin-bottom: 4rem;
+}
+
+.team-section__header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.team-section__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--team-text-primary);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.team-section__title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background: var(--team-gradient-primary);
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.team-section__description {
+    font-size: 1rem;
+    color: var(--team-text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   LEADERSHIP CARD
+   ======================================== */
+.team-leadership {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.team-card--leadership {
+    max-width: 400px;
+    width: 100%;
+}
+
+/* ========================================
+   MEMBER CARDS
+   ======================================== */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.team-card {
+    background: var(--team-bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--team-border-color);
+    transition: all var(--team-transition-slow);
+    position: relative;
+    box-shadow: var(--team-shadow-md);
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--team-shadow-lg);
+    border-color: var(--team-color-primary);
+}
+
+/* Banner */
+.team-card__banner {
+    height: 120px;
+    background: var(--team-gradient-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card--leadership .team-card__banner {
+    height: 140px;
+}
+
+.team-card__banner-pattern {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+.team-card__badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Avatar */
+.team-card__avatar-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: -60px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 3;
+}
+
+.team-card--leadership .team-card__avatar-wrapper {
+    margin-top: -70px;
+}
+
+.team-card__avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid var(--team-bg-card);
+    object-fit: cover;
+    transition: all var(--team-transition-base);
+    box-shadow: var(--team-shadow-md);
+    position: relative;
+}
+
+.team-card--leadership .team-card__avatar {
+    width: 140px;
+    height: 140px;
+    border-width: 6px;
+}
+
+.team-card:hover .team-card__avatar {
+    transform: scale(1.08);
+    box-shadow: var(--team-shadow-lg);
+}
+
+/* Content */
+.team-card__content {
+    padding: 0 2rem 2rem;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--team-text-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.team-card--leadership .team-card__name {
+    font-size: 1.75rem;
+}
+
+.team-card__name-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.team-card__description {
+    color: var(--team-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.team-card--leadership .team-card__description {
+    font-size: 1rem;
+}
+
+.team-card__role {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.625rem 1.5rem;
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--team-color-primary);
+    border-radius: 24px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all var(--team-transition-base);
+    margin-bottom: 1.5rem;
+}
+
+.team-card--leadership .team-card__role {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+}
+
+.team-card:hover .team-card__role {
+    background: var(--team-color-primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Social Links */
+.team-card__socials {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.team-card__social-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--team-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--team-transition-base);
+    font-size: 1.125rem;
+}
+
+.team-card__social-link:hover {
+    background: var(--team-color-primary);
+    color: white;
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: var(--team-shadow-md);
+}
+
+/* ========================================
+   DIVIDER
+   ======================================== */
+.team-divider {
+    position: relative;
+    height: 40px;
+    margin: 4rem 0;
+    text-align: center;
+}
+
+.team-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--team-divider);
+    z-index: 1;
+}
+
+.team-divider__text {
+    background: var(--team-bg-primary);
+    display: inline-block;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--team-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.team-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.team-empty__icon {
+    font-size: 3rem;
+    color: var(--team-text-muted);
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.team-empty__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--team-text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.team-empty__description {
+    font-size: 1rem;
+    color: var(--team-text-muted);
+    max-width: 500px;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes team-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.team-card {
+    animation: team-fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.team-card:nth-child(1) { animation-delay: 0.1s; }
+.team-card:nth-child(2) { animation-delay: 0.2s; }
+.team-card:nth-child(3) { animation-delay: 0.3s; }
+.team-card:nth-child(4) { animation-delay: 0.4s; }
+.team-card:nth-child(5) { animation-delay: 0.5s; }
+.team-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1024px) {
+    .team-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .team-hero {
+        padding: 4rem 1.5rem;
+    }
+    
+    .team-hero__title {
+        font-size: 2.5rem;
+    }
+    
+    .team-hero__subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .team-hero__stats {
+        gap: 2rem;
+    }
+    
+    .team-hero__stat-value {
+        font-size: 2rem;
+    }
+    
+    .team-container {
+        padding: 0 1rem 3rem;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .team-card--leadership {
+        max-width: 100%;
+    }
+    
+    .team-section__title {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-hero {
+        padding: 3rem 1rem;
+    }
+    
+    .team-hero__title {
+        font-size: 2rem;
+    }
+    
+    .team-hero__subtitle {
+        font-size: 1rem;
+    }
+    
+    .team-card__content {
+        padding: 0 1.5rem 1.5rem;
+    }
+    
+    .team-card__name {
+        font-size: 1.25rem;
+    }
+    
+    .team-card--leadership .team-card__name {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================================
+   LOADING STATE
+   ======================================== */
+.team-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(88, 101, 242, 0.2);
+    border-top-color: var(--team-color-primary);
+    border-radius: 50%;
+    animation: team-spin 0.8s linear infinite;
+}
+
+@keyframes team-spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+
+<body>
+    <!-- Hero Section -->
+    <section class="team-hero">
+        <div class="team-hero__particles" id="teamParticles"></div>
+        <div class="team-hero__content">
+            <h1 class="team-hero__title">Kazuto Bot Studios</h1>
+            <p class="team-hero__subtitle">
+                Conoce al equipo apasionado que hace posible Kazuto Bot.<br>
+                Dedicados a crear la mejor experiencia para nuestra comunidad.
+            </p>
+            <div class="team-hero__stats">
+                <div class="team-hero__stat">
+                    <span class="team-hero__stat-value" id="teamCount">0</span>
+                    <span class="team-hero__stat-label">Miembros</span>
+                </div>
+                <div class="team-hero__stat">
+                    <span class="team-hero__stat-value">100%</span>
+                    <span class="team-hero__stat-label">Dedicación</span>
+                </div>
+                <div class="team-hero__stat">
+                    <span class="team-hero__stat-value">24/7</span>
+                    <span class="team-hero__stat-label">Soporte</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="team-search">
+        <div class="team-search__wrapper">
+            <input 
+                type="text" 
+                class="team-search__input" 
+                id="teamSearch"
+                placeholder="Buscar por nombre, rol o descripción..."
+                autocomplete="off">
+            <i class="fas fa-search team-search__icon"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="team-container">
+        <!-- Leadership Section -->
+        <section class="team-section">
+            <div class="team-section__header">
+                <h2 class="team-section__title">Liderazgo</h2>
+                <p class="team-section__description">
+                    El fundador y visionario detrás de Kazuto Bot Studios
+                </p>
+            </div>
+
+            <div class="team-leadership">
+                <div class="team-card team-card--leadership" data-aos="zoom-in" data-name="hyuox" data-role="ceo" data-desc="creador director proyecto visión estratégica liderazgo">
+                    <div class="team-card__banner">
+                        <div class="team-card__banner-pattern"></div>
+                        <span class="team-card__badge">
+                            <i class="fas fa-star"></i>
+                            Fundador
+                        </span>
+                    </div>
+                    <div class="team-card__avatar-wrapper">
+                        <img class="team-card__avatar" src="/files/unname.jpg" alt="HyuoxDev" loading="lazy">
+                    </div>
+                    <div class="team-card__content">
+                        <h3 class="team-card__name">
+                            <i class="fas fa-crown team-card__name-icon" style="color: var(--team-color-gold);"></i>
+                            Hyuox
+                        </h3>
+                        <p class="team-card__description">
+                            Creador y director de todo el proyecto en general. Proporciona visión estratégica y liderazgo para el equipo de Kazuto Bot Studios, impulsando la innovación y el crecimiento.
+                        </p>
+                        <span class="team-card__role">CEO & Fundador</span>
+                        <div class="team-card__socials">
+                            <a href="#" class="team-card__social-link" title="Discord" aria-label="Discord de Hyuox">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                            <a href="#" class="team-card__social-link" title="GitHub" aria-label="GitHub de Hyuox">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="team-card__social-link" title="Twitter" aria-label="Twitter de Hyuox">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Divider -->
+        <div class="team-divider">
+            <span class="team-divider__text">Equipo Principal</span>
+        </div>
+
+        <!-- Team Members Section -->
+        <section class="team-section">
+            <div class="team-grid" id="teamGrid">
+                <!-- Kai - Diseñadora -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100" data-name="kai" data-role="diseñadora" data-desc="diseñar íconos banners identidad visual materiales gráficos">
+                    <div class="team-card__banner">
+                        <div class="team-card__banner-pattern"></div>
+                    </div>
+                    <div class="team-card__avatar-wrapper">
+                        <img class="team-card__avatar" src="/files/kai.jpg" alt="Kai" loading="lazy">
+                    </div>
+                    <div class="team-card__content">
+                        <h3 class="team-card__name">
+                            <i class="fas fa-paint-brush team-card__name-icon" style="color: var(--team-color-accent);"></i>
+                            Kai
+                        </h3>
+                        <p class="team-card__description">
+                            Encargada de diseñar íconos y banners para el proyecto. Crea la identidad visual y los materiales gráficos que definen la estética de Kazuto Bot.
+                        </p>
+                        <span class="team-card__role">Diseñadora</span>
+                        <div class="team-card__socials">
+                            <a href="#" class="team-card__social-link" title="Discord" aria-label="Discord de Kai">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                            <a href="#" class="team-card__social-link" title="Behance" aria-label="Behance de Kai">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mikashiiiok - Mano Derecha -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200" data-name="Mikashiiiok" data-role="mano derecha" data-desc="ayudar temas bot servidor soporte asistencia">
+                    <div class="team-card__banner">
+                        <div class="team-card__banner-pattern"></div>
+                    </div>
+                    <div class="team-card__avatar-wrapper">
+                        <img class="team-card__avatar" src="/files/Mikashiiiok.jpg" alt="Mikashiiiok" loading="lazy">
+                    </div>
+                    <div class="team-card__content">
+                        <h3 class="team-card__name">
+                            <i class="fas fa-hands-helping team-card__name-icon" style="color: var(--team-color-primary);"></i>
+                            Mikashiiiok
+                        </h3>
+                        <p class="team-card__description">
+                            Encargado de ayudar en temas relacionados con el bot y el servidor de soporte. Proporciona asistencia técnica y mantiene la comunidad activa.
+                        </p>
+                        <span class="team-card__role">Mano Derecha</span>
+                        <div class="team-card__socials">
+                            <a href="#" class="team-card__social-link" title="Discord" aria-label="Discord de Mikashiiiok">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SnowClik - Configurador -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300" data-name="SnowClik" data-role="configurador" data-desc="diseñar organizar servidor soporte gestión comunidad configuración">
+                    <div class="team-card__banner">
+                        <div class="team-card__banner-pattern"></div>
+                    </div>
+                    <div class="team-card__avatar-wrapper">
+                        <img class="team-card__avatar" src="/files/SnowClik.png" alt="SnowClik" loading="lazy">
+                    </div>
+                    <div class="team-card__content">
+                        <h3 class="team-card__name">
+                            <i class="fab fa-discord team-card__name-icon" style="color: var(--team-color-primary);"></i>
+                            SnowClik
+                        </h3>
+                        <p class="team-card__description">
+                            Encargado de diseñar y organizar el servidor de soporte. Gestiona la comunidad y configura los servidores Discord para una mejor experiencia.
+                        </p>
+                        <span class="team-card__role">Configurador del Servidor</span>
+                        <div class="team-card__socials">
+                            <a href="#" class="team-card__social-link" title="Discord" aria-label="Discord de Agj_l">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="team-empty" id="teamEmpty">
+                <i class="fas fa-search team-empty__icon"></i>
+                <h3 class="team-empty__title">No se encontraron resultados</h3>
+                <p class="team-empty__description">
+                    No pudimos encontrar ningún miembro que coincida con tu búsqueda. Intenta con otros términos.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ========================================
+        // INITIALIZE LIBRARIES
+        // ========================================
+        lucide.createIcons();
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // ========================================
+        // PARTICLES ANIMATION
+        // ========================================
+        function createTeamParticles() {
+            const particlesContainer = document.getElementById('teamParticles');
+            if (!particlesContainer) return;
+
+            const colors = ['#5865F2', '#57F287', '#EB459E', '#FFD700'];
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('team-hero__particle');
+                
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDuration = `${Math.random() * 20 + 15}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // ========================================
+        // TEAM COUNTER
+        // ========================================
+        function animateTeamCounter() {
+            const teamCards = document.querySelectorAll('.team-card');
+            const counterElement = document.getElementById('teamCount');
+            const targetCount = teamCards.length;
+            let currentCount = 0;
+            const duration = 2000;
+            const increment = targetCount / (duration / 16);
+
+            const counter = setInterval(() => {
+                currentCount += increment;
+                if (currentCount >= targetCount) {
+                    counterElement.textContent = targetCount;
+                    clearInterval(counter);
+                } else {
+                    counterElement.textContent = Math.floor(currentCount);
+                }
+            }, 16);
+        }
+
+        // ========================================
+        // SEARCH FUNCTIONALITY
+        // ========================================
+        function initTeamSearch() {
+            const searchInput = document.getElementById('teamSearch');
+            const teamCards = document.querySelectorAll('.team-card');
+            const emptyState = document.getElementById('teamEmpty');
+            const teamGrid = document.getElementById('teamGrid');
+
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                teamCards.forEach(card => {
+                    const name = card.dataset.name || '';
+                    const role = card.dataset.role || '';
+                    const desc = card.dataset.desc || '';
+                    
+                    const matchesSearch = 
+                        name.includes(searchTerm) || 
+                        role.includes(searchTerm) || 
+                        desc.includes(searchTerm);
+
+                    if (matchesSearch || searchTerm === '') {
+                        card.style.display = 'flex';
+                        card.style.animation = 'team-fadeInUp 0.4s ease-out forwards';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide empty state
+                if (visibleCount === 0 && searchTerm !== '') {
+                    emptyState.style.display = 'flex';
+                    teamGrid.style.display = 'none';
+                } else {
+                    emptyState.style.display = 'none';
+                    teamGrid.style.display = 'grid';
+                }
+            });
+        }
+
+        // ========================================
+        // IMAGE ERROR HANDLING
+        // ========================================
+        function handleImageErrors() {
+            document.querySelectorAll('.team-card__avatar').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://ui-avatars.com/api/?name=' + 
+                               encodeURIComponent(this.alt) + 
+                               '&size=200&background=5865F2&color=fff&bold=true';
+                });
+            });
+        }
+
+        // ========================================
+        // PARALLAX EFFECT
+        // ========================================
+        function initParallaxEffect() {
+            let ticking = false;
+            
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        const scrolled = window.pageYOffset;
+                        const hero = document.querySelector('.team-hero');
+                        
+                        if (hero && scrolled < 600) {
+                            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                            hero.style.opacity = 1 - (scrolled / 600);
+                        }
+                        
+                        ticking = false;
+                    });
+                    
+                    ticking = true;
+                }
+            });
+        }
+
+        // ========================================
+        // INITIALIZE ALL
+        // ========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            createTeamParticles();
+            animateTeamCounter();
+            initTeamSearch();
+            handleImageErrors();
+            initParallaxEffect();
+            
+            console.log('%c🎮 Kazuto Bot Studios - Team Page', 'color: #5865F2; font-size: 16px; font-weight: bold;');
+            console.log('%cTeam page loaded successfully!', 'color: #57F287; font-size: 12px;');
+        });
+
+        // ========================================
+        // SMOOTH SCROLL
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,36 @@
+NodeJS version: v18.20.4
+NPM version: 10.8.3
+Yarn version: 22.19
+Git version: 2.39.2
+Discord.js version: 12.5.3
+customer@apollopanel:~# if [[ -d .git ]]; then git pull; fi; if [[ ! -z ${NODE_PACKAGES} ]]; then npm install ${NODE_PACKAGES}; fi; if [ -f /home/container/package.json ]; then npm install --production; fi; node /home/container/${STARTUP_FILE}
+[1mnpm[22m [33mwarn[39m [94mconfig[39m production Use `--omit=dev` instead.
+[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K
+up to date, audited 366 packages in 7s
+[1G[0K/[1G[0K
+[1G[0K/[1G[0K26 packages are looking for funding
+[1G[0K/[1G[0K  run `npm fund` for details
+[1G[0K/[1G[0K
+[31m[1m20[22m[39m vulnerabilities (4 [1mlow[22m, 8 [33m[1mmoderate[22m[39m, 7 [31m[1mhigh[22m[39m, 1 [35m[1mcritical[22m[39m)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+[1G[0K-[1G[0K(node:114) [MONGOOSE] DeprecationWarning: Mongoose: the `strictQuery` option will be switched back to `false` by default in Mongoose 7. Use `mongoose.set('strictQuery', false);` if you want to prepare for this change. Or use `mongoose.set('strictQuery', true);` to suppress this warning.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Se ha conectado a mongo correctamente
+Kazuto Bot Beta esta listo en la dashboard
+Dashboard lista:
+https://kazutobot.xyz/callback
+Dashboard corriendo en el puerto: 8102.
+/home/container/dashboard/dashboard.js:108
+      user: req.isAuthenticated() ? req.user : null
+                ^
+
+TypeError: req.isAuthenticated is not a function
+    at renderTemplate [90m(/home/container/[39mdashboard/dashboard.js:108:17[90m)[39m
+    at [90m/home/container/[39mdashboard/dashboard.js:191:36
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+
+Node.js v18.20.4

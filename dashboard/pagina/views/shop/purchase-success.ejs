@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra Exitosa | Kazuto Bot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            /* Variables del tema oscuro (default) */
+            --primary: #5865F2;
+            --primary-dark: #4752C4;
+            --secondary: #57F287;
+            --accent: #EB459E;
+            --accent-dark: #C73984; 
+            --success: #57F287;
+            --background: #0e0e10;
+            --surface: #18191c;
+            --card-bg: #1e2026;
+            --text: #FFFFFF;
+            --text-muted: #B9BBBE;
+            --hover: rgba(88, 101, 242, 0.1);
+            --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+            --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --card-hover-shadow: rgba(88, 101, 242, 0.2);
+            --success-glow: 0 0 15px rgba(87, 242, 135, 0.5);
+            --primary-glow: 0 0 15px rgba(88, 101, 242, 0.5);
+        }
+
+        /* No implementamos el tema claro por ahora */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .bodyBuy {
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(88, 101, 242, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(235, 69, 158, 0.05) 0%, transparent 30%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .containerBuy {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+        }
+
+        .success-header {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--success);
+            display: inline-block;
+            animation: pulse 2s infinite;
+            text-shadow: var(--success-glow);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin: 15px 0 30px;
+            color: var(--text-muted);
+        }
+
+        .InfoBuy {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .InfoBuy li {
+            background: var(--surface);
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            color: var(--text);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .InfoBuy li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .InfoBuy li:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .code-display {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            word-break: break-all;
+            font-size: 1.1rem;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .plan-duration {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 600;
+            background: rgba(235, 69, 158, 0.1);
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        .info-section {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--card-border);
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .total-cost {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+            text-shadow: var(--primary-glow);
+        }
+
+        .plans-title, .total-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .plans-list {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin: 10px 0;
+        }
+
+        .xp-value {
+            font-size: 1.5rem;
+            color: var(--text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .xp-icon {
+            color: gold;
+            animation: spin 4s linear infinite;
+        }
+
+        .button-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .back-btn, .copy-btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn {
+            background: var(--primary);
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .copy-btn {
+            background: var(--surface);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--card-border);
+        }
+
+        .back-btn:hover, .copy-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.4);
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .back-btn:active, .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .back-btn::before, .copy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .back-btn:hover::before, .copy-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Notificación mejorada */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            color: var(--text);
+            padding: 12px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            border-left: 4px solid var(--success);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-icon {
+            color: var(--success);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Clases para animaciones */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        /* Partículas de confeti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            opacity: 0.8;
+            top: -10px;
+            animation: confetti-fall linear forwards;
+        }
+
+        .confetti:nth-child(odd) {
+            background-color: var(--accent);
+        }
+
+        .confetti:nth-child(3n) {
+            background-color: var(--secondary);
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(1000px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsividad mejorada */
+        @media (max-width: 768px) {
+            .containerBuy {
+                width: 95%;
+                padding: 25px 20px;
+                margin: 20px auto;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .success-icon {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .InfoBuy li {
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+
+            .code-display {
+                font-size: 0.9rem;
+            }
+
+            .info-section {
+                flex-direction: column;
+            }
+
+            .info-box {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .back-btn, .copy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="bodyBuy">
+    <div id="toast-notification" class="toast-notification">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span>Código copiado exitosamente</span>
+    </div>
+    
+    <div class="containerBuy fade-in-up">
+        <div class="success-header">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h1>¡Compra Exitosa!</h1>
+            <p class="subtitle fade-in-up delay-1">Tus productos están listos para usar</p>
+        </div>
+        
+        <ul class="InfoBuy">
+            <% codes.forEach((code, index) => { %>
+                <li class="fade-in-up delay-2">
+                    <div class="code-display">https://kazutobot.xyz/es/<%= code %></div>
+                    <span class="plan-duration">
+                        <i class="fas fa-clock"></i> <%= durations[index] %>
+                    </span>
+                    <button class="copy-btn" onclick="copyCode('<%= code %>')">
+                        <i class="fas fa-copy"></i> Copiar código
+                    </button>
+                </li>
+            <% }) %>
+        </ul>
+        
+        <div class="info-section fade-in-up delay-3">
+            <div class="info-box">
+                <p class="total-title"><i class="fas fa-coins"></i> Total gastado</p>
+                <div class="xp-value">
+                    <i class="fas fa-star xp-icon"></i>
+                    <span><%= totalCost %> XP</span>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <p class="plans-title"><i class="fas fa-shopping-basket"></i> Planes adquiridos</p>
+                <p class="plans-list"><%= plans.join(", ") %></p>
+            </div>
+        </div>
+        
+        <div class="button-container fade-in-up delay-4">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-store"></i> Volver a la tienda
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Crear efecto de confeti al cargar la página
+        function createConfetti() {
+            const confettiCount = 100;
+            const container = document.body;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Posición aleatoria
+                confetti.style.left = `${Math.random() * 100}%`;
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                
+                // Forma aleatoria (cuadrado o círculo)
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                // Duración aleatoria
+                const duration = Math.random() * 3 + 2;
+                confetti.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(confetti);
+                
+                // Eliminar confeti después de que caiga
+                setTimeout(() => {
+                    confetti.remove();
+                }, duration * 1000);
+            }
+        }
+
+        // Mejorar la función de copiar código con toast notification
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                // Mostrar notificación de tipo toast
+                const toast = document.getElementById('toast-notification');
+                toast.classList.add('show');
+                
+                // Ocultar notificación después de 3 segundos
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }).catch(err => {
+                // Si hay un error, mostrar un mensaje de error en el toast
+                const toast = document.getElementById('toast-notification');
+                toast.innerHTML = '<i class="fas fa-exclamation-circle" style="color:red;"></i> Error al copiar el código';
+                toast.style.borderLeftColor = 'red';
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            });
+        }
+
+        function goBack() {
+            // Añadir animación antes de redirigir
+            document.querySelector('.containerBuy').style.animation = 'fadeInUp 0.5s reverse forwards';
+            setTimeout(() => {
+                window.location.href = "https://kazutobot.xyz/<%= req.language %>/shop";
+            }, 500);
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            createConfetti();
+            
+            // Animar elementos con delay
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

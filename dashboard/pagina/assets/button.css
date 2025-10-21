@@ -1,0 +1,59 @@
+.boton {
+   padding: 10px 100px; 
+   border-radius: 5px;
+   outline: none;
+   border: none;
+   font-size: 15px;
+   color: #fff;
+   font-family: 'Bungee';
+   cursor: pointer;
+   background-color: #5865F2; 
+   transition: background-color 0.5s; 
+}
+.button3:hover {
+  color: black;
+   background-color: #FEFFFF;
+ transition: background-color 0.5s; 
+
+}
+.button3 {
+     padding: 10px 24px;
+ border-radius: 5px;
+ outline: none;
+ border: none;
+ font-size: 15px;
+ color: #fff;
+ font-family: 'DM Sans';
+ cursor: pointer;
+background-color: #2188F5;
+transition: background-color 0.5s; 
+}
+.boton:hover {
+   background: #FFFFFF;
+   color: #000;
+}
+
+.botonsoporte {
+   padding: 10px 100px; 
+   border-radius: 5px;
+   outline: none;
+   border: none;
+   font-size: 15px;
+   color: #fff;
+   font-family: 'Bungee';
+   cursor: pointer;
+   background-color: gray; 
+   transition: background-color 0.5s; 
+}
+
+.botonsoporte:hover {
+   background: #343232;
+}
+@media only screen and (max-width: 600px) {
+   .boton,
+   .botonsoporte {
+      padding: 8px 20px;
+      font-size: 12px;    
+      margin-bottom: 10px; 
+   }
+}

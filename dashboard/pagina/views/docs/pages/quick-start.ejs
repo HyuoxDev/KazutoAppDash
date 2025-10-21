@@ -1,0 +1,40 @@
+<%- include('../../partials/header') %>
+
+<div class="docs-container">
+    <%- include('../../partials/sidebar') %>
+    
+    <main class="docs-content">
+        <div class="docs-banner" style="background-image: url('<%= banner %>')">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <h1 class="banner-title"><%= title %></h1>
+                <p class="banner-description"><%= description %></p>
+            </div>
+        </div>
+
+        <section class="content-section">
+            <h2 class="content-title">Welcome to Our Documentation</h2>
+            <div class="docs-grid">
+                <% Object.entries(sections).forEach(([key, section]) => { 
+                    if (key !== 'home') { %>
+<a href="/<%= key %>" class="docs-card <%= currentSection === key ? 'active' : '' %>">
+    <div class="card-icon">
+        <% if (key === 'getting-started') { %>
+            <i data-lucide="book-open"></i>
+        <% } else if (key === 'commands') { %>
+            <i data-lucide="terminal"></i>
+        <% } else if (key === 'configuration') { %>
+            <i data-lucide="settings"></i>
+        <% } %>
+    </div>
+    <h3><%= section.title %></h3>
+    <p><%= section.description %></p>
+</a>
+
+                <% }}); %>
+            </div>
+        </section>
+    </main>
+</div>
+
+<%- include('../../partials/footer') %>

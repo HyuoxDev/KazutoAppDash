@@ -1,0 +1,1266 @@
+<%- include("../partials/header", { bot, user, path, title: `Playlist de ${user.username}` }) %>
+
+<style>
+:root {
+    /* Sistema de Colores */
+    --playlist-color-primary: #5865F2;
+    --playlist-color-primary-dark: #4752C4;
+    --playlist-color-secondary: #57F287;
+    --playlist-color-accent: #EB459E;
+    --playlist-color-gold: #FFD700;
+    
+    /* Fondos */
+    --playlist-bg-primary: #0a0b0d;
+    --playlist-bg-secondary: #16181d;
+    --playlist-bg-tertiary: #1e2124;
+    --playlist-bg-card: #1a1b1e;
+    --playlist-bg-elevated: #232428;
+    
+    /* Textos */
+    --playlist-text-primary: #ffffff;
+    --playlist-text-secondary: #b9bbbe;
+    --playlist-text-muted: #72767d;
+    
+    /* Bordes y Efectos */
+    --playlist-border-color: rgba(255, 255, 255, 0.05);
+    --playlist-divider: rgba(255, 255, 255, 0.08);
+    --playlist-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --playlist-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --playlist-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    
+    /* Transiciones */
+    --playlist-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --playlist-transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Espaciado */
+    --playlist-spacing-xs: 0.5rem;
+    --playlist-spacing-sm: 1rem;
+    --playlist-spacing-md: 1.5rem;
+    --playlist-spacing-lg: 2rem;
+    --playlist-spacing-xl: 3rem;
+}
+
+[data-theme="light"] {
+    --playlist-bg-primary: #ffffff;
+    --playlist-bg-secondary: #f6f6f7;
+    --playlist-bg-tertiary: #ebedef;
+    --playlist-bg-card: #ffffff;
+    --playlist-bg-elevated: #ffffff;
+    --playlist-text-primary: #060607;
+    --playlist-text-secondary: #4e5058;
+    --playlist-text-muted: #80848e;
+    --playlist-border-color: rgba(0, 0, 0, 0.08);
+    --playlist-divider: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--playlist-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--playlist-color-primary);
+    border-radius: 4px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--playlist-bg-primary);
+    color: var(--playlist-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* ========================================
+   MAIN LAYOUT
+   ======================================== */
+.playlist-wrapper {
+    display: flex;
+    min-height: calc(100vh - 80px);
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: var(--playlist-spacing-lg);
+    padding: var(--playlist-spacing-lg);
+}
+
+/* ========================================
+   SIDEBAR - USER INFO
+   ======================================== */
+.playlist-sidebar {
+    width: 320px;
+    min-width: 320px;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+    max-height: calc(100vh - 120px);
+}
+
+.playlist-user-card {
+    background: var(--playlist-bg-card);
+    border-radius: 20px;
+    padding: var(--playlist-spacing-xl);
+    border: 1px solid var(--playlist-border-color);
+    text-align: center;
+    transition: all var(--playlist-transition-base);
+}
+
+.playlist-user-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--playlist-shadow-lg);
+}
+
+.playlist-user-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid var(--playlist-color-primary);
+    margin: 0 auto var(--playlist-spacing-md);
+    object-fit: cover;
+    transition: transform var(--playlist-transition-base);
+}
+
+.playlist-user-avatar:hover {
+    transform: scale(1.05);
+}
+
+.playlist-user-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--playlist-spacing-sm);
+    background: linear-gradient(135deg, var(--playlist-color-primary), var(--playlist-color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.playlist-user-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--playlist-spacing-sm);
+    margin-top: var(--playlist-spacing-lg);
+}
+
+.playlist-user-stat {
+    background: var(--playlist-bg-tertiary);
+    padding: var(--playlist-spacing-md);
+    border-radius: 12px;
+    transition: all var(--playlist-transition-base);
+}
+
+.playlist-user-stat:hover {
+    background: rgba(88, 101, 242, 0.1);
+    transform: translateY(-2px);
+}
+
+.playlist-user-stat__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--playlist-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.playlist-user-stat__label {
+    font-size: 0.875rem;
+    color: var(--playlist-text-muted);
+    margin-top: 0.25rem;
+}
+
+.playlist-user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 24px;
+    margin-top: var(--playlist-spacing-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.playlist-user-badge--premium {
+    color: var(--playlist-color-gold);
+}
+
+.playlist-user-badge--user {
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--playlist-color-primary);
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+.playlist-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Hero Header */
+.playlist-hero {
+    background: linear-gradient(135deg, var(--playlist-bg-secondary), var(--playlist-bg-tertiary));
+    border-radius: 20px;
+    padding: var(--playlist-spacing-xl);
+    margin-bottom: var(--playlist-spacing-lg);
+    border: 1px solid var(--playlist-border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.playlist-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(88, 101, 242, 0.1), transparent);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+}
+
+.playlist-hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.playlist-hero__title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--playlist-spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+}
+
+.playlist-hero__subtitle {
+    color: var(--playlist-text-secondary);
+    font-size: 1rem;
+    margin-bottom: var(--playlist-spacing-md);
+}
+
+/* Toolbar */
+.playlist-toolbar {
+    background: var(--playlist-bg-card);
+    border-radius: 16px;
+    padding: var(--playlist-spacing-md);
+    margin-bottom: var(--playlist-spacing-lg);
+    border: 1px solid var(--playlist-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--playlist-spacing-md);
+}
+
+.playlist-toolbar__left {
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+}
+
+.playlist-toolbar__info {
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+    padding: 0.75rem 1.25rem;
+    background: var(--playlist-bg-tertiary);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    color: var(--playlist-text-secondary);
+}
+
+.playlist-toolbar__sort {
+    position: relative;
+}
+
+.playlist-sort-button {
+    padding: 0.75rem 1.25rem;
+    background: var(--playlist-bg-tertiary);
+    border: 2px solid var(--playlist-border-color);
+    border-radius: 12px;
+    color: var(--playlist-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.playlist-sort-button:hover {
+    background: var(--playlist-bg-elevated);
+    border-color: var(--playlist-color-primary);
+    transform: translateY(-2px);
+}
+
+.playlist-sort-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: var(--playlist-bg-elevated);
+    border: 1px solid var(--playlist-border-color);
+    border-radius: 12px;
+    padding: 0.5rem;
+    min-width: 200px;
+    box-shadow: var(--playlist-shadow-lg);
+    z-index: 100;
+}
+
+.playlist-sort-dropdown--active {
+    display: block;
+    animation: playlist-fadeIn 0.2s ease;
+}
+
+.playlist-sort-option {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--playlist-transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--playlist-text-secondary);
+}
+
+.playlist-sort-option:hover {
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--playlist-text-primary);
+}
+
+.playlist-sort-option--active {
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--playlist-color-primary);
+}
+
+/* Create Playlist Form */
+.playlist-create {
+    background: var(--playlist-bg-card);
+    border-radius: 16px;
+    padding: var(--playlist-spacing-lg);
+    margin-bottom: var(--playlist-spacing-lg);
+    border: 1px solid var(--playlist-border-color);
+}
+
+.playlist-create__header {
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+    margin-bottom: var(--playlist-spacing-md);
+}
+
+.playlist-create__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.playlist-create__subtitle {
+    color: var(--playlist-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: var(--playlist-spacing-md);
+}
+
+.playlist-create__form {
+    display: flex;
+    gap: var(--playlist-spacing-sm);
+}
+
+.playlist-create__input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: var(--playlist-bg-tertiary);
+    border: 2px solid var(--playlist-border-color);
+    border-radius: 12px;
+    color: var(--playlist-text-primary);
+    font-size: 1rem;
+    transition: all var(--playlist-transition-base);
+}
+
+.playlist-create__input:focus {
+    outline: none;
+    border-color: var(--playlist-color-primary);
+    box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.1);
+}
+
+.playlist-create__input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.playlist-create__button {
+    padding: 0 1.75rem;
+    background: var(--playlist-color-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+}
+
+.playlist-create__button:hover:not(:disabled) {
+    background: var(--playlist-color-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--playlist-shadow-md);
+}
+
+.playlist-create__button:disabled {
+    background: #3C3D37;
+    cursor: not-allowed;
+}
+
+/* Playlist Grid */
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--playlist-spacing-md);
+    margin-bottom: var(--playlist-spacing-lg);
+}
+
+/* Playlist Card */
+.playlist-card {
+    background: var(--playlist-bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--playlist-border-color);
+    transition: all var(--playlist-transition-base);
+    overflow: hidden;
+}
+
+.playlist-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--playlist-shadow-lg);
+    border-color: var(--playlist-color-primary);
+}
+
+.playlist-card__header {
+    padding: var(--playlist-spacing-lg);
+    background: var(--playlist-bg-tertiary);
+    border-bottom: 1px solid var(--playlist-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.playlist-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-card__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--playlist-text-primary);
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playlist-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+    font-size: 0.875rem;
+    color: var(--playlist-text-muted);
+}
+
+.playlist-card__delete {
+    padding: 0.625rem;
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+    flex-shrink: 0;
+}
+
+.playlist-card__delete:hover {
+    background: #ff4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.playlist-card__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.playlist-card--expanded .playlist-card__content {
+    max-height: 500px;
+}
+
+.playlist-track-list {
+    list-style: none;
+    padding: var(--playlist-spacing-sm);
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.playlist-track-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.playlist-track-list::-webkit-scrollbar-track {
+    background: var(--playlist-bg-tertiary);
+    border-radius: 3px;
+}
+
+.playlist-track-list::-webkit-scrollbar-thumb {
+    background: var(--playlist-color-primary);
+    border-radius: 3px;
+}
+
+.playlist-track {
+    display: flex;
+    align-items: center;
+    gap: var(--playlist-spacing-sm);
+    padding: var(--playlist-spacing-sm);
+    border-radius: 8px;
+    transition: all var(--playlist-transition-fast);
+    margin-bottom: 0.25rem;
+}
+
+.playlist-track:hover {
+    background: rgba(88, 101, 242, 0.05);
+}
+
+.playlist-track__cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--playlist-color-primary), var(--playlist-color-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+}
+
+.playlist-track__cover--image {
+    font-size: 0;
+}
+
+.playlist-track__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-track__title {
+    color: var(--playlist-text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--playlist-transition-fast);
+}
+
+.playlist-track__title:hover {
+    color: var(--playlist-color-primary);
+}
+
+.playlist-track__icon {
+    color: var(--playlist-color-secondary);
+    margin-right: 0.5rem;
+}
+
+/* Pagination */
+.playlist-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--playlist-spacing-lg) 0;
+}
+
+.playlist-pagination__button {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 1rem;
+    background: var(--playlist-bg-card);
+    border: 2px solid var(--playlist-border-color);
+    border-radius: 12px;
+    color: var(--playlist-text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.playlist-pagination__button:hover {
+    background: var(--playlist-bg-tertiary);
+    border-color: var(--playlist-color-primary);
+    color: var(--playlist-text-primary);
+    transform: translateY(-2px);
+}
+
+.playlist-pagination__button--active {
+    background: var(--playlist-color-primary);
+    border-color: var(--playlist-color-primary);
+    color: white;
+}
+
+.playlist-pagination__button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.playlist-pagination__button:disabled:hover {
+    transform: none;
+}
+
+/* Empty State */
+.playlist-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--playlist-bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--playlist-border-color);
+}
+
+.playlist-empty__icon {
+    font-size: 4rem;
+    color: var(--playlist-text-muted);
+    opacity: 0.3;
+    margin-bottom: var(--playlist-spacing-lg);
+}
+
+.playlist-empty__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--playlist-spacing-sm);
+}
+
+.playlist-empty__description {
+    color: var(--playlist-text-muted);
+}
+
+/* Modal */
+.playlist-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    animation: playlist-fadeIn 0.2s ease;
+}
+
+.playlist-modal--active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.playlist-modal__content {
+    background: var(--playlist-bg-elevated);
+    max-width: 500px;
+    width: 90%;
+    padding: var(--playlist-spacing-xl);
+    border-radius: 20px;
+    position: relative;
+    animation: playlist-slideIn 0.3s ease;
+    border: 1px solid var(--playlist-border-color);
+}
+
+.playlist-modal__close {
+    position: absolute;
+    top: var(--playlist-spacing-md);
+    right: var(--playlist-spacing-md);
+    width: 36px;
+    height: 36px;
+    background: var(--playlist-bg-tertiary);
+    border: none;
+    border-radius: 8px;
+    color: var(--playlist-text-muted);
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.playlist-modal__close:hover {
+    background: var(--playlist-bg-secondary);
+    color: var(--playlist-text-primary);
+}
+
+.playlist-modal__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--playlist-spacing-md);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.playlist-modal__text {
+    color: var(--playlist-text-secondary);
+    margin-bottom: var(--playlist-spacing-lg);
+    line-height: 1.7;
+}
+
+.playlist-modal__actions {
+    display: flex;
+    gap: var(--playlist-spacing-sm);
+}
+
+.playlist-modal__button {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--playlist-transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.playlist-modal__button--confirm {
+    background: #ff4444;
+    color: white;
+}
+
+.playlist-modal__button--cancel {
+    background: var(--playlist-bg-tertiary);
+    color: var(--playlist-text-primary);
+}
+
+.playlist-modal__button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--playlist-shadow-md);
+}
+
+/* Animations */
+@keyframes playlist-fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes playlist-slideIn {
+    from { 
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1200px) {
+    .playlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .playlist-wrapper {
+        flex-direction: column;
+        gap: var(--playlist-spacing-md);
+    }
+    
+    .playlist-sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-height: none;
+    }
+    
+    .playlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .playlist-wrapper {
+        padding: var(--playlist-spacing-md);
+    }
+    
+    .playlist-hero {
+        padding: var(--playlist-spacing-lg);
+    }
+    
+    .playlist-hero__title {
+        font-size: 2rem;
+    }
+    
+    .playlist-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .playlist-toolbar__left {
+        flex-direction: column;
+    }
+    
+    .playlist-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .playlist-create__form {
+        flex-direction: column;
+    }
+    
+    .playlist-create__button {
+        width: 100%;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .playlist-user-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .playlist-sidebar {
+        width: 100%;
+    }
+    
+    .playlist-pagination {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+<div class="playlist-wrapper">
+    <!-- Sidebar -->
+    <aside class="playlist-sidebar">
+        <div class="playlist-user-card">
+            <img 
+                class="playlist-user-avatar"
+                src="<%= user.avatar 
+                    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}` 
+                    : '/default-avatar.png' %>" 
+                alt="<%= user.username %>">
+            
+            <h2 class="playlist-user-name"><%= user.username %></h2>
+            
+            <div class="playlist-user-stats">
+                <div class="playlist-user-stat">
+                    <div class="playlist-user-stat__value">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                        <%= playlists.length %>
+                    </div>
+                    <div class="playlist-user-stat__label">Playlists</div>
+                </div>
+                
+                <div class="playlist-user-stat">
+                    <div class="playlist-user-stat__value">
+                        <i class="fa-solid fa-splotch"></i>
+                        <%= userData.premium.plan %>
+                    </div>
+                    <div class="playlist-user-stat__label">Plan</div>
+                </div>
+            </div>
+            
+            <div class="playlist-user-badge <%= userData.isPremium ? 'playlist-user-badge--premium' : 'playlist-user-badge--user' %>">
+                <i class="<%= userData.isPremium ? 'fas fa-crown' : 'fas fa-user' %>"></i>
+                <%= userData.isPremium ? 'Premium' : 'Usuario' %>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--playlist-text-muted); display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                <i class="<%= userData.status.isBanned ? 'fa-solid fa-user-slash' : 'fa-solid fa-user-check' %>" 
+                   style="<%= userData.status.isBanned ? 'color:red;' : 'color:#A0D683;' %>"></i>
+                <%= userData.status.isBanned ? 'Sin acceso' : 'Con acceso' %>
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="playlist-main">
+        <!-- Hero -->
+        <div class="playlist-hero">
+            <div class="playlist-hero__content">
+                <h1 class="playlist-hero__title">
+                    <i class="fa-solid fa-music"></i>
+                    Mis Playlists
+                </h1>
+                <p class="playlist-hero__subtitle">
+                    Crea y gestiona tus colecciones musicales personalizadas
+                </p>
+            </div>
+        </div>
+
+        <!-- Create Playlist -->
+        <div class="playlist-create">
+            <div class="playlist-create__header">
+                <i class="fa-solid fa-plus-circle" style="color: var(--playlist-color-primary); font-size: 1.5rem;"></i>
+                <h2 class="playlist-create__title">Crear Nueva Playlist</h2>
+            </div>
+            <p class="playlist-create__subtitle">
+                <i class="fa-solid fa-circle-info"></i>
+                Al crear la playlist se verá reflejada automáticamente en el bot.
+            </p>
+            <form class="playlist-create__form" action="/<%= req.language %>/user/<%= userData.Id %>/albums/playlist/create" method="post">
+                <input 
+                    class="playlist-create__input" 
+                    type="text" 
+                    name="playlistName" 
+                    placeholder="<%= userData.isPremium ? 'Escribe el nombre de la playlist' : 'Necesitas ser premium para crear playlists' %>"
+                    <%= userData.isPremium ? 'required' : 'disabled' %>>
+                <button class="playlist-create__button" type="submit" <%= userData.isPremium ? '' : 'disabled' %>>
+                    <i class="fas fa-plus"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="playlist-toolbar">
+            <div class="playlist-toolbar__left">
+                <div class="playlist-toolbar__info">
+                    <i class="fa-solid fa-list-ol"></i>
+                    <span><%= playlists.length %> playlist<%= playlists.length !== 1 ? 's' : '' %> en total</span>
+                </div>
+            </div>
+            
+            <div class="playlist-toolbar__sort">
+                <button class="playlist-sort-button" onclick="toggleSortDropdown(event)">
+                    <i class="fa-solid fa-arrow-down-wide-short"></i>
+                    <span id="sortLabel">Más antigua primero</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
+                </button>
+                <div class="playlist-sort-dropdown" id="sortDropdown">
+                    <div class="playlist-sort-option playlist-sort-option--active" onclick="changeSortOrder(event, 'oldest')">
+                        <i class="fa-solid fa-arrow-up-1-9"></i>
+                        Más antigua primero
+                    </div>
+                    <div class="playlist-sort-option" onclick="changeSortOrder(event, 'newest')">
+                        <i class="fa-solid fa-arrow-down-9-1"></i>
+                        Más reciente primero
+                    </div>
+                    <div class="playlist-sort-option" onclick="changeSortOrder(event, 'name-asc')">
+                        <i class="fa-solid fa-arrow-down-a-z"></i>
+                        Nombre (A-Z)
+                    </div>
+                    <div class="playlist-sort-option" onclick="changeSortOrder(event, 'name-desc')">
+                        <i class="fa-solid fa-arrow-down-z-a"></i>
+                        Nombre (Z-A)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist Grid -->
+        <% if (playlists.length > 0) { %>
+            <div class="playlist-grid" id="playlistGrid">
+                <% playlists.slice(page * pageSize, (page + 1) * pageSize).forEach((playlist, index) => { %>
+                    <div class="playlist-card" data-date="<%= playlist.CreatedOn %>" data-name="<%= playlist.PlaylistName.toLowerCase() %>">
+                        <div class="playlist-card__header" onclick="togglePlaylist(event, this)">
+                            <div class="playlist-card__info">
+                                <h3 class="playlist-card__name"><%= playlist.PlaylistName %></h3>
+                                <div class="playlist-card__meta">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    <span><%= new Date(playlist.CreatedOn * 1000).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) %></span>
+                                    <span>•</span>
+                                    <i class="fa-solid fa-music"></i>
+                                    <span><%= playlist.Playlist.length %> canciones</span>
+                                </div>
+                            </div>
+                            <button class="playlist-card__delete" onclick="openModal(event, '<%= playlist.PlaylistName %>')">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                        <div class="playlist-card__content">
+                            <ul class="playlist-track-list">
+                                <% playlist.Playlist.forEach(track => { 
+                                    const initials = track.title.split(' ').slice(0, 2).map(word => word[0]).join('').toUpperCase();
+                                %>
+                                    <li class="playlist-track">
+                                        <div class="playlist-track__cover" data-initials="<%= initials %>">
+                                            <%= initials %>
+                                        </div>
+                                        <div class="playlist-track__info">
+                                            <a class="playlist-track__title" href="<%= track.uri %>" target="_blank">
+                                                <i class="playlist-track__icon fas fa-music"></i>
+                                                <%= track.title %>
+                                            </a>
+                                        </div>
+                                    </li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="playlist-pagination">
+                <% if (page > 0) { %>
+                    <button class="playlist-pagination__button" onclick="changePage(<%= page - 1 %>)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                <% } else { %>
+                    <button class="playlist-pagination__button" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                <% } %>
+                
+                <% const totalPages = Math.ceil(playlists.length / pageSize); %>
+                <% for (let i = 0; i < totalPages; i++) { %>
+                    <button class="playlist-pagination__button <%= i === page ? 'playlist-pagination__button--active' : '' %>" 
+                            onclick="changePage(<%= i %>)">
+                        <%= i + 1 %>
+                    </button>
+                <% } %>
+                
+                <% if (page < totalPages - 1) { %>
+                    <button class="playlist-pagination__button" onclick="changePage(<%= page + 1 %>)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                <% } else { %>
+                    <button class="playlist-pagination__button" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                <% } %>
+            </div>
+        <% } else { %>
+            <div class="playlist-empty">
+                <div class="playlist-empty__icon">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <h3 class="playlist-empty__title">No tienes playlists</h3>
+                <p class="playlist-empty__description">
+                    Crea tu primera playlist para comenzar a organizar tu música favorita
+                </p>
+            </div>
+        <% } %>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="playlist-modal" id="warningModal" onclick="closeModalOnBackdrop(event)">
+    <div class="playlist-modal__content">
+        <button class="playlist-modal__close" onclick="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2 class="playlist-modal__title">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #ff4444;"></i>
+            Eliminar Playlist
+        </h2>
+        <p class="playlist-modal__text" id="modalText"></p>
+        <div class="playlist-modal__actions">
+            <button class="playlist-modal__button playlist-modal__button--confirm" onclick="deletePlaylist()">
+                <i class="fa-solid fa-check"></i>
+                Eliminar
+            </button>
+            <button class="playlist-modal__button playlist-modal__button--cancel" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedPlaylistName = "";
+let currentSort = 'oldest';
+
+// Toggle playlist expansion
+function togglePlaylist(event, header) {
+    // Si se hizo clic en el botón de eliminar, no hacer nada
+    if (event.target.closest('.playlist-card__delete')) {
+        return;
+    }
+    
+    event.stopPropagation();
+    const card = header.closest('.playlist-card');
+    card.classList.toggle('playlist-card--expanded');
+}
+
+// Modal functions
+function openModal(event, playlistName) {
+    event.stopPropagation();
+    selectedPlaylistName = playlistName;
+    document.getElementById("modalText").innerText = `¿Estás seguro de que deseas eliminar la playlist "${selectedPlaylistName}"? Esta acción no se puede deshacer.`;
+    document.getElementById("warningModal").classList.add('playlist-modal--active');
+}
+
+function closeModal() {
+    document.getElementById("warningModal").classList.remove('playlist-modal--active');
+}
+
+function closeModalOnBackdrop(event) {
+    if (event.target.id === 'warningModal') {
+        closeModal();
+    }
+}
+
+function deletePlaylist() {
+    if (selectedPlaylistName) {
+        fetch(`/<%= req.language %>/user/<%= userData.Id %>/albums/playlist/delete/${encodeURIComponent(selectedPlaylistName)}`, {
+            method: 'POST',
+        })
+        .then(response => {
+            if (response.ok) {
+                closeModal();
+                location.reload();
+            } else {
+                alert('Error al eliminar la playlist.');
+            }
+        });
+    }
+}
+
+// Sort functionality
+function toggleSortDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('sortDropdown');
+    dropdown.classList.toggle('playlist-sort-dropdown--active');
+}
+
+function changeSortOrder(event, sortType) {
+    event.stopPropagation();
+    currentSort = sortType;
+    
+    // Update active state
+    document.querySelectorAll('.playlist-sort-option').forEach(opt => {
+        opt.classList.remove('playlist-sort-option--active');
+    });
+    event.currentTarget.classList.add('playlist-sort-option--active');
+    
+    // Update label
+    const labels = {
+        'oldest': 'Más antigua primero',
+        'newest': 'Más reciente primero',
+        'name-asc': 'Nombre (A-Z)',
+        'name-desc': 'Nombre (Z-A)'
+    };
+    document.getElementById('sortLabel').textContent = labels[sortType];
+    
+    // Close dropdown
+    document.getElementById('sortDropdown').classList.remove('playlist-sort-dropdown--active');
+    
+    // Sort playlists
+    sortPlaylists(sortType);
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('sortDropdown');
+    if (dropdown && !e.target.closest('.playlist-toolbar__sort')) {
+        dropdown.classList.remove('playlist-sort-dropdown--active');
+    }
+});
+
+function sortPlaylists(sortType) {
+    const grid = document.getElementById('playlistGrid');
+    if (!grid) return;
+    
+    const cards = Array.from(grid.querySelectorAll('.playlist-card'));
+    
+    cards.sort((a, b) => {
+        switch(sortType) {
+            case 'oldest':
+                return parseInt(a.dataset.date) - parseInt(b.dataset.date);
+            case 'newest':
+                return parseInt(b.dataset.date) - parseInt(a.dataset.date);
+            case 'name-asc':
+                return a.dataset.name.localeCompare(b.dataset.name);
+            case 'name-desc':
+                return b.dataset.name.localeCompare(a.dataset.name);
+            default:
+                return 0;
+        }
+    });
+    
+    // Animate and reorder
+    grid.style.opacity = '0';
+    grid.style.transform = 'translateY(20px)';
+    grid.style.transition = 'all 0.3s ease';
+    
+    setTimeout(() => {
+        cards.forEach(card => grid.appendChild(card));
+        grid.style.opacity = '1';
+        grid.style.transform = 'translateY(0)';
+    }, 300);
+}
+
+// Page change
+function changePage(page) {
+    const grid = document.getElementById('playlistGrid');
+    const pagination = document.querySelector('.playlist-pagination');
+    
+    if (!grid) return;
+    
+    grid.style.opacity = '0';
+    grid.style.transform = 'translateY(20px)';
+    grid.style.transition = 'all 0.3s ease';
+
+    fetch(`/<%= req.language %>/user/<%= userData.Id %>/albums?page=${page}`)
+        .then(response => response.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const newDocument = parser.parseFromString(html, 'text/html');
+            
+            setTimeout(() => {
+                const newGrid = newDocument.getElementById('playlistGrid');
+                const newPagination = newDocument.querySelector('.playlist-pagination');
+                
+                if (newGrid) grid.innerHTML = newGrid.innerHTML;
+                if (newPagination && pagination) pagination.innerHTML = newPagination.innerHTML;
+                
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+                
+                // Reapply current sort
+                if (currentSort !== 'oldest') {
+                    sortPlaylists(currentSort);
+                }
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            grid.style.opacity = '1';
+            grid.style.transform = 'translateY(0)';
+        });
+}
+
+// Close modal with ESC key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeModal();
+        document.getElementById('sortDropdown')?.classList.remove('playlist-sort-dropdown--active');
+    }
+});
+</script>
+
+<%- include("../partials/footer") %>

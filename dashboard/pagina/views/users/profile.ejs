@@ -1,0 +1,1844 @@
+<%- include("../partials/header", { bot, user, path, title: `Perfil de ${user.username}` }) %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+:root {
+    /* Color Palette - Dark Theme */
+    --userprofile-color-primary: #5865F2;
+    --userprofile-color-primary-light: #7289da;
+    --userprofile-color-primary-dark: #4752C4;
+    --userprofile-color-secondary: #57F287;
+    --userprofile-color-accent: #EB459E;
+    --userprofile-color-success: #3ba55d;
+    --userprofile-color-warning: #faa61a;
+    --userprofile-color-danger: #ed4245;
+    
+    /* Backgrounds */
+    --userprofile-bg-primary: #0f1014;
+    --userprofile-bg-secondary: #16181d;
+    --userprofile-bg-tertiary: #1e2124;
+    --userprofile-bg-elevated: #232428;
+    
+    /* Text Colors */
+    --userprofile-text-primary: #ffffff;
+    --userprofile-text-secondary: #b9bbbe;
+    --userprofile-text-muted: #72767d;
+    
+    /* Borders & Dividers */
+    --userprofile-border-color: rgba(255, 255, 255, 0.05);
+    --userprofile-divider: rgba(255, 255, 255, 0.08);
+    
+    /* Shadows */
+    --userprofile-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --userprofile-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --userprofile-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --userprofile-shadow-premium: 0 0 24px rgba(88, 101, 242, 0.3);
+    
+    /* Transitions */
+    --userprofile-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --userprofile-transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --userprofile-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Spacing */
+    --userprofile-spacing-xs: 0.5rem;
+    --userprofile-spacing-sm: 1rem;
+    --userprofile-spacing-md: 1.5rem;
+    --userprofile-spacing-lg: 2rem;
+    --userprofile-spacing-xl: 3rem;
+}
+
+[data-theme="light"] {
+    --userprofile-bg-primary: #ffffff;
+    --userprofile-bg-secondary: #f6f6f7;
+    --userprofile-bg-tertiary: #ebedef;
+    --userprofile-bg-elevated: #ffffff;
+    --userprofile-text-primary: #060607;
+    --userprofile-text-secondary: #4e5058;
+    --userprofile-text-muted: #80848e;
+    --userprofile-border-color: rgba(0, 0, 0, 0.08);
+    --userprofile-divider: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--userprofile-bg-primary);
+    color: var(--userprofile-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--userprofile-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--userprofile-color-primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--userprofile-color-primary-light);
+}
+
+/* Main Layout - FIXED FOR DESKTOP */
+.userprofile-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    padding-top: 80px;
+}
+
+/* Sidebar Navigation - FIXED WIDTH */
+.userprofile-sidebar {
+    width: 280px;
+    min-width: 280px;
+    flex-shrink: 0;
+    background: var(--userprofile-bg-secondary);
+    border-right: 1px solid var(--userprofile-border-color);
+    padding: var(--userprofile-spacing-lg) var(--userprofile-spacing-sm);
+    position: fixed;
+    left: 0;
+    top: 80px;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform var(--userprofile-transition-base);
+}
+
+.userprofile-sidebar__header {
+    padding: 0 var(--userprofile-spacing-sm) var(--userprofile-spacing-md);
+    border-bottom: 1px solid var(--userprofile-divider);
+    margin-bottom: var(--userprofile-spacing-md);
+}
+
+.userprofile-sidebar__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--userprofile-text-muted);
+}
+
+/* Navigation Links */
+.userprofile-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.userprofile-nav__link {
+    display: flex;
+    align-items: center;
+    padding: 0.875rem var(--userprofile-spacing-sm);
+    margin-bottom: var(--userprofile-spacing-xs);
+    border-radius: 12px;
+    color: var(--userprofile-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--userprofile-transition-fast);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.userprofile-nav__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--userprofile-color-primary);
+    transform: scaleY(0);
+    transition: transform var(--userprofile-transition-fast);
+}
+
+.userprofile-nav__link:hover {
+    background: var(--userprofile-bg-tertiary);
+    color: var(--userprofile-text-primary);
+    transform: translateX(4px);
+}
+
+.userprofile-nav__link:hover::before {
+    transform: scaleY(1);
+}
+
+.userprofile-nav__link--active {
+    background: linear-gradient(90deg, rgba(88, 101, 242, 0.1), transparent);
+    color: var(--userprofile-color-primary);
+}
+
+.userprofile-nav__link--active::before {
+    transform: scaleY(1);
+}
+
+.userprofile-nav__icon {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* Premium Navigation Button */
+.userprofile-nav__link--premium {
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-accent));
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.userprofile-nav__link--premium::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: userprofile-shine 3s infinite;
+}
+
+@keyframes userprofile-shine {
+    to { left: 100%; }
+}
+
+/* Main Content Area - FIXED FOR DESKTOP */
+.userprofile-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: var(--userprofile-spacing-lg);
+    width: calc(100% - 280px);
+    max-width: 1400px;
+    margin-right: auto;
+}
+
+/* Profile Hero Card */
+.userprofile-hero {
+    background: linear-gradient(135deg, var(--userprofile-bg-secondary), var(--userprofile-bg-tertiary));
+    border-radius: 20px;
+    padding: var(--userprofile-spacing-xl);
+    margin-bottom: var(--userprofile-spacing-lg);
+    border: 1px solid var(--userprofile-border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.userprofile-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(88, 101, 242, 0.1), transparent);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+    pointer-events: none;
+}
+
+.userprofile-hero__content {
+    display: flex;
+    align-items: center;
+    gap: var(--userprofile-spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+/* Avatar Section */
+.userprofile-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.userprofile-avatar__wrapper {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    position: relative;
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-accent));
+    padding: 4px;
+    animation: userprofile-glow 3s ease-in-out infinite;
+}
+
+@keyframes userprofile-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(88, 101, 242, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(88, 101, 242, 0.6); }
+}
+
+.userprofile-avatar__image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--userprofile-bg-secondary);
+}
+
+.userprofile-avatar__badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--userprofile-bg-secondary);
+    animation: userprofile-bounce 2s infinite;
+}
+
+@keyframes userprofile-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.userprofile-avatar__badge-icon {
+    color: white;
+    font-size: 1rem;
+}
+
+/* Profile Info */
+.userprofile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.userprofile-info__name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--userprofile-spacing-xs);
+    background: linear-gradient(135deg, var(--userprofile-text-primary), var(--userprofile-text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.userprofile-info__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--userprofile-spacing-xs);
+    padding: var(--userprofile-spacing-xs) var(--userprofile-spacing-sm);
+    background: rgba(88, 101, 242, 0.1);
+    border: 1px solid rgba(88, 101, 242, 0.2);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--userprofile-color-primary);
+    margin-bottom: var(--userprofile-spacing-sm);
+}
+
+/* Profile Stats */
+.userprofile-stats {
+    display: flex;
+    gap: var(--userprofile-spacing-lg);
+    margin-top: var(--userprofile-spacing-md);
+    flex-wrap: wrap;
+}
+
+.userprofile-stats__item {
+    display: flex;
+    flex-direction: column;
+}
+
+.userprofile-stats__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--userprofile-color-primary);
+}
+
+.userprofile-stats__label {
+    font-size: 0.875rem;
+    color: var(--userprofile-text-muted);
+}
+
+/* Level Progress Card */
+.userprofile-level {
+    background: var(--userprofile-bg-secondary);
+    border-radius: 16px;
+    padding: var(--userprofile-spacing-md);
+    margin-bottom: var(--userprofile-spacing-lg);
+    border: 1px solid var(--userprofile-border-color);
+}
+
+.userprofile-level__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--userprofile-spacing-sm);
+    flex-wrap: wrap;
+    gap: var(--userprofile-spacing-sm);
+}
+
+.userprofile-level__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--userprofile-spacing-xs);
+    padding: var(--userprofile-spacing-xs) var(--userprofile-spacing-sm);
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-secondary));
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: white;
+}
+
+.userprofile-level__xp {
+    font-size: 0.875rem;
+    color: var(--userprofile-text-muted);
+}
+
+.userprofile-level__progress {
+    position: relative;
+    height: 12px;
+    background: var(--userprofile-bg-tertiary);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.userprofile-level__progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--userprofile-color-primary), var(--userprofile-color-secondary));
+    border-radius: 6px;
+    position: relative;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.userprofile-level__progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: userprofile-shimmer 2s infinite;
+}
+
+@keyframes userprofile-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Section Cards */
+.userprofile-section {
+    display: none;
+    animation: userprofile-fadeInUp 0.5s ease-out;
+}
+
+.userprofile-section--active {
+    display: block;
+}
+
+@keyframes userprofile-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.userprofile-section__header {
+    margin-bottom: var(--userprofile-spacing-lg);
+}
+
+.userprofile-section__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--userprofile-spacing-xs);
+    color: var(--userprofile-text-primary);
+}
+
+.userprofile-section__subtitle {
+    color: var(--userprofile-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Card Styles */
+.userprofile-card {
+    background: var(--userprofile-bg-secondary);
+    border-radius: 16px;
+    padding: var(--userprofile-spacing-lg);
+    border: 1px solid var(--userprofile-border-color);
+    margin-bottom: var(--userprofile-spacing-md);
+    transition: all var(--userprofile-transition-base);
+}
+
+.userprofile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--userprofile-shadow-lg);
+    border-color: var(--userprofile-color-primary);
+}
+
+/* Redeem Form */
+.userprofile-redeem {
+    background: linear-gradient(135deg, var(--userprofile-bg-secondary), var(--userprofile-bg-tertiary));
+}
+
+.userprofile-form__group {
+    margin-bottom: var(--userprofile-spacing-md);
+}
+
+.userprofile-form__label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--userprofile-text-secondary);
+    margin-bottom: var(--userprofile-spacing-xs);
+}
+
+.userprofile-form__input {
+    width: 100%;
+    padding: var(--userprofile-spacing-sm) 1.25rem;
+    background: var(--userprofile-bg-tertiary);
+    border: 2px solid var(--userprofile-border-color);
+    border-radius: 12px;
+    color: var(--userprofile-text-primary);
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all var(--userprofile-transition-fast);
+}
+
+.userprofile-form__input:focus {
+    outline: none;
+    border-color: var(--userprofile-color-primary);
+    box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.1);
+}
+
+.userprofile-button {
+    width: 100%;
+    padding: var(--userprofile-spacing-sm) var(--userprofile-spacing-lg);
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-primary-dark));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--userprofile-transition-base);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--userprofile-spacing-xs);
+}
+
+.userprofile-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.userprofile-button:hover::before {
+    left: 100%;
+}
+
+.userprofile-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+.userprofile-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Plan Cards Grid */
+.userprofile-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--userprofile-spacing-md);
+}
+
+.userprofile-plan {
+    background: var(--userprofile-bg-secondary);
+    border-radius: 16px;
+    padding: var(--userprofile-spacing-lg);
+    border: 1px solid var(--userprofile-border-color);
+    transition: all var(--userprofile-transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.userprofile-plan::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--userprofile-color-primary), var(--userprofile-color-secondary));
+}
+
+.userprofile-plan--premium {
+    border-color: var(--userprofile-color-primary);
+    box-shadow: var(--userprofile-shadow-premium);
+}
+
+.userprofile-plan__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--userprofile-spacing-md);
+    gap: var(--userprofile-spacing-sm);
+}
+
+.userprofile-plan__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--userprofile-text-primary);
+}
+
+.userprofile-plan__badge {
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.userprofile-plan__badge--active {
+    background: linear-gradient(135deg, var(--userprofile-color-success), #2d7d46);
+    color: white;
+}
+
+.userprofile-plan__badge--pending {
+    background: linear-gradient(135deg, var(--userprofile-color-warning), #e09416);
+    color: white;
+}
+
+.userprofile-plan__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: var(--userprofile-spacing-sm);
+}
+
+.userprofile-plan__detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--userprofile-text-secondary);
+    font-size: 0.9rem;
+}
+
+.userprofile-plan__detail-icon {
+    color: var(--userprofile-color-primary);
+    width: 20px;
+    flex-shrink: 0;
+}
+
+/* Empty State */
+.userprofile-empty {
+    text-align: center;
+    padding: 4rem var(--userprofile-spacing-lg);
+}
+
+.userprofile-empty__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--userprofile-spacing-md);
+    background: var(--userprofile-bg-tertiary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.userprofile-empty__icon i {
+    font-size: 2rem;
+    color: var(--userprofile-text-muted);
+}
+
+.userprofile-empty__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--userprofile-spacing-xs);
+    color: var(--userprofile-text-primary);
+}
+
+.userprofile-empty__description {
+    color: var(--userprofile-text-muted);
+    margin-bottom: var(--userprofile-spacing-md);
+}
+
+/* Mobile Menu Toggle */
+.userprofile-mobile-toggle {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 1rem;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    background: var(--userprofile-bg-secondary);
+    border: 1px solid var(--userprofile-border-color);
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--userprofile-shadow-md);
+}
+
+.userprofile-mobile-toggle__icon {
+    font-size: 1.5rem;
+    color: var(--userprofile-text-primary);
+}
+
+/* Loading Overlay */
+.userprofile-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.userprofile-loading__spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--userprofile-bg-tertiary);
+    border-top-color: var(--userprofile-color-primary);
+    border-radius: 50%;
+    animation: userprofile-spin 1s linear infinite;
+}
+
+@keyframes userprofile-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .userprofile-content {
+        margin-left: 0;
+        width: 100%;
+        padding: var(--userprofile-spacing-md);
+    }
+    
+    .userprofile-sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .userprofile-sidebar--active {
+        transform: translateX(0);
+    }
+    
+    .userprofile-mobile-toggle {
+        display: flex;
+    }
+    
+    .userprofile-plans {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .userprofile-wrapper {
+        padding-top: 60px;
+    }
+    
+    .userprofile-sidebar {
+        top: 60px;
+        width: 280px;
+        box-shadow: var(--userprofile-shadow-lg);
+    }
+    
+    .userprofile-content {
+        padding: var(--userprofile-spacing-sm);
+    }
+    
+    .userprofile-hero {
+        padding: var(--userprofile-spacing-lg);
+    }
+    
+    .userprofile-hero__content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .userprofile-info__name {
+        font-size: 1.5rem;
+    }
+    
+    .userprofile-stats {
+        justify-content: center;
+    }
+    
+    .userprofile-avatar__wrapper {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .userprofile-mobile-toggle {
+        width: 44px;
+        height: 44px;
+        top: 70px;
+    }
+    
+    .userprofile-hero {
+        padding: var(--userprofile-spacing-md);
+    }
+    
+    .userprofile-stats {
+        flex-wrap: wrap;
+        gap: var(--userprofile-spacing-sm);
+    }
+    
+    .userprofile-card {
+        padding: var(--userprofile-spacing-md);
+    }
+    
+    .userprofile-section__title {
+        font-size: 1.5rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- Menu Responsive -->
+    <button class="userprofile-mobile-toggle" id="userprofileMobileToggle">
+        <i class="material-symbols-outlined userprofile-mobile-toggle__icon">menu</i>
+    </button>
+
+    <div class="userprofile-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="userprofile-sidebar" id="userprofileSidebar">
+            <div class="userprofile-sidebar__header">
+                <h3 class="userprofile-sidebar__title">Bienvenido</h3>
+            </div>
+            
+            <nav class="userprofile-nav">
+                <a class="userprofile-nav__link userprofile-nav__link--active" data-target="profile" onclick="scrollToUserSection('profile')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">person</i>
+                    <span>Mi Perfil</span>
+                </a>
+                
+                <a class="userprofile-nav__link" data-target="redeem" onclick="scrollToUserSection('redeem')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">redeem</i>
+                    <span>Canjear Código</span>
+                </a>
+                
+                <% if (userData.isPremium) { %>
+                <a class="userprofile-nav__link userprofile-nav__link--premium" data-target="active-plan" onclick="scrollToUserSection('active-plan')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">workspace_premium</i>
+                    <span>Plan Activo</span>
+                </a>
+                <% } else { %>
+                <a class="userprofile-nav__link" data-target="active-plan" onclick="scrollToUserSection('active-plan')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">workspace_premium</i>
+                    <span>Plan Activo</span>
+                </a>
+                <% } %>
+                
+                <a class="userprofile-nav__link" data-target="pending-plans" onclick="scrollToUserSection('pending-plans')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">schedule</i>
+                    <span>Planes Pendientes</span>
+                </a>
+                
+                <a class="userprofile-nav__link" data-target="suscriptions" onclick="scrollToUserSection('suscriptions')">
+                    <i class="material-symbols-outlined userprofile-nav__icon">receipt_long</i>
+                    <span>Transacciones</span>
+                </a>
+                
+                <a class="userprofile-nav__link" onclick="window.location='/<%= req.language %>/user/<%= user.id %>/albums'">
+                    <i class="material-symbols-outlined userprofile-nav__icon">queue_music</i>
+                    <span>Mis Playlists</span>
+                </a>
+                
+                <a class="userprofile-nav__link" onclick="window.location='/<%= req.language %>/postulacion'">
+                    <i class="material-symbols-outlined userprofile-nav__icon">edit_note</i>
+                    <span>Postularse</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="userprofile-content">
+            <!-- Loading Overlay -->
+            <div class="userprofile-loading" id="userprofileLoading">
+                <div class="userprofile-loading__spinner"></div>
+            </div>
+
+            <!-- Profile Section -->
+            <section id="profile" class="userprofile-section userprofile-section--active">
+                <!-- Profile Hero -->
+                <div class="userprofile-hero">
+                    <div class="userprofile-hero__content">
+                        <div class="userprofile-avatar">
+                            <div class="userprofile-avatar__wrapper">
+                                <img src="<%= user.avatar 
+                                    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}` 
+                                    : '/default-avatar.png' %>" 
+                                    alt="<%= user.username %>" 
+                                    class="userprofile-avatar__image">
+                            </div>
+                            <% if (userData.isPremium) { %>
+                            <div class="userprofile-avatar__badge">
+                                <i class="fas fa-crown userprofile-avatar__badge-icon"></i>
+                            </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="userprofile-info">
+                            <h1 class="userprofile-info__name"><%= user.username %></h1>
+                            <div class="userprofile-info__status">
+                                <% if (userData.isPremium) { %>
+                                    <i class="fas fa-crown"></i>
+                                    <span>Usuario Premium</span>
+                                <% } else { %>
+                                    <i class="material-symbols-outlined">verified_user</i>
+                                    <span>Usuario Estándar</span>
+                                <% } %>
+                            </div>
+                            
+                            <div class="userprofile-stats">
+                                <div class="userprofile-stats__item">
+                                    <span class="userprofile-stats__value"><%= levels.level %></span>
+                                    <span class="userprofile-stats__label">Nivel</span>
+                                </div>
+                                <div class="userprofile-stats__item">
+                                    <span class="userprofile-stats__value"><%= levels.xp %></span>
+                                    <span class="userprofile-stats__label">Experiencia</span>
+                                </div>
+                                <div class="userprofile-stats__item">
+                                    <span class="userprofile-stats__value"><%= userData.premium.pendingPlans.length %></span>
+                                    <span class="userprofile-stats__label">Planes Pendientes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level Progress -->
+                <div class="userprofile-level">
+                    <div class="userprofile-level__header">
+                        <span class="userprofile-level__badge">
+                            <i class="material-symbols-outlined">stars</i>
+                            Nivel <%= levels.level %>
+                        </span>
+                        <span class="userprofile-level__xp">
+                            <%= levels.xp %> / <%= levels.level * 100 %> XP
+                        </span>
+                    </div>
+                    <div class="userprofile-level__progress">
+                        <div class="userprofile-level__progress-bar" style="width: <%= (levels.xp / (levels.level * 100)) * 100 %>%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Redeem Section -->
+            <section id="redeem" class="userprofile-section">
+                <div class="userprofile-section__header">
+                    <h2 class="userprofile-section__title">Canjear Código Premium</h2>
+                    <p class="userprofile-section__subtitle">Ingresa tu código para activar beneficios exclusivos</p>
+                </div>
+                
+                <div class="userprofile-card userprofile-redeem">
+                    <div class="userprofile-form__group">
+                        <label class="userprofile-form__label" for="userprofileCodeInput">
+                            <i class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle;">vpn_key</i>
+                            Código de Activación
+                        </label>
+                        <input 
+                            type="text" 
+                            id="userprofileCodeInput" 
+                            class="userprofile-form__input" 
+                            placeholder="XXXX-XXXX-XXXX"
+                            maxlength="14">
+                    </div>
+                    <button class="userprofile-button" id="userprofileRedeemBtn">
+                        <i class="material-symbols-outlined">redeem</i>
+                        <span>Canjear Código</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Active Plan Section -->
+            <section id="active-plan" class="userprofile-section">
+                <div class="userprofile-section__header">
+                    <h2 class="userprofile-section__title">Plan Activo</h2>
+                    <p class="userprofile-section__subtitle">Detalles de tu suscripción actual</p>
+                </div>
+                
+                <% if (userData.premium.plan) { %>
+                    <div class="userprofile-plan userprofile-plan--premium">
+                        <div class="userprofile-plan__header">
+                            <h3 class="userprofile-plan__title"><%= userData.premium.plan %></h3>
+                            <span class="userprofile-plan__badge userprofile-plan__badge--active">Activo</span>
+                        </div>
+                        <div class="userprofile-plan__info">
+                            <div class="userprofile-plan__detail">
+                                <i class="material-symbols-outlined userprofile-plan__detail-icon">calendar_today</i>
+                                <span>Expira: <%= userData.premium.expiresAt === 'Infinity' || userData.premium.expiresAt === Infinity 
+                                    ? 'Permanente' 
+                                    : new Date(userData.premium.expiresAt).toLocaleDateString() %></span>
+                            </div>
+                            <div class="userprofile-plan__detail">
+                                <i class="material-symbols-outlined userprofile-plan__detail-icon">workspace_premium</i>
+                                <span>Acceso completo a funciones premium</span>
+                            </div>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <div class="userprofile-empty">
+                        <div class="userprofile-empty__icon">
+                            <i class="material-symbols-outlined">workspace_premium</i>
+                        </div>
+                        <h3 class="userprofile-empty__title">Sin Plan Activo</h3>
+                        <p class="userprofile-empty__description">Actualmente no tienes ningún plan premium activo</p>
+                        <button class="userprofile-button" onclick="scrollToUserSection('redeem')" style="max-width: 300px; margin: 0 auto;">
+                            <i class="material-symbols-outlined">redeem</i>
+                            <span>Activar Premium</span>
+                        </button>
+                    </div>
+                <% } %>
+            </section>
+
+            <!-- Pending Plans Section -->
+            <section id="pending-plans" class="userprofile-section">
+                <div class="userprofile-section__header">
+                    <h2 class="userprofile-section__title">Planes Pendientes</h2>
+                    <p class="userprofile-section__subtitle">Códigos canjeados que se activarán cuando expire tu plan actual</p>
+                </div>
+                
+                <% if (userData.premium.pendingPlans.length > 0) { %>
+                    <div class="userprofile-plans">
+                        <% userData.premium.pendingPlans.forEach(plan => { %>
+                            <div class="userprofile-plan">
+                                <div class="userprofile-plan__header">
+                                    <h3 class="userprofile-plan__title"><%= plan.plan %></h3>
+                                    <span class="userprofile-plan__badge userprofile-plan__badge--pending">Pendiente</span>
+                                </div>
+                                <div class="userprofile-plan__info">
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">schedule</i>
+                                        <span>Duración: <%= Math.floor(plan.duration / 86400000) %> días</span>
+                                    </div>
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">calendar_add_on</i>
+                                        <span>Canjeado: <%= new Date(plan.redeemedAt).toLocaleDateString() %></span>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <div class="userprofile-empty">
+                        <div class="userprofile-empty__icon">
+                            <i class="material-symbols-outlined">inbox</i>
+                        </div>
+                        <h3 class="userprofile-empty__title">Sin Planes Pendientes</h3>
+                        <p class="userprofile-empty__description">No tienes códigos canjeados en espera</p>
+                    </div>
+                <% } %>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="suscriptions" class="userprofile-section">
+                <div class="userprofile-section__header">
+                    <h2 class="userprofile-section__title">Historial de Transacciones</h2>
+                    <p class="userprofile-section__subtitle">Registro completo de tus compras y activaciones</p>
+                </div>
+                
+                <% if (transactions && transactions.length > 0) { %>
+                    <div class="userprofile-plans">
+                        <% transactions.forEach(transaction => { %>
+                            <div class="userprofile-plan">
+                                <div class="userprofile-plan__header">
+                                    <h3 class="userprofile-plan__title"><%= transaction.plan %></h3>
+                                    <span class="userprofile-plan__badge userprofile-plan__badge--<%= transaction.status.toLowerCase() %>">
+                                        <%= transaction.status %>
+                                    </span>
+                                </div>
+                                <div class="userprofile-plan__info">
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">payment</i>
+                                        <span><%= transaction.amount %> <%= transaction.currency %></span>
+                                    </div>
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">confirmation_number</i>
+                                        <span>ID: <%= transaction.paymentId %></span>
+                                    </div>
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">schedule</i>
+                                        <span><%= transaction.duration %></span>
+                                    </div>
+                                    <div class="userprofile-plan__detail">
+                                        <i class="material-symbols-outlined userprofile-plan__detail-icon">calendar_today</i>
+                                        <span><%= new Date(transaction.createdAt).toLocaleDateString() %></span>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <div class="userprofile-empty">
+                        <div class="userprofile-empty__icon">
+                            <i class="material-symbols-outlined">receipt_long</i>
+                        </div>
+                        <h3 class="userprofile-empty__title">Sin Transacciones</h3>
+                        <p class="userprofile-empty__description">Aún no has realizado ninguna compra</p>
+                    </div>
+                <% } %>
+            </section>
+        </main>
+    </div>
+
+<script>
+    // ========================================
+    // MOBILE MENU FUNCTIONALITY
+    // ========================================
+    const menuToggle = document.getElementById('userprofileMobileToggle');
+    const sidebar = document.getElementById('userprofileSidebar');
+    
+    menuToggle?.addEventListener('click', () => {
+        sidebar.classList.toggle('userprofile-sidebar--active');
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024) {
+            if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('userprofile-sidebar--active');
+            }
+        }
+    });
+
+    // ========================================
+    // SECTION NAVIGATION
+    // ========================================
+    function scrollToUserSection(id) {
+        const section = document.getElementById(id);
+        const navLinks = document.querySelectorAll('.userprofile-nav__link');
+        const sections = document.querySelectorAll('.userprofile-section');
+        
+        // Update active states
+        navLinks.forEach(link => link.classList.remove('userprofile-nav__link--active'));
+        document.querySelector(`[data-target="${id}"]`)?.classList.add('userprofile-nav__link--active');
+        
+        // Show loading
+        const loadingOverlay = document.getElementById('userprofileLoading');
+        loadingOverlay.style.display = 'flex';
+        
+        setTimeout(() => {
+            // Hide all sections
+            sections.forEach(s => {
+                s.style.display = 'none';
+                s.classList.remove('userprofile-section--active');
+            });
+            
+            // Show target section
+            if (section) {
+                section.style.display = 'block';
+                section.classList.add('userprofile-section--active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Hide loading
+            loadingOverlay.style.display = 'none';
+            
+            // Close mobile menu
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.remove('userprofile-sidebar--active');
+            }
+        }, 300);
+    }
+
+    // ========================================
+    // CODE INPUT FORMATTING
+    // ========================================
+    const codeInput = document.getElementById('userprofileCodeInput');
+    codeInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        let formatted = value.match(/.{1,4}/g)?.join('-') || value;
+        e.target.value = formatted;
+    });
+
+    // ========================================
+    // MODAL FUNCTIONS
+    // ========================================
+    function showSuccessModal(message, planDetails) {
+        const modal = document.querySelector('.reward-modal');
+        if (!modal) return;
+
+        const planName = modal.querySelector('.plan-name');
+        const codeDisplay = modal.querySelector('.code-display');
+        
+        if (planName) planName.textContent = message;
+        if (codeDisplay && planDetails) {
+            codeDisplay.textContent = planDetails;
+        }
+
+        modal.style.display = 'flex';
+        modal.style.opacity = '1';
+        
+        const modalContent = modal.querySelector('.modal-content');
+        if (modalContent) {
+            modalContent.style.transform = 'scale(1)';
+            modalContent.style.opacity = '1';
+        }
+
+        // Create particles effect
+        if (typeof createParticles === 'function') {
+            createParticles();
+        }
+
+        // Close button handler
+        const closeBtn = modal.querySelector('.close-modal');
+        if (closeBtn) {
+            closeBtn.onclick = () => {
+                modal.style.opacity = '0';
+                if (modalContent) {
+                    modalContent.style.transform = 'scale(0.9)';
+                    modalContent.style.opacity = '0';
+                }
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    location.reload();
+                }, 300);
+            };
+        }
+    }
+
+    function showErrorModal(message) {
+        const errorModal = document.querySelector('.error-modal');
+        if (!errorModal) {
+            // Fallback to alert if modal doesn't exist
+            alert('Error: ' + message);
+            return;
+        }
+
+        const errorMessage = errorModal.querySelector('.error-message');
+        if (errorMessage) {
+            errorMessage.textContent = message;
+        }
+        
+        errorModal.style.display = 'flex';
+        errorModal.style.opacity = '1';
+        
+        const modalContent = errorModal.querySelector('.modal-content');
+        if (modalContent) {
+            modalContent.style.transform = 'scale(1)';
+            modalContent.style.opacity = '0';
+            
+            // Animate in
+            setTimeout(() => {
+                modalContent.style.opacity = '1';
+            }, 50);
+        }
+
+        // Close button handler
+        const closeBtn = errorModal.querySelector('.error-close, .close-modal');
+        if (closeBtn) {
+            closeBtn.onclick = () => {
+                errorModal.classList.add('closing');
+                if (modalContent) {
+                    modalContent.style.transform = 'scale(0.9)';
+                    modalContent.style.opacity = '0';
+                }
+                setTimeout(() => {
+                    errorModal.style.display = 'none';
+                    errorModal.classList.remove('closing');
+                }, 300);
+            };
+        }
+
+        // Click outside to close
+        errorModal.onclick = (e) => {
+            if (e.target === errorModal) {
+                closeBtn?.click();
+            }
+        };
+    }
+
+    // ========================================
+    // PARTICLES EFFECT (for success modal)
+    // ========================================
+    function createParticles() {
+        const particlesContainer = document.querySelector('.particles');
+        if (!particlesContainer) return;
+
+        const colors = ['#5865F2', '#57F287', '#EB459E', '#FEE75C'];
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.cssText = `
+                position: absolute;
+                width: ${Math.random() * 10 + 5}px;
+                height: ${Math.random() * 10 + 5}px;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                border-radius: 50%;
+                left: 50%;
+                top: 50%;
+                --tx: ${(Math.random() - 0.5) * 400}px;
+                --ty: ${(Math.random() - 0.5) * 400}px;
+                pointer-events: none;
+            `;
+            
+            particlesContainer.appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.remove();
+            }, 1000);
+        }
+    }
+
+    // ========================================
+    // REDEEM CODE FUNCTIONALITY
+    // ========================================
+    const redeemBtn = document.getElementById('userprofileRedeemBtn');
+
+    if (redeemBtn) {
+        redeemBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            const code = codeInput?.value.trim();
+            
+            // Validation
+            if (!code) {
+                showErrorModal('Por favor ingresa un código válido');
+                return;
+            }
+
+            if (code.length < 14) {
+                showErrorModal('El código debe tener el formato XXXX-XXXX-XXXX');
+                return;
+            }
+
+            // Disable button and show loading
+            this.disabled = true;
+            const originalContent = this.innerHTML;
+            this.innerHTML = '<div class="userprofile-loading__spinner" style="width: 24px; height: 24px; border-width: 3px; margin: 0 auto;"></div>';
+
+            try {
+                const response = await fetch(`/<%= req.language %>/user/<%= user.id %>/redeem`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({ code }),
+                    credentials: 'same-origin'
+                });
+
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    throw new Error('La sesión ha expirado. Por favor, recarga la página.');
+                }
+
+                const data = await response.json();
+
+                // Handle response
+                if (!response.ok || !data.success) {
+                    // Handle specific error cases
+                    let errorMessage = data.error || 'Error al canjear el código';
+                    
+                    if (errorMessage.includes('expirado') || errorMessage.includes('expired')) {
+                        errorMessage = '⏰ Este código ha expirado';
+                    } else if (errorMessage.includes('inválido') || errorMessage.includes('invalid')) {
+                        errorMessage = '❌ Código inválido o no encontrado';
+                    } else if (errorMessage.includes('usado') || errorMessage.includes('used')) {
+                        errorMessage = '🚫 Este código ya ha sido utilizado';
+                    }
+                    
+                    showErrorModal(errorMessage);
+                    return;
+                }
+
+                // Success - Show success modal
+                const successMessage = data.message || '¡Código canjeado exitosamente!';
+                const planInfo = data.plan ? `Plan: ${data.plan}` : code;
+                
+                showSuccessModal(successMessage, planInfo);
+                
+                // Clear input
+                if (codeInput) {
+                    codeInput.value = '';
+                }
+
+            } catch (error) {
+                console.error('Error al canjear código:', error);
+                
+                let errorMessage = 'Error al procesar la solicitud';
+                
+                if (error.message.includes('sesión') || error.message.includes('JSON')) {
+                    errorMessage = '🔒 Tu sesión ha expirado. Por favor, recarga la página e inicia sesión nuevamente.';
+                } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    errorMessage = '🌐 Error de conexión. Por favor, verifica tu internet e intenta nuevamente.';
+                }
+                
+                showErrorModal(errorMessage);
+                
+            } finally {
+                // Restore button
+                this.disabled = false;
+                this.innerHTML = originalContent;
+            }
+        });
+    }
+
+    // ========================================
+    // KEYBOARD SHORTCUTS
+    // ========================================
+    document.addEventListener('keydown', (e) => {
+        // Close modals with Escape key
+        if (e.key === 'Escape') {
+            const successModal = document.querySelector('.reward-modal');
+            const errorModal = document.querySelector('.error-modal');
+            
+            if (successModal && successModal.style.display === 'flex') {
+                successModal.querySelector('.close-modal')?.click();
+            }
+            
+            if (errorModal && errorModal.style.display === 'flex') {
+                errorModal.querySelector('.error-close')?.click();
+            }
+            
+            // Close mobile menu
+            if (window.innerWidth <= 1024 && sidebar?.classList.contains('userprofile-sidebar--active')) {
+                sidebar.classList.remove('userprofile-sidebar--active');
+            }
+        }
+        
+        // Submit code with Enter key (only in redeem section)
+        if (e.key === 'Enter' && document.activeElement === codeInput) {
+            e.preventDefault();
+            redeemBtn?.click();
+        }
+    });
+
+    // ========================================
+    // SMOOTH SCROLL FOR INITIAL LOAD
+    // ========================================
+    window.addEventListener('load', () => {
+        const hash = window.location.hash.substring(1);
+        if (hash) {
+            setTimeout(() => scrollToUserSection(hash), 100);
+        }
+    });
+
+    // ========================================
+    // HANDLE PAGE VISIBILITY
+    // ========================================
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            // Pause any ongoing animations when tab is hidden
+            const loadingOverlay = document.getElementById('userprofileLoading');
+            if (loadingOverlay && loadingOverlay.style.display === 'flex') {
+                loadingOverlay.style.display = 'none';
+            }
+        }
+    });
+
+    // ========================================
+    // CONSOLE INFO (OPTIONAL)
+    // ========================================
+    console.log('%c🎮 Kazuto Bot - Usuario', 'color: #5865F2; font-size: 16px; font-weight: bold;');
+    console.log('%cPerfil Cargado', 'color: #57F287; font-size: 12px;');
+</script>
+<div class="error-modal">
+    <div class="modal-content error">
+        <div class="error-animation">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+        </div>
+        <div class="error-info">
+            <h2>¡Oops!</h2>
+            <div class="error-details">
+                <p class="error-message"></p>
+            </div>
+            <button class="close-modal error-close">Entendido</button>
+        </div>
+    </div>
+</div>
+
+<div class="reward-modal">
+    <div class="modal-content">
+        <div class="reward-animation">
+            <div class="chest">
+                <div class="gift-base"></div>
+                <div class="gift-top"></div>
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+                <div class="gift-bow"></div>
+                <div class="sparkle"></div>
+                <div class="sparkle"></div>
+                <div class="sparkle"></div>
+            </div>
+        </div>
+        <div class="reward-info">
+            <div class="particles"></div>
+            <h2>¡Código Canjeado!</h2>
+            <div class="reward-details">
+                <p class="plan-name"></p>
+                <p class="code-display"></p>
+            </div>
+            <button class="close-modal">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ========================================
+   MODAL STYLES (Add to your existing CSS)
+   ======================================== */
+
+/* Error Modal */
+.error-modal,
+.reward-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: userprofile-fadeIn 0.3s ease-out;
+}
+
+.error-modal .modal-content,
+.reward-modal .modal-content {
+    background: var(--userprofile-bg-secondary);
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    border: 1px solid var(--userprofile-border-color);
+    box-shadow: var(--userprofile-shadow-lg);
+    position: relative;
+    transform: scale(0.9);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Error Modal Specific */
+.error-modal .modal-content {
+    border: 1px solid rgba(237, 66, 69, 0.3);
+}
+
+.error-animation {
+    margin-bottom: 2rem;
+}
+
+.error-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ed4245, #ff6b6b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: userprofile-shakeError 0.5s cubic-bezier(.36,.07,.19,.97);
+}
+
+.error-icon i {
+    font-size: 40px;
+    color: white;
+}
+
+@keyframes userprofile-shakeError {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(4px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+    40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+.error-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ed4245, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.error-details {
+    margin-bottom: 2rem;
+}
+
+.error-message {
+    font-size: 1.1rem;
+    color: var(--userprofile-text-secondary);
+    line-height: 1.6;
+}
+
+.error-close,
+.close-modal {
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-primary-dark));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--userprofile-transition-base);
+    min-width: 150px;
+}
+
+.error-close:hover,
+.close-modal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+/* Success Modal Specific */
+.reward-animation {
+    margin-bottom: 2rem;
+}
+
+.chest {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    animation: userprofile-bounceIn 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+}
+
+.gift-base {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--userprofile-color-primary), var(--userprofile-color-accent));
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.3);
+    animation: userprofile-giftFloat 3s ease-in-out infinite;
+}
+
+.gift-top {
+    position: absolute;
+    width: 110px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--userprofile-color-primary-dark), var(--userprofile-color-primary));
+    border-radius: 8px;
+    top: -15px;
+    left: -5px;
+    animation: userprofile-topFloat 3s ease-in-out infinite;
+}
+
+.gift-ribbon-vertical {
+    position: absolute;
+    width: 20px;
+    height: 100px;
+    background: linear-gradient(135deg, #ffd43b, #fcc419);
+    left: 40px;
+    z-index: 1;
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    width: 100px;
+    height: 20px;
+    background: linear-gradient(135deg, #ffd43b, #fcc419);
+    top: 40px;
+    z-index: 1;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -25px;
+    left: 35px;
+    z-index: 2;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #ffd43b;
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow::before {
+    transform: rotate(-45deg);
+}
+
+.gift-bow::after {
+    transform: rotate(45deg);
+    left: 0;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: userprofile-sparkle 1.5s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { top: -20px; left: 30px; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 20px; right: -10px; animation-delay: 0.3s; }
+.sparkle:nth-child(3) { bottom: -10px; left: 40px; animation-delay: 0.6s; }
+
+@keyframes userprofile-bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes userprofile-giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes userprofile-topFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes userprofile-sparkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.reward-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: var(--userprofile-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.reward-details {
+    margin-bottom: 2rem;
+}
+
+.plan-name {
+    font-size: 1.2rem;
+    color: var(--userprofile-text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.code-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: var(--userprofile-text-secondary);
+    background: rgba(88, 101, 242, 0.1);
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: all;
+}
+
+.code-display:hover {
+    background: rgba(88, 101, 242, 0.2);
+}
+
+/* Particles Container */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10001;
+}
+
+.particle {
+    position: absolute;
+    animation: userprofile-particleFloat 1s ease-out forwards;
+}
+
+@keyframes userprofile-particleFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Closing Animation */
+.error-modal.closing,
+.reward-modal.closing {
+    pointer-events: none;
+}
+
+.error-modal.closing .modal-content,
+.reward-modal.closing .modal-content {
+    transform: scale(0.9);
+    opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .error-modal .modal-content,
+    .reward-modal .modal-content {
+        padding: 2rem;
+        width: 95%;
+    }
+    
+    .error-info h2,
+    .reward-info h2 {
+        font-size: 1.5rem;
+    }
+    
+    .chest {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .gift-base {
+        width: 80px;
+        height: 80px;
+    }
+}
+</style>
+</body>
+<%- include("../partials/footer") %>
+</html>

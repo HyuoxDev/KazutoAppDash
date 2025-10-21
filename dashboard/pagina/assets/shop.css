@@ -1,0 +1,237 @@
+/* Estilos generales */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #181818;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+header .logo h1 {
+    color: #5865F2;
+    font-size: 24px;
+}
+
+header nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 18px;
+}
+
+header nav a:hover {
+    color: #5865F2;
+}
+
+/* Diseño principal */
+.shop-main {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+/* Carrito */
+.cart {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    max-height: 400px; /* Tamaño máximo para la sección del carrito */
+    overflow-y: auto; /* Agregar scroll cuando el carrito crezca */
+}
+
+.cart-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #5865F2;
+}
+
+.cart h2 {
+    font-size: 22px;
+    color: #5865F2;
+}
+
+.cart-items ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    color: #c0392b;
+}
+
+.buy-btn {
+    background-color: #5865F2;
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #4752c4;
+}
+
+/* Productos */
+.products h2 {
+    font-size: 28px;
+    color: #5865F2;
+    margin-bottom: 20px;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-item {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-10px);
+}
+
+.add-to-cart-btn {
+    background-color: #5865F2;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #4752c4;
+}
+
+/* Estilo para el banner */
+.banner {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    position: fixed;
+    top: 50px; /* 50px para que esté debajo del header */
+    right: 20px; /* Posicionado a la derecha */
+    width: auto;
+    max-width: 300px;
+    border-radius: 5px;
+    display: none; /* Inicialmente oculto */
+    z-index: 1000;
+}
+
+.banner i {
+    margin-right: 10px; /* Espacio entre el ícono y el texto */
+}
+
+/* Estilo para la barra de progreso */
+.progress-bar {
+    width: 100%;
+    background-color: #ddd;
+    height: 5px;
+    margin-top: 5px;
+    border-radius: 5px;
+}
+
+.progress-bar-inner {
+    height: 100%;
+    background-color: #76d7c4; /* Color verde */
+    width: 100%; /* Inicia al 100% */
+    border-radius: 5px;
+}
+
+/* Media Queries para pantallas pequeñas */
+@media (max-width: 768px) {
+    /* Cambiar el diseño del carrito y productos para pantallas pequeñas */
+    .shop-main {
+        grid-template-columns: 1fr; /* Solo una columna */
+    }
+
+    .cart {
+        max-height: none; /* El carrito se expandirá completamente en pantallas pequeñas */
+        overflow-y: visible; /* No es necesario el scroll en pantallas pequeñas */
+    }
+
+    .products h2 {
+        font-size: 24px;
+    }
+
+    .product-list {
+        grid-template-columns: 1fr 1fr; /* Dos columnas en pantallas pequeñas */
+    }
+
+    .product-item {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Hacer que los elementos sean más pequeños en pantallas aún más pequeñas */
+    header .logo h1 {
+        font-size: 20px;
+    }
+
+    header nav a {
+        font-size: 16px;
+    }
+
+    .products h2 {
+        font-size: 20px;
+    }
+
+    .buy-btn, .add-to-cart-btn {
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+}

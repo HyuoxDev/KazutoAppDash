@@ -1,0 +1,240 @@
+<%- include("../../partials/header", { bot, user, path, title: `${guild.name} | Sugerencias` }) %>
+<body background="https://imgur.com/ySuXtcK.png">
+
+  <link rel="stylesheet" href="/plsgg.css">
+   <script src="/dash.js"></script>
+    <link rel="stylesheet" type="text/css" href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.min.css">
+
+    <% if (alert) { %>
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  <%= alert %>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+    <% } %>
+  
+    
+<div style="text-align: center;">
+<%- guild.icon ? `<img src="https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}" class="card__image2"> ` : `<img src="https://media.discordapp.net/attachments/1053796300824518727/1054123672081797150/fotoefectos.com_.jpg?width=390&height=390" class="card__image2">` %>
+</div>
+    
+      <div style="margin-top:2%">
+    <%- `<h1 id="titulo-2" style="text-align: center; color: #415675">${guild.name}</h1> ` %>
+  <%- `<h6 id="titulo-2" style="text-align: center; color: #415675">Configuración de Sugerencias</h6> ` %>
+     </div>
+  
+<center>
+       <button class="buttonback" id="titulo-2" name="button" tyle="button" onclick="window.location.href='/dashboard/<%= guild.id %>/server'"><i class="fa-solid fa-circle-arrow-left"></i> Volver</button>
+
+</center>
+  <br>
+      <br>
+    
+<!-- pl -->
+
+    <div class="con" style="margin-top:-10%">
+     <div class="card-group">
+          <div class="slide-container"> 
+           <div class="slide-content">
+             <div class="card-wrapper">
+              <div class="card" id="card">
+                
+                 <div class="image-content">
+                                    <span class="overlay"></span> 
+                  <div class="card-image">
+                    <image src="https://icons-for-free.com/download-icon-hashtag-1320568243234898480_512.png" alt="mod" class="card-img">
+                                                          
+                </div>
+                </div>
+                <div class="card-content">
+                  <h2 class="name">Canal de Sugerencias</h2>
+                  <p class="description">Selecciona un canal de Sugerencias</p>
+    <form method="POST">  
+      <section>
+    <select class="Select" style="margin:10px 0" class="form-control" name="csgg">
+       <option disabled>   <image src="https://icons-for-free.com/download-icon-hashtag-1320568243234898480_512.png" alt="mod" class="card-img"> </option>
+      <option disabled>Selecciona un Canal </option>
+  <% guild.channels.cache.filter(ch => ch.type === "text" && ch.name !== "#").forEach((c) => { %>
+                    <option>#<%= c.name %></option>
+                <% }); %>
+      </select> 
+       </section>
+                  <button class="buttondone" name="updateC">Guardar <i class="fa-solid fa-circle-check"></i></button>
+                  <button class="button-info">Información <i class="fa-regular fa-circle-question"></i></button>
+                  <p style="color:white;font-size:10px;"> Seguridad</p>
+                  <form method="GET">
+                       <button name="la" type="button" id="switch" class="btn btn-secondary btn-toggle" data-toggle="button" aria-pressed="false" autocomplete="off" style="margin-left:5px;" disabled>
+       </button> <a id="1" style="color:white;font-size:12px">Desactivado</a>
+                  </form>
+                </form>
+                </div>
+                
+               </div>
+               </div>
+             
+           </div>
+          </div>   
+       <br>
+       <!-- --->
+       
+       <!--- --->
+              </div>   
+     
+      </div>
+
+                  <br>
+                  <br>
+<div class="con" style="margin-top:-10%">
+     <div class="card-group">
+          <div class="slide-container"> 
+           <div class="slide-content">
+             <div class="card-wrapper">
+              <div class="card">
+                
+                 <div class="image-content">
+                                    <span class="overlay"></span> 
+                  <div class="card-image">
+                    <image src="https://gifdb.com/images/high/pixel-art-aesthetic-cute-ghost-3fm9e0u69ko69g2g.gif" alt="mod" class="card-img">
+                                                          
+                </div>
+                </div>
+                <div class="card-content">
+                  <h2 class="name">Reacciones</h2>
+                  <p class="description">Escoge un emoji</p>
+    <form method="POST">  
+      <section>
+        <a style="color:white;font-size:10px">Voto Si</a>
+    <select class="Select" style="margin:10px 0" class="form-control" name="esggy">
+
+      <option disabled>Selecciona un emoji </option>
+  <% guild.emojis.cache.filter(e => e.name).forEach((c) => { %>
+                    <option><%= c.name %></option>
+                <% }); %>
+      </select> 
+       </section>
+     <section>
+        <a style="color:white;font-size:10px">Voto No</a>
+    <select class="Select" style="margin:10px 0" class="form-control" name="esggn">
+
+      <option disabled>Selecciona un emoji </option>
+  <% guild.emojis.cache.filter(e => e.name).forEach((c) => { %>
+                    <option><%= c.name %></option>
+                <% }); %>
+      </select> 
+       </section>
+                <center>  <button  class="buttondone" name="updateE">Guardar <i class="fa-solid fa-circle-check"></i></button> </center>
+
+    
+                </form>
+                </div>
+                
+               </div>
+               </div>
+             
+           </div>
+          </div>   
+       <br>
+       <!-- --->
+                <div class="slide-container"> 
+           <div class="slide-content">
+             <div class="card-wrapper">
+              <div class="card">
+                
+                <div class="image-content">
+                                    <span class="overlay"></span> 
+                  <div class="card-image">
+                    <image src="https://media.tenor.com/WrR1Rxwxw3sAAAAM/nezuko-running.gif" alt="mod" class="card-img">
+                                                          
+                </div>
+                </div>
+                <div class="card-content">
+                  <h2 class="name">Muy Pronto</h2>
+                  <p class="description">¿?</p>
+
+                  <button class="button">Gestionar <i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="button-info">Información <i class="fa-regular fa-circle-question"></i></button>
+                </div>
+                
+               </div>
+               </div>
+             
+           </div>
+          </div>  
+       <br>
+       <!-- --->
+                 <div class="slide-container"> 
+           <div class="slide-content">
+             <div class="card-wrapper">
+              <div class="card">
+                
+                <div class="image-content">
+                                    <span class="overlay"></span> 
+                  <div class="card-image">
+                    <image src="https://media.tenor.com/WrR1Rxwxw3sAAAAM/nezuko-running.gif" alt="mod" class="card-img">
+                                                          
+                </div>
+                </div>
+                <div class="card-content">
+                  <h2 class="name">Muy Pronto</h2>
+                  <p class="description">¿?</p>
+
+                  <button class="button">Gestionar <i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="button-info">Información <i class="fa-regular fa-circle-question"></i></button>
+                </div>
+                
+               </div>
+               </div>
+             
+           </div>
+          </div>  
+<br>
+       
+
+       
+       <!--- --->
+              </div>   
+     
+      </div>
+
+
+ <script>
+var mybutton = document.getElementById("myBtn");
+
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+}
+
+
+function topFunction() {
+
+  document.body.scrollTop = 0; 
+  document.documentElement.scrollTop = 0; 
+
+}
+</script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha.6/js/bootstrap.min.js'></script>
+
+
+<script>
+const button = document.getElementById("switch").onclick = async function(){
+
+  var x = document.getElementById("1");
+  if (x.innerHTML === "Desactivado") {
+    x.innerHTML = "Activado";
+    console.log("si")
+        
+  } else {
+    x.innerHTML = "Desactivado";
+    
+       console.log("si")
+  }
+
+
+}
+</script>   

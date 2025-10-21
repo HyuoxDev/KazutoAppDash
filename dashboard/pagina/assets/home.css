@@ -1,0 +1,288 @@
+body {
+  background-color: #000;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-direction: column;
+}
+
+.icon-container {
+  position: relative;
+}
+
+.bot-icon {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.bot-icon:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.hover-text {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: none;
+}
+
+.title-description {
+  text-align: center;
+}
+
+.halloween-title {
+  font-size: 3em;
+  font-family: 'DM Sans' bold;
+  color: #e74c3c;
+  text-shadow: 2px 2px 5px #000;
+  animation: spooky 3s infinite alternate;
+}
+
+@keyframes spooky {
+  0% {
+    color: #e74c3c;
+    text-shadow: 2px 2px 5px #000;
+  }
+  100% {
+    color: #ff9800;
+    text-shadow: 4px 4px 10px #000;
+  }
+}
+
+.bot-description {
+  font-size: 1.2em;
+  margin-top: 10px;
+  color: #b9bbbe;
+}
+
+.features-section {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.feature-card {
+  background-color: #202225;
+  border-radius: 15px;
+  width: 30%;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.feature-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.feature-image-container {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.feature-icon-large {
+  width: 100%;
+  height: auto;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.feature-text {
+  padding: 20px;
+}
+
+.extra-buttons {
+  margin-top: 30px;
+}
+
+.styled-button {
+  background-color: #5865F2;
+  color: #ffffff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  margin: 10px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.styled-button:hover {
+  background-color: #ffffff;
+  color: #5865F2;
+  transform: scale(1.1);
+}
+
+.invite-button {
+  background-color: #ffffff;
+  color: #000;
+}
+
+.invite-button:hover {
+  background-color: #5865F2;
+  color: #ffffff;
+}
+
+.support-button {
+  background-color: #5865F2;
+  color: #ffffff;
+}
+
+.support-button:hover {
+  background-color: #ffffff;
+  color: #000;
+}
+
+.additional-section {
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.example-card {
+  background-color: #2b2e33;
+  border-radius: 15px;
+  padding: 20px;
+  width: 40%;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.example-card:hover {
+  transform: scale(1.05);
+}
+.feature-icon-expandable {
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.feature-icon-expandable.expanded {
+  width: 100%;
+  height: auto;
+  transition: all 0.3s ease-in-out;
+}
+
+.faq-section {
+  background-color: #202225;
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 50px;
+  text-align: left;
+  color: #ffffff;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.accordion {
+  background-color: #333;
+  color: #fff;
+  cursor: pointer;
+  padding: 15px;
+  width: 100%;
+  border: none;
+  outline: none;
+  text-align: left;
+  font-size: 1.2em;
+  transition: background-color 0.3s ease;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.accordion i {
+  margin-right: 10px;
+}
+
+.accordion.active {
+  background-color: #444;
+}
+
+.panel {
+  padding: 0 15px;
+  display: none;
+  background-color: #2e2e2e;
+  overflow: hidden;
+  color: #b9bbbe;
+  margin-top: 5px;
+  border-radius: 5px;
+}
+@media (max-width: 768px) {
+  .feature-card {
+    width: 100%; /* Cada tarjeta ocupa todo el ancho en pantallas pequeñas */
+    margin-bottom: 20px; /* Espaciado inferior entre tarjetas */
+  }
+  
+  .features-section {
+    flex-direction: column; /* Cambia a una columna para pantallas pequeñas */
+    align-items: center; /* Centra las tarjetas en el contenedor */
+  }
+  
+  .halloween-title {
+    font-size: 2em; /* Tamaño de fuente más pequeño para el título */
+  }
+  
+  .bot-description {
+    font-size: 1em; /* Tamaño de fuente más pequeño para la descripción */
+  }
+  
+  .styled-button {
+    width: 100%; /* Botones ocupan todo el ancho */
+    padding: 15px; /* Espaciado uniforme */
+  }
+  
+  .example-card {
+    width: 90%; /* Ejemplo de tarjeta ocupa un ancho del 90% */
+  }
+}
+.widget-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px;
+}
+
+.widget-link {
+  text-decoration: none; /* Elimina el subrayado */
+  border-radius: 10px; /* Bordes redondeados */
+  overflow: hidden; /* Esconde el desbordamiento */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra sutil */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transiciones suaves */
+}
+
+.widget-link:hover {
+  transform: scale(1.05); /* Efecto de aumento al pasar el ratón */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Aumenta la sombra al pasar el ratón */
+}
+
+.widget-image {
+  display: block; /* Quita el espacio debajo de la imagen */
+  width: 100%; /* Ancho completo */
+  height: auto; /* Mantiene la proporción */
+}

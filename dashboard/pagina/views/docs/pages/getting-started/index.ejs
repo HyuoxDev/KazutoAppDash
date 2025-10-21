@@ -1,0 +1,12 @@
+<div class="section-content">
+  <header class="section-header">
+    <h1><%= title %></h1>
+    <p class="section-description"><%= description %></p>
+  </header>
+  <% if (banner) { %>
+    <div class="section-banner" style="background-image: url('<%= banner %>');"></div>
+  <% } %>
+  <main class="section-body">
+    <%= content %>
+  </main>
+</div>

@@ -1,0 +1,688 @@
+<%- include("../partials/header", { bot, user, path, title: `Perfil de ${user.username}` }) %>
+<style>
+/* Variables del tema (basadas en el segundo archivo) */
+:root {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #2C2F33;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --status-completed: #57F287;
+    --status-pending: #FFA801;
+    --status-cancelled: #ED4245;
+    --transition-speed: 0.4s;
+    --ease-type: ease-in-out;
+}
+
+/* Ajustes para el tema claro */
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #f0f0f0;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+    --status-completed: #57F287;
+    --status-pending: #FFA801;
+    --status-cancelled: #ED4245;
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Encabezado de suscripción con animaciones */
+.subscription-header {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.subscription-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(88, 101, 242, 0.1), transparent 70%);
+    animation: pulse 10s infinite ease-in-out;
+    z-index: -1;
+}
+
+.subscription-title {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.subscription-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Partículas en el fondo */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: particleFloat 15s infinite linear;
+    opacity: 0.3;
+}
+
+/* Estado de suscripción */
+.subscription-status {
+    margin: 2rem auto 4rem;
+    max-width: 800px;
+    animation: slideIn 0.6s ease-out 0.2s backwards;
+}
+
+.status-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s var(--ease-type);
+    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px var(--card-hover-shadow);
+    border-color: var(--primary);
+}
+
+.status-card.premium {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+}
+
+.status-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.status-card:hover::before {
+    left: 100%;
+}
+
+.status-icon {
+    font-size: 2.5rem;
+    margin-right: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    flex-shrink: 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.status-card.premium .status-icon {
+    color: #FFD700;
+    animation: pulse 2.5s infinite;
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-info h2 {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.status-info p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.status-info span {
+    font-weight: bold;
+}
+
+/* Historial de transacciones */
+.transaction-history {
+    margin-top: 4rem;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.transaction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.transaction-card {
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--card-border);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    position: relative;
+}
+
+.transaction-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 20px 40px var(--card-hover-shadow);
+    border-color: var(--primary);
+}
+
+.transaction-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.transaction-card:hover::before {
+    left: 100%;
+}
+
+.transaction-header {
+    background: rgba(88, 101, 242, 0.1);
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    position: relative;
+    z-index: 1;
+}
+
+.transaction-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--primary);
+    text-transform: capitalize;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.transaction-badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+}
+
+.transaction-badge.completed {
+    background: var(--status-completed);
+    color: white;
+}
+
+.transaction-badge.pending {
+    background: var(--status-pending);
+    color: white;
+}
+
+.transaction-badge.cancelled {
+    background: var(--status-cancelled);
+    color: white;
+}
+
+.transaction-details {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.transaction-details p {
+    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    position: relative;
+    padding-left: 1.8rem;
+}
+
+.transaction-details i {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.transaction-details span {
+    font-weight: 600;
+    color: var(--text);
+    margin-left: 0.3rem;
+}
+
+.no-transactions {
+    background: var(--surface);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 16px;
+    margin-top: 2rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--card-border);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.no-transactions i {
+    font-size: 3rem;
+    color: var(--primary);
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.no-transactions p {
+    font-size: 1.2rem;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-1000px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CTA para premium */
+.premium-cta {
+    margin-top: 5rem;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+.premium-cta::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 70%);
+    top: -50%;
+    left: -50%;
+    animation: pulse 10s infinite;
+}
+
+.premium-cta h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.premium-cta p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+    position: relative;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: #FFD700;
+    color: #2d3436;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button i {
+    font-size: 1.2rem;
+}
+
+/* Diseño responsivo */
+@media (max-width: 992px) {
+    .transaction-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .subscription-title {
+        font-size: 2.5rem;
+    }
+    
+    .status-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+    }
+    
+    .status-icon {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+    }
+    
+    .transaction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+    }
+    
+    .subscription-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .transaction-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .status-info h2 {
+        font-size: 1.6rem;
+    }
+}
+</style>
+
+<div class="container" style="margin-top:5%">
+    <!-- Partículas en el fondo -->
+    <div class="particles">
+        <% for(let i = 0; i < 20; i++) { %>
+            <div class="particle" style="
+                left: <%= Math.random() * 100 %>%; 
+                top: <%= Math.random() * 100 %>%;
+                animation-delay: <%= Math.random() * 5 %>s;
+                animation-duration: <%= 15 + Math.random() * 10 %>s;
+            "></div>
+        <% } %>
+    </div>
+
+    <div class="subscription-header">
+        <h1 class="subscription-title">Historial de Suscripción</h1>
+        <p class="subscription-subtitle">Revisa el estado actual de tu suscripción y el historial de todas tus transacciones</p>
+    </div>
+
+    <div class="subscription-status">
+        <% if (userData.isPremium) { %>
+            <div class="status-card premium">
+                <div class="status-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="status-info">
+                    <h2>¡Eres Premium!</h2>
+                    <p>Plan: <span>Premium <%= userData.premium.plan || 'Estándar' %></span></p>
+                    <p>Fecha de inicio: <span><%= new Date(userData.premium.redeemedAt).toLocaleDateString() %></span></p>
+                    <p>Expira: <span><%= new Date(userData.premium.expiresAt).toLocaleDateString() %></span></p>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="status-card">
+                <div class="status-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="status-info">
+                    <h2>Plan Gratuito</h2>
+                    <p>Actualmente estás usando el plan gratuito con funciones limitadas.</p>
+                    <p>¡Actualiza a premium para desbloquear todas las características!</p>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <div class="transaction-history">
+        <h2 class="section-title">Historial de Transacciones</h2>
+        
+        <% if (transactions && transactions.length > 0) { %>
+            <div class="transaction-grid">
+                <% transactions.forEach((transaction, index) => { %>
+                    <div class="transaction-card" style="animation-delay: <%= 0.1 * index %>s; animation: fadeInUp 0.8s ease-out <%= 0.1 * index %>s backwards;">
+                        <div class="transaction-header">
+                            <h3><i class="fas fa-tag"></i> <%= transaction.plan %></h3>
+                            <span class="transaction-badge <%= transaction.status.toLowerCase() %>">
+                                <%= transaction.status %>
+                            </span>
+                        </div>
+                        <div class="transaction-details">
+                            <p>
+                                <i class="fas fa-receipt"></i>
+                                ID de Pago: <span><%= transaction.paymentId %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-receipt"></i>
+                                Código: <span><%= transaction.code %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-calendar-alt"></i>
+                                Fecha: <span><%= new Date(transaction.createdAt).toLocaleDateString() %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-hourglass-half"></i>
+                                Duración: <span><%= transaction.duration %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-money-bill-wave"></i>
+                                Monto: <span><%= transaction.amount %> <%= transaction.currency %></span>
+                            </p>
+                            <% if (transaction.status === 'COMPLETED') { %>
+                                <p>
+                                    <i class="fas fa-check-circle"></i>
+                                    Procesado el: <span><%= new Date(transaction.processedAt || transaction.createdAt).toLocaleDateString() %></span>
+                                </p>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="no-transactions">
+                <i class="fas fa-receipt"></i>
+                <p>No tienes transacciones registradas todavía.</p>
+            </div>
+        <% } %>
+    </div>
+
+    <% if (!user.isPremium) { %>
+        <div class="premium-cta">
+            <h2>¡Actualiza a Premium Hoy!</h2>
+            <p>Obtén acceso a todas las funciones exclusivas, comandos premium y soporte prioritario.</p>
+            <a href="/premium" class="cta-button">
+                <i class="fas fa-crown"></i>
+                Ver Planes Premium
+            </a>
+        </div>
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>

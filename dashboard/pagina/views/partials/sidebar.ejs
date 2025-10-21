@@ -1,0 +1,395 @@
+<!-- views/partials/header.ejs -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Bot Documentation</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/docs.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+
+<!-- views/partials/sidebar.ejs -->
+<aside class="docs-sidebar">
+    <nav class="sidebar-nav" style="margin-top:20%">
+        <div class="sidebar-header">
+            <input type="text" placeholder="Buscar..." class="search-input">
+        </div>
+
+        <% for (const section in sections) { %>
+            <div class="sidebar-section">
+                <h3 class="sidebar-section-title">
+                    <i data-lucide="folder" class="section-icon"></i>
+                    <%= sections[section].title %>
+                </h3>
+
+                <ul class="sidebar-links">
+                    <% if (sections[section].subsections) { %>
+                        <% for (const sub in sections[section].subsections) { %>
+                            <li>
+                                <a href="/<%= req.lang %>/docs/<%= section %>/<%= sub %>" 
+                                   class="sidebar-link <%= currentSection === sub ? 'active' : '' %>">
+                                    <i data-lucide="file-text" class="sidebar-icon"></i>
+                                    <%= sections[section].subsections[sub].title %>
+                                </a>
+                            </li>
+                        <% } %>
+                    <% } else { %>
+                        <li>
+                            <a href="/<%= req.lang %>/docs/<%= section %>" 
+                               class="sidebar-link <%= currentSection === section ? 'active' : '' %>">
+                                <i data-lucide="file-text" class="sidebar-icon"></i>
+                                <%= sections[section].title %>
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        <% } %>
+    </nav>
+</aside>
+
+<!-- Add this JavaScript at the end of your body tag -->
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile navigation toggle
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const sidebar = document.querySelector('.docs-sidebar');
+    const navbar = document.querySelector('.navbar-menu');
+
+    mobileToggle.addEventListener('click', () => {
+        mobileToggle.classList.toggle('active');
+        sidebar.classList.toggle('active');
+        navbar.classList.toggle('active');
+    });
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Búsqueda en tiempo real
+    const searchInput = document.querySelector('.search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const links = document.querySelectorAll('.sidebar-link');
+            
+            links.forEach(link => {
+                const text = link.textContent.toLowerCase();
+                const listItem = link.parentElement;
+                listItem.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+    }
+});
+
+</script>
+<style>
+:root {
+  --sidebar-width: 280px;
+  --header-height: 60px;
+  --primary-color: #5865F2;
+  --text-color: #ffffff;
+  --bg-color: #110f0f;
+  --sidebar-bg: #1a1919;
+  --code-bg: #2f3136;
+}
+
+[data-theme='light'] {
+  --text-color: #2c2c2c;
+  --bg-color: #ffffff;
+  --sidebar-bg: #f5f5f5;
+  --code-bg: #f0f0f0;
+}
+
+.docs-container {
+  display: flex;
+  min-height: 100vh;
+  padding-top: var(--header-height);
+}
+
+/* Sidebar Styles */
+.docs-sidebar {
+    width: var(--sidebar-width, 280px);
+    background: var(--sidebar-bg, #1a1919);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 1rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    color: var(--text-color, #fff);
+}
+
+.sidebar-nav {
+    padding: 1rem;
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar-section-title {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--primary-color, #5865F2);
+    margin-bottom: 1rem;
+}
+
+.section-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.5rem;
+}
+
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    color: var(--text-color, #fff);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.sidebar-link:hover {
+    background: rgba(88, 101, 242, 0.1);
+}
+
+.sidebar-link.active {
+    background: var(--primary-color, #5865F2);
+    color: white;
+}
+
+.sidebar-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.75rem;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .docs-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .docs-sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+/* Main Content Styles */
+.docs-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  max-width: calc(100% - var(--sidebar-width));
+}
+
+.docs-banner {
+  position: relative;
+  height: 200px;
+  margin: -2rem -2rem 2rem;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.banner-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.banner-description {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Documentation Content Styles */
+.content-section {
+  margin-bottom: 3rem;
+}
+
+.content-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+}
+
+.content-text {
+  line-height: 1.7;
+  color: var(--text-color);
+}
+
+code {
+  background: var(--code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .docs-sidebar {
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .docs-sidebar.active {
+    transform: translateX(0);
+  }
+
+  .docs-content {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .docs-banner {
+    height: 150px;
+  }
+
+  .banner-title {
+    font-size: 2rem;
+  }
+}
+/* Añade esto a tu archivo docs.css */
+
+/* Sidebar Icons */
+.sidebar-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    opacity: 0.8;
+}
+
+.sidebar-link:hover .sidebar-icon {
+    opacity: 1;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle i {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show/hide icons based on theme */
+[data-theme='dark'] .light-icon,
+[data-theme='light'] .dark-icon {
+    display: none;
+}
+
+/* Mobile Sidebar Overlay */
+@media (max-width: 768px) {
+    .docs-sidebar.active::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--sidebar-bg);
+        z-index: -1;
+    }
+
+    .sidebar-link {
+        padding: 1rem;
+    }
+
+    .sidebar-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Active Link Styles */
+.sidebar-link.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.sidebar-link.active .sidebar-icon {
+    opacity: 1;
+}
+
+/* Smooth Scrolling for Sidebar */
+.docs-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) transparent;
+}
+
+.docs-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.docs-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.docs-sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+</style>
+
+</body>

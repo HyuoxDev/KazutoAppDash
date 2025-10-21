@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reclamo de Código Premium</title>
+    <style>
+        /* Aquí puedes agregar estilos CSS para tu página */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .success-message {
+            color: green;
+        }
+        .error-message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <% if (success) { %>
+            <h2 class="success-message">¡Felicidades <%= username %>!</h2>
+            <p>Has reclamado el código de premium con éxito.</p>
+        <% } else { %>
+            <h2 class="error-message">Error al reclamar el código premium</h2>
+            <p><%= errorMessage %></p>
+        <% } %>
+        <!-- Aquí puedes agregar más contenido HTML si es necesario -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,819 @@
+<%- include("../partials/header", { bot, user, path, title: "Customización" }) %>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    .page-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+    
+    .page-title {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 2rem;
+        text-align: center;
+        font-weight: 700;
+    }
+    
+    .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+    
+    .profile-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    /* Preview Section */
+    .preview-section {
+        background: var(--surface);
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        height: fit-content;
+        position: sticky;
+        top: 2rem;
+    }
+    
+    .preview-title {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        font-weight: 600;
+    }
+    
+    .preview-container {
+        width: 100%;
+        height: 300px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        background: var(--background);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+    
+    .preview-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(88, 101, 242, 0.25);
+    }
+    
+    .banner-preview {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        transition: all 0.5s ease;
+    }
+    
+    .profile-info-container {
+        position: absolute;
+        bottom: 20px;
+        left: 30px;
+        display: flex;
+        align-items: flex-end;
+        gap: 15px;
+    }
+    
+    .profile-picture-container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .profile-picture-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 5px solid var(--surface);
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease;
+    }
+    
+    .profile-text {
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        padding-bottom: 10px;
+    }
+    
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .profile-tag {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+    
+    .decoration-container {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        pointer-events: none;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+    
+    .decoration-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+    }
+    
+    /* Customization Section */
+    .customization-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .customization-card {
+        background: var(--surface);
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem 2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .customization-card:hover {
+        border-color: var(--primary-light);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-title {
+        font-size: 1.3rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .card-icon {
+        width: 24px;
+        height: 24px;
+        color: var(--primary);
+    }
+    
+    .input-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .input-group:last-child {
+        margin-bottom: 0;
+    }
+    
+    .input-label {
+        font-size: 1rem;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .input-note {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+    }
+    
+    .imgur-input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 2px solid var(--card-border);
+        border-radius: 10px;
+        background: var(--background);
+        color: var(--text);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .imgur-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+    }
+    
+    .input-with-button {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .reset-button {
+        background: var(--background);
+        border: 2px solid var(--card-border);
+        border-radius: 10px;
+        padding: 0.8rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+    
+    .reset-button:hover {
+        background: var(--background-hover);
+        border-color: var(--primary-light);
+    }
+    
+    .reset-button svg {
+        width: 20px;
+        height: 20px;
+        color: var(--text);
+    }
+    
+    .decorations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+    
+    .decoration-option {
+        background: var(--background);
+        border: 2px solid var(--card-border);
+        border-radius: 12px;
+        padding: 0.8rem 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    
+    .decoration-option:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-light);
+        background: var(--background-hover);
+    }
+    
+    .decoration-option.active {
+        border-color: var(--primary);
+        background: rgba(88, 101, 242, 0.1);
+    }
+    
+    .decoration-option img {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .decoration-option.active img {
+        transform: scale(1.1);
+    }
+    
+    .decoration-name {
+        font-size: 0.85rem;
+        color: var(--text);
+    }
+    
+    .save-button-container {
+        margin-top: 1rem;
+    }
+    
+    .save-profile {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .save-profile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+    }
+    
+    .save-profile:active {
+        transform: translateY(0);
+    }
+    
+    .save-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+        .profile-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .preview-section {
+            position: relative;
+            top: 0;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1rem;
+        }
+        
+        .preview-container {
+            height: 250px;
+        }
+        
+        .profile-picture-preview {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .profile-name {
+            font-size: 1.3rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .decorations-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    
+    /* Toast Notification */
+    .toast-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+    
+    .toast {
+        background: var(--surface);
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .toast-success {
+        border-left: 4px solid #4CAF50;
+    }
+    
+    .toast-error {
+        border-left: 4px solid #F44336;
+    }
+    
+    .toast-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .toast-success .toast-icon {
+        color: #4CAF50;
+    }
+    
+    .toast-error .toast-icon {
+        color: #F44336;
+    }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <h1 class="page-title">Personaliza tu Perfil</h1>
+        <p class="page-subtitle">Haz que tu perfil destaque con una combinación única de banner, foto y decoraciones</p>
+        
+        <div class="profile-layout">
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <h2 class="preview-title">Vista Previa</h2>
+                <div class="preview-container">
+                    <div class="banner-preview" id="bannerPreview">
+                        <div class="profile-info-container">
+                            <div class="profile-picture-container">
+                                <div class="profile-picture-preview" id="profilePicPreview"></div>
+                                <div id="decorationContainer" class="decoration-container"></div>
+                            </div>
+                            <div class="profile-text">
+                                <div class="profile-name"><%= user.username %></div>
+                                <div class="profile-tag">@<%= user.username.toLowerCase() %></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Customization Section -->
+            <section class="customization-section">
+                <!-- Banner Customization -->
+                <div class="customization-card">
+                    <h3 class="card-title">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Banner
+                    </h3>
+                    <div class="input-group">
+                        <label class="input-label">URL de tu Banner</label>
+                        <div class="input-with-button">
+                            <input type="text" class="imgur-input" id="bannerInput" 
+                                placeholder="Pega el enlace de tu banner de Imgur aquí...">
+                            <button class="reset-button" id="resetBanner" title="Restaurar banner por defecto">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="input-note">Recomendado: Imagen de 1200x400 píxeles. Solo se aceptan enlaces de Imgur.</p>
+                    </div>
+                </div>
+                
+                <!-- Profile Picture Customization -->
+                <div class="customization-card">
+                    <h3 class="card-title">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Foto de Perfil
+                    </h3>
+                    <div class="input-group">
+                        <label class="input-label">URL de tu Foto de Perfil</label>
+                        <div class="input-with-button">
+                            <input type="text" class="imgur-input" id="profilePicInput" 
+                                placeholder="Pega el enlace de tu foto de perfil de Imgur aquí...">
+                            <button class="reset-button" id="resetProfilePic" title="Restaurar foto por defecto">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="input-note">Recomendado: Imagen cuadrada de 400x400 píxeles. Solo se aceptan enlaces de Imgur.</p>
+                    </div>
+                </div>
+                
+                <!-- Decorations Customization -->
+                <div class="customization-card">
+                    <h3 class="card-title">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                        Decoraciones
+                    </h3>
+                    <div class="input-group">
+                        <label class="input-label">Selecciona una decoración para tu perfil</label>
+                        <div class="decorations-grid" id="decorationsGrid">
+                            <!-- Las decoraciones se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Save Button -->
+                <div class="customization-card save-button-container">
+                    <button class="save-profile" id="saveButton">
+                        <svg class="save-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Guardar Personalización
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+    // Definición de decoraciones disponibles
+    const decorations = [
+        { 
+            id: 'kirby', 
+            name: 'Kirby', 
+            url: 'https://art.pixilart.com/020a56f3e72d1e2.png?size=50', 
+            position: { bottom: '-25px', left: '-25px' }
+        },
+        { 
+            id: 'sonic', 
+            name: 'Sonic', 
+            url: '/files/kazutoicon.png', 
+            position: { bottom: '-25px', right: '-25px' }
+        },
+        { 
+            id: 'mario', 
+            name: 'Mario', 
+            url: '/files/kazutoicon.png', 
+            position: { top: '-25px', left: '-25px' }
+        },
+        { 
+            id: 'pikachu', 
+            name: 'Pikachu', 
+            url: '/files/kazutoicon.png', 
+            position: { top: '-25px', right: '-25px' }
+        },
+        { 
+            id: 'link', 
+            name: 'Link', 
+            url: '/files/kazutoicon.png', 
+            position: { top: '50%', left: '-25px', transform: 'translateY(-50%)' }
+        },
+        { 
+            id: 'samus', 
+            name: 'Samus', 
+            url: '/files/kazutoicon.png', 
+            position: { top: '50%', right: '-25px', transform: 'translateY(-50%)' }
+        },
+        { 
+            id: 'none', 
+            name: 'Ninguna', 
+            url: '/files/none.png', 
+            position: { display: 'none' }
+        }
+    ];
+
+    // Valores por defecto
+    const DEFAULT_BANNER = "https://kazutobot.xyz/files/banner.png";
+    const DEFAULT_PROFILE_PIC = "https://kazutobot.xyz/files/kazutoicon.png";
+    
+    // Referencias DOM
+    const bannerInput = document.getElementById('bannerInput');
+    const profilePicInput = document.getElementById('profilePicInput');
+    const bannerPreview = document.getElementById('bannerPreview');
+    const profilePicPreview = document.getElementById('profilePicPreview');
+    const resetBannerBtn = document.getElementById('resetBanner');
+    const resetProfilePicBtn = document.getElementById('resetProfilePic');
+    const saveButton = document.getElementById('saveButton');
+    const toastContainer = document.getElementById('toastContainer');
+    
+    // Estado de la aplicación
+    let selectedDecoration = null;
+    
+    // Inicialización
+    function init() {
+        loadDecorations();
+        setDefaultValues();
+        setupEventListeners();
+    }
+    
+    // Cargar decoraciones en la grid
+    function loadDecorations() {
+        const grid = document.getElementById('decorationsGrid');
+        grid.innerHTML = '';
+        
+        decorations.forEach(dec => {
+            const div = document.createElement('div');
+            div.className = 'decoration-option';
+            div.setAttribute('data-decoration', dec.id);
+            div.onclick = () => selectDecoration(dec.id);
+            
+            const imgSrc = dec.id === 'none' ? 
+                'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTk5IiBzdHJva2Utd2lkdGg9IjIiPjxsaW5lIHgxPSI1IiB5MT0iNSIgeDI9IjE5IiB5Mj0iMTkiPjwvbGluZT48bGluZSB4MT0iMTkiIHkxPSI1IiB4Mj0iNSIgeTI9IjE5Ij48L2xpbmU+PC9zdmc+' : 
+                dec.url;
+            
+            div.innerHTML = `
+                <img src="${imgSrc}" alt="${dec.name}">
+                <div class="decoration-name">${dec.name}</div>
+            `;
+            grid.appendChild(div);
+            
+            // Seleccionar "ninguna" por defecto
+            if (dec.id === 'none') {
+                selectDecoration('none');
+            }
+        });
+    }
+    
+    // Establecer valores por defecto
+    function setDefaultValues() {
+        // Establecer los valores por defecto en los inputs
+        bannerInput.value = DEFAULT_BANNER;
+        profilePicInput.value = DEFAULT_PROFILE_PIC;
+        
+        // Actualizar las previsualizaciones
+        updateBanner(DEFAULT_BANNER);
+        updateProfilePic(DEFAULT_PROFILE_PIC);
+    }
+    
+    // Configurar event listeners
+    function setupEventListeners() {
+        // Input events con debounce
+        bannerInput.addEventListener('input', debounce((e) => {
+            updateBanner(e.target.value);
+        }, 300));
+        
+        profilePicInput.addEventListener('input', debounce((e) => {
+            updateProfilePic(e.target.value);
+        }, 300));
+        
+        // Reset buttons
+        resetBannerBtn.addEventListener('click', () => {
+            bannerInput.value = DEFAULT_BANNER;
+            updateBanner(DEFAULT_BANNER);
+            showToast('Banner restaurado por defecto', 'success');
+        });
+        
+        resetProfilePicBtn.addEventListener('click', () => {
+            profilePicInput.value = DEFAULT_PROFILE_PIC;
+            updateProfilePic(DEFAULT_PROFILE_PIC);
+            showToast('Foto de perfil restaurada por defecto', 'success');
+        });
+        
+        // Save button
+        saveButton.addEventListener('click', saveProfile);
+    }
+    
+    // Manejar inputs con debounce
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+    
+    // Actualizar previsualización del banner
+    function updateBanner(url) {
+        if (url) {
+            if (url.match(/^https?:\/\/(?:i\.)?imgur\.com/) || url === DEFAULT_BANNER) {
+                bannerPreview.style.backgroundImage = `url(${url})`;
+            } else {
+                showToast('Por favor, utiliza solo enlaces de Imgur', 'error');
+            }
+        }
+    }
+    
+    // Actualizar previsualización de la foto de perfil
+    function updateProfilePic(url) {
+        if (url) {
+            if (url.match(/^https?:\/\/(?:i\.)?imgur\.com/) || url === DEFAULT_PROFILE_PIC) {
+                profilePicPreview.style.backgroundImage = `url(${url})`;
+            } else {
+                showToast('Por favor, utiliza solo enlaces de Imgur', 'error');
+            }
+        }
+    }
+    
+    // Seleccionar decoración
+    function selectDecoration(decorationId) {
+        // Actualizar UI
+        document.querySelectorAll('.decoration-option').forEach(el => {
+            el.classList.remove('active');
+        });
+        
+        const selected = document.querySelector(`[data-decoration="${decorationId}"]`);
+        if (selected) selected.classList.add('active');
+        
+        // Actualizar estado
+        selectedDecoration = decorations.find(d => d.id === decorationId);
+        
+        // Actualizar preview
+        updateDecorationPreview(selectedDecoration);
+    }
+    
+    // Actualizar preview de decoración
+    function updateDecorationPreview(decoration) {
+        const container = document.getElementById('decorationContainer');
+        container.innerHTML = '';
+        
+        if (decoration && decoration.id !== 'none') {
+            const img = document.createElement('img');
+            img.src = decoration.url;
+            img.alt = decoration.name;
+            container.appendChild(img);
+            
+            // Resetear estilos previos
+            for (const prop in container.style) {
+                container.style[prop] = '';
+            }
+            
+            // Aplicar nuevos estilos de posición
+            Object.assign(container.style, {
+                position: 'absolute',
+                width: '50px',
+                height: '50px',
+                ...decoration.position
+            });
+        } else {
+            // Ocultar el contenedor si no hay decoración
+            container.style.display = 'none';
+        }
+    }
+    
+    // Guardar perfil
+    function saveProfile() {
+        // Obtener valores actuales
+        const bannerUrl = bannerInput.value;
+        const profileUrl = profilePicInput.value;
+        
+        // Validar URLs
+        if ((!bannerUrl.match(/^https?:\/\/(?:i\.)?imgur\.com/) && bannerUrl !== DEFAULT_BANNER) || 
+            (!profileUrl.match(/^https?:\/\/(?:i\.)?imgur\.com/) && profileUrl !== DEFAULT_PROFILE_PIC)) {
+            showToast('Por favor, utiliza solo enlaces de Imgur', 'error');
+            return;
+        }
+        
+        // Preparar datos
+        const profileData = {
+            banner: bannerUrl,
+            profilePic: profileUrl,
+            decoration: selectedDecoration ? selectedDecoration.id : 'none'
+        };
+        
+        // Animación de carga
+        saveButton.disabled = true;
+        saveButton.innerHTML = `
+            <svg class="save-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Guardando...
+        `;
+        
+        // Enviar al servidor
+        fetch('/<%= req.language %>/save-profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(profileData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast('¡Perfil personalizado guardado exitosamente!', 'success');
+            } else {
+                showToast(data.error || 'Error al guardar el perfil', 'error');
+            }
+        })
+        .catch(error => {
+            showToast('Error de conexión', 'error');
+console.error('Error:', error);
+        })
+        .finally(() => {
+            // Restaurar botón
+            saveButton.disabled = false;
+            saveButton.innerHTML = `
+                <svg class="save-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Guardar Personalización
+            `;
+        });
+    }
+    
+    // Mostrar notificaciones toast
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        
+        const icon = type === 'success' ? 
+            `<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>` : 
+            `<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>`;
+        
+        toast.innerHTML = `${icon} ${message}`;
+        toastContainer.appendChild(toast);
+        
+        // Mostrar con animación
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+        
+        // Eliminar después de 3 segundos
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                toastContainer.removeChild(toast);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Cargar todo cuando la página esté lista
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<%- include("../partials/header", { bot, user, path, title: `Perfil de ${user.username}` }) %>
+<style>
+</style>
+/* Estilos para la página de suscripción */
+.premium-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.premium-header h1 {
+    color: #6c5ce7;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.premium-status {
+    margin-bottom: 3rem;
+}
+
+.status-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.status-card.premium {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+}
+
+.status-card.free {
+    background: linear-gradient(135deg, #dfe6e9 0%, #b2bec3 100%);
+}
+
+.status-icon {
+    font-size: 2.5rem;
+    margin-right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.status-card.premium .status-icon {
+    color: #ffd32a;
+}
+
+.status-info h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.status-info p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+}
+
+.status-info span {
+    font-weight: bold;
+}
+
+.transaction-history {
+    margin-top: 3rem;
+}
+
+.transaction-history h2 {
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #6c5ce7;
+    padding-bottom: 0.5rem;
+}
+
+.transaction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.transaction-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.transaction-card:hover {
+    transform: translateY(-5px);
+}
+
+.transaction-header {
+    background: #f5f6fa;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dfe4ea;
+}
+
+.transaction-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2d3436;
+    text-transform: capitalize;
+}
+
+.transaction-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.transaction-badge.completed {
+    background: #05c46b;
+    color: white;
+}
+
+.transaction-badge.pending {
+    background: #ffa801;
+    color: white;
+}
+
+.transaction-badge.cancelled {
+    background: #ff3f34;
+    color: white;
+}
+
+.transaction-details {
+    padding: 1rem;
+}
+
+.transaction-details p {
+    margin: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    color: #57606f;
+}
+
+.transaction-details i {
+    margin-right: 0.8rem;
+    width: 18px;
+    color: #6c5ce7;
+}
+
+.transaction-details span {
+    font-weight: 500;
+    color: #2d3436;
+}
+
+.premium-plans {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    padding: 2rem;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+}
+
+.premium-plans h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.plans-cta {
+    margin-top: 1.5rem;
+}
+
+.btn-primary {
+    background: #ffd32a;
+    color: #2d3436;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #ffc107;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-primary i {
+    margin-right: 0.5rem;
+}
+
+.no-transactions {
+    background: #f5f6fa;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 2rem;
+    color: #57606f;
+}
+
+.pending-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.plan-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.plan-header {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f6fa;
+    border-bottom: 1px solid #dfe4ea;
+}
+
+.plan-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2d3436;
+}
+
+.plan-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.plan-badge.pending {
+    background: #ffa801;
+    color: white;
+}
+
+.plan-details {
+    padding: 1rem;
+}
+
+.plan-details p {
+    margin: 0.6rem 0;
+    color: #57606f;
+}
+
+.time-remaining {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #57606f;
+}
+
+.time-remaining i {
+    margin-right: 0.5rem;
+    color: #ffa801;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .transaction-grid, .pending-plans-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .status-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .status-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+</style>
+<div class="container">
+    <div class="premium-header">
+        <h1>Estado de Suscripción</h1>
+        <p>Revisa el estado de tu suscripción premium y tus transacciones</p>
+    </div>
+   <!--- 
+    <div class="premium-status">
+        <div class="status-card <%= userData.isPremium ? 'premium' : 'free' %>">
+            <div class="status-icon">
+                <i class="fas <%= userData.isPremium ? 'fa-crown' : 'fa-user' %>"></i>
+            </div>
+            <div class="status-info">
+                <h2><%= userData.isPremium ? 'Usuario Premium' : 'Usuario Gratuito' %></h2>
+                <% if (userData.isPremium && userData.premium) { %>
+                    <p class="premium-code">Código: <span><%= userData.premium.code %></span></p>
+                    <p class="premium-plan">Plan: <span><%= userData.premium.plan %></span></p>
+                    <p class="premium-since">Activo desde: <span><%= new Date(userData.premium.since).toLocaleDateString() %></span></p>
+                <% } %>
+            </div>
+        </div>
+    </div> --->
+
+    <% if (transactions && transactions.length > 0) { %>
+        <div class="transaction-history">
+            <h2>Historial de Transacciones</h2>
+            
+            <div class="transaction-grid">
+                <% transactions.forEach(transaction => { %>
+                    <div class="transaction-card">
+                        <div class="transaction-header">
+                            <h3><%= transaction.plan %></h3>
+                            <span class="transaction-badge <%= transaction.status.toLowerCase() %>">
+                                <%= transaction.status %>
+                            </span>
+                        </div>
+                        <div class="transaction-details">
+                            <p>
+                                <i class="fas fa-receipt"></i>
+                                ID de Pago: <span><%= transaction.paymentId %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-calendar-alt"></i>
+                                Fecha: <span><%= new Date(transaction.createdAt).toLocaleDateString() %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-hourglass-half"></i>
+                                Duración: <span><%= transaction.duration %></span>
+                            </p>
+                            <p>
+                                <i class="fas fa-money-bill-wave"></i>
+                                Monto: <span><%= transaction.amount %> <%= transaction.currency %></span>
+                            </p>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="no-transactions">
+            <p>No tienes transacciones registradas.</p>
+        </div>
+    <% } %>
+
+    <% if (!userData.isPremium) { %>
+        <div class="premium-plans">
+            <h2>¡Hazte Premium!</h2>
+            <p>Obtén acceso a todas las funciones premium y mejora tu experiencia.</p>
+            
+            <div class="plans-cta">
+                <a href="/premium" class="btn btn-primary">
+                    <i class="fas fa-crown"></i> Ver Planes
+                </a>
+            </div>
+        </div>
+    <% } %>
+<!---
+    <% if (userData.premium && userData.premium.pendingPlans && userData.premium.pendingPlans.length > 0) { %>
+        <section id="pending-plans" class="section">
+            <h2>Planes Pendientes</h2>
+            <div class="pending-plans-grid">
+                <% userData.premium.pendingPlans.forEach(plan => { %>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><%= plan.plan %></h3>
+                            <span class="plan-badge pending">Pendiente</span>
+                        </div>
+                        <div class="plan-details">
+                            <p>Duración: <%= Math.floor(plan.duration / 86400000) %> día(s)</p>
+                            <p class="time-remaining">
+                                <i class="far fa-clock"></i>
+                                Reclamado: <%= new Date(plan.redeemedAt).toLocaleDateString() %>
+                            </p>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+    <% } %>
+</div> --->
+
+<%- include('../partials/footer') %>

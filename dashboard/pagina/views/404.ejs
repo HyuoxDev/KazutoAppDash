@@ -1,0 +1,523 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="¡Kazuto, un bot de música de alta frecuencia!">
+    <meta name="theme-color" content="#5865F2">
+    <meta name="keywords" content="unNameDevWeb, unName, unNameDev, Kazuto Bot">
+
+    <title>Kazuto ↾ 404</title>
+
+    <!-- Open Graph meta tags -->
+    <meta property="og:site_name" content="Kazuto Bot">
+    <meta property="og:title" content="Kazuto Bot">
+    <meta property="og:description" content="¡Kazuto, un bot de música de alta frecuencia!">
+    <meta property="og:image" content="https://images-ext-1.discordapp.net/external/XHPkyLOaUxinBYgBOMKuSrxIrskX9xca3h8O4HOOYiE/https/discord.com/api/v9/applications/739231660721045524/og.png?format=webp&quality=lossless&width=808&height=424">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kazutobot.xyz/"> <!-- Cambia esto por la URL de tu sitio -->
+
+    <!-- Twitter meta tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kazuto Bot">
+    <meta name="twitter:description" content="¡Kazuto, un bot de música de alta frecuencia!">
+    <meta name="twitter:image" content="https://images-ext-1.discordapp.net/external/XHPkyLOaUxinBYgBOMKuSrxIrskX9xca3h8O4HOOYiE/https/discord.com/api/v9/applications/739231660721045524/og.png?format=webp&quality=lossless&width=808&height=424">
+
+    <!-- Favicon and styles -->
+    <link rel="icon" href="/files/kazutoicon.png">
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/884ab2fe9d.js" crossorigin="anonymous"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+        :root {
+            --primary: #5865F2;
+            --secondary: #57F287;
+            --error: #ED4245;
+            --background: #171717;
+            --card-bg: rgba(33, 33, 33, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: radial-gradient(circle at center, var(--background) 0%, #000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .error-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 2;
+            animation: containerAppear 1s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .error-code {
+            font-size: 150px;
+            font-weight: 900;
+            color: var(--error);
+            text-shadow: 2px 2px 20px rgba(237, 66, 69, 0.3);
+            letter-spacing: -5px;
+            margin-bottom: 1rem;
+            animation: glitch 3s infinite;
+        }
+
+        .error-code::before,
+        .error-code::after {
+            content: "404";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .error-code::before {
+            animation: glitch-2 3s infinite;
+            color: var(--primary);
+            clip: rect(24px, 550px, 90px, 0);
+            left: 2px;
+        }
+
+        .error-code::after {
+            animation: glitch-3 3s infinite;
+            color: var(--secondary);
+            clip: rect(85px, 550px, 140px, 0);
+            left: -2px;
+        }
+
+        .error-message {
+            font-size: 1.5rem;
+            margin: 2rem 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            animation: messageAppear 1s ease-out 0.5s both;
+        }
+
+        .search-container {
+            margin: 2rem 0;
+            animation: messageAppear 1s ease-out 0.8s both;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        /* Estilizar la barra de scroll */
+        .error-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .error-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .serror-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+
+        .search-results::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .search-results::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .search-results::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Asegurar que los resultados estén siempre visibles */
+        .search-results.active {
+            opacity: 1;
+            visibility: visible;
+            position: absolute;
+        }
+
+        /* Ajustar posición para pantallas pequeñas */
+        @media (max-height: 700px) {
+            .search-results {
+                max-height: 200px;
+            }
+        }
+
+        /* Ajustar contenedor principal en pantallas pequeñas */
+        @media (max-height: 600px) {
+            .error-container {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+        }
+
+        .search-result-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-result-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .search-result-content {
+            flex: 1;
+        }
+
+        .search-result-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .search-result-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            animation: messageAppear 1s ease-out 1s both;
+        }
+
+        .button {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: var(--primary);
+            color: white;
+        }
+
+        .secondary-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-button:hover {
+            background: #4752c4;
+        }
+
+        .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes containerAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitch-2 {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(3px, -3px);
+            }
+            40% {
+                transform: translate(3px, 3px);
+            }
+            60% {
+                transform: translate(-3px, -3px);
+            }
+            80% {
+                transform: translate(-3px, 3px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitch-3 {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, -2px);
+            }
+            40% {
+                transform: translate(2px, 2px);
+            }
+            60% {
+                transform: translate(2px, -2px);
+            }
+            80% {
+                transform: translate(-2px, 2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="error-container">
+        <div class="glitch-wrapper">
+            <h1 class="error-code">404</h1>
+        </div>
+        <p class="error-message">¡Vaya! Parece que te has perdido en el ciberespacio.<br>La página que buscas no existe o ha sido movida.</p>
+        <div class="buttons-container">
+            <a onclick="window.location='/'; return false;" style="cursor: pointer;" class="button primary-button">Volver al inicio</a>
+            <a onclick="window.location='/contacto'; return false;" style="cursor: pointer;" class="button secondary-button">Contactar soporte</a>
+        </div>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Busca lo que necesitas..." autocomplete="off">
+            <div class="search-results"></div>
+        </div>
+        
+    </div>
+
+        <script>
+        const searchRoutes = [
+            {
+                keywords: ['recurso', 'recursos', 'ayuda', 'tutorial', 'guia', 'guías'],
+                path: '/recursos',
+                title: 'Recursos',
+                description: 'Youtube, Audio, Recursos, Spotify, Youtube'
+            },
+            {
+                keywords: ['comando', 'comandos', 'bot', 'prefix', 'prefijo'],
+                path: '/comandos',
+                title: 'Comandos',
+                description: 'Lista completa de comandos disponibles'
+            },
+            {
+                keywords: ['soporte', 'ayuda', 'contacto', 'ticket', 'problema'],
+                path: '/contacto',
+                title: 'Soporte',
+                description: 'Contacta con nuestro equipo de soporte'
+            },
+            {
+                keywords: ['equipo', 'staff', 'nosotros', 'about', 'información', 'informacion'],
+                path: '/informacion',
+                title: 'Equipo',
+                description: 'Conoce al equipo detrás del proyecto'
+            },
+            {
+                keywords: ['tienda', 'shop', 'premium', 'comprar', 'precio'],
+                path: '/shop',
+                title: 'Tienda',
+                description: 'Accede a funciones premium y más'
+            }
+        ];
+
+        const searchInput = document.querySelector('.search-input');
+        const searchResults = document.querySelector('.search-results');
+
+        function createSearchResult(route) {
+            return `
+                <a href="${route.path}" class="search-result-item">
+                    <div class="search-result-icon">${route.title[0]}</div>
+                    <div class="search-result-content">
+                        <div class="search-result-title">${route.title}</div>
+                        <div class="search-result-description">${route.description}</div>
+                    </div>
+                </a>
+            `;
+        }
+
+        function filterRoutes(searchTerm) {
+            if (!searchTerm) return [];
+            searchTerm = searchTerm.toLowerCase();
+            
+            return searchRoutes.filter(route => {
+                return route.keywords.some(keyword => 
+                    keyword.toLowerCase().includes(searchTerm) ||
+                    searchTerm.includes(keyword.toLowerCase())
+                );
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.trim();
+            const filteredRoutes = filterRoutes(searchTerm);
+            
+            if (filteredRoutes.length > 0 && searchTerm.length > 0) {
+                searchResults.innerHTML = filteredRoutes.map(createSearchResult).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Cerrar resultados al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Cerrar resultados al presionar ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                searchResults.classList.remove('active');
+                searchInput.blur();
+            }
+        });
+
+        // Reabrir resultados al volver a focusear el input si hay contenido
+        searchInput.addEventListener('focus', () => {
+            if (searchInput.value.trim().length > 0) {
+                searchResults.classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

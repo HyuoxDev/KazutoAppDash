@@ -1,0 +1,177 @@
+<%- include("../partials/header", { bot, user, path, title: `Hola, ${user.username}` }) %>
+
+<style>
+    body {
+        color: #fff; /* Color de texto general */
+        background-color: #333; /* Fondo oscuro */
+        font-family: Arial, sans-serif; /* Fuente del texto */
+    }
+
+    .welcome-section {
+        text-align: center;
+        padding: 50px 0;
+    }
+
+    .welcome-title {
+        font-size: 36px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .welcome-message {
+        font-size: 18px;
+        color: #ccc; /* Color de texto secundario */
+        margin-bottom: 40px;
+    }
+
+    .panel-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .card {
+        width: 300px;
+        margin: 20px;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .card-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333; /* Color de título de tarjeta */
+    }
+
+    .card-description {
+        font-size: 16px;
+        color: #666; /* Color de descripción de tarjeta */
+        margin-bottom: 20px;
+    }
+
+    .card-button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .card-button:hover {
+        background-color: #0056b3;
+    }
+
+    .avatar-container {
+        margin-top: 20px;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+    }
+
+    .stats-container {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    canvas {
+        width: 300px;
+        height: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .stats-text {
+        color: #ccc;
+    }
+</style>
+
+<body>
+    <div class="welcome-section">
+        <h1 class="welcome-title">¡Bienvenido, <%= user.username %>!</h1>
+        <div class="avatar-container">
+            <img class="avatar" src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png" alt="Avatar de Usuario">
+        </div>
+ <p class="welcome-message">Te presentamos el panel de gestión del equipo de Kazuto. Si ves las opciones, ten cuidado en usarlas.</p>
+
+    </div>
+
+    <center>
+        <p><%= bot.guilds.cache.size %> servidores</p>
+    </center>
+        <center><h1 class="welcome-title">Gestiones a tu disposición</h1></center>
+    <div class="panel-container">
+        <% if (user && user.id !== "") { %>
+            <% if (user.id === "631510830332248095") { %>
+                <!-- Opciones para el usuario 1 -->
+                <div class="card">
+                    <h2 class="card-title">Notificar Usuario</h2>
+                    <p class="card-description">Avisa/notifica a un usuario con un motivo no absurdo.</p>
+                    <button class="card-button" onclick="window.location.href = 'https://kazutobot.xyz/team/<%= user.id %>/gestion'">Acceder</button>
+                </div>
+                <div class="card">
+                    <h2 class="card-title">Avatar</h2>
+                    <p class="card-description">Gestionar o cambia el Avatar del bot.</p>
+                    <button class="card-button" onclick="window.location.href = 'https://kazutobot.xyz/team/<%= user.id %>/gestion'">Acceder</button>
+                </div>
+                 <div class="card">
+                    <h2 class="card-title">Mantenimiento</h2>
+                    <p class="card-description">Pon en modo de mantenimiento al bot con un motivo no absurdo.</p>
+                    <button class="card-button" onclick="window.location.href = 'https://kazutobot.xyz/team/<%= user.id %>/gestion'">Acceder</button>
+                </div>
+            <% } else if (user.id === "ID_DE_USUARIO_2") { %>
+                <!-- Opciones para el usuario 2 -->
+                <div class="card">
+                    <h2 class="card-title">Opción A</h2>
+                    <p class="card-description">Descripción de la opción A.</p>
+                    <button class="card-button" onclick="window.location.href = 'https://kazutobot.xyz/team/<%= user.id %>/gestion'">Acceder</button>
+                </div>
+                <div class="card">
+                    <h2 class="card-title">Opción B</h2>
+                    <p class="card-description">Descripción de la opción B.</p>
+                    <button class="card-button" onclick="window.location.href = 'https://kazutobot.xyz/team/<%= user.id %>/gestion'">Acceder</button>
+                </div>
+            <% } else { %>
+                <!-- Si el usuario no tiene opciones asignadas -->
+                <p>No tienes acceso a ninguna opción en este panel.</p>
+            <% } %>
+        <% } else { %>
+            <p>Debes iniciar sesión para acceder al panel.</p>
+        <% } %>
+    </div>
+
+    <!-- Estadísticas del servidor -->
+    <div class="stats-container">
+        <canvas id="progressCanvas"></canvas>
+        <p class="stats-text"><%= bot.guilds.cache.size %> servidores de 2.5k (meta)</p>
+    </div>
+
+    <script>
+        // Obtener el contexto del canvas
+        var canvas = document.getElementById('progressCanvas');
+        var ctx = canvas.getContext('2d');
+
+        // Definir el tamaño del canvas
+        canvas.width = 300;
+        canvas.height = 20;
+
+        // Calcular el progreso actual y el progreso total
+        var currentProgress = <%= bot.guilds.cache.size %>;
+        var totalProgress = 2500;
+        var progressRatio = currentProgress / totalProgress;
+
+        // Dibujar la barra de progreso
+        ctx.fillStyle = progressRatio >= 1 ? '#00ff00' : '#007bff';
+        ctx.fillRect(0, 0, canvas.width * progressRatio, canvas.height);
+    </script>
+</body>

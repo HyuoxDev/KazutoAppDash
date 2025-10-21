@@ -1,0 +1,64 @@
+          <div class="content-wrapper">
+                <div id="dynamic-content">
+                    <section class="content-section">
+                        <h2 class="content-title">
+                            <span class="title-icon"><i data-lucide="rocket"></i></span>
+                            Empecemos por lo sencillo
+                        </h2>
+                        <div class="docs-grid">
+                            <% Object.entries(sections).forEach(([key, section]) => { 
+                                if (key !== 'home') { %>
+                                <a  
+                                   class="docs-card"
+                                   data-section="<%= key %>">
+                                    <div class="card-header">
+                                        <div class="card-icon">
+                                            <% let icon = 'file-text';
+                                               switch(key) {
+                                                   case 'getting-started': icon = 'book-open'; break;
+                                                   case 'commands': icon = 'terminal'; break;
+                                                   case 'configuration': icon = 'settings'; break;
+                                                   case 'api': icon = 'code'; break;
+                                               } %>
+                                            <i data-lucide="<%= icon %>"></i>
+                                        </div>
+                                        <div class="card-badge"><%= section.articles || 0 %> artículos</div>
+                                    </div>
+                                    <div class="card-content">
+                                        <h3><%= section.title %></h3>
+                                        <p><%= section.description %></p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="read-more">Leer más <i data-lucide="arrow-right"></i></span>
+                                    </div>
+                                </a>
+                            <% }}); %>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="content-footer">
+                   <!-- <div class="footer-navigation">
+                        <a href="#" class="nav-link prev" id="prev-page">
+                            <i data-lucide="arrow-left"></i>
+                            <span>Anterior</span>
+                        </a>
+                        <a href="#" class="nav-link next" id="next-page">
+                            <span>Siguiente</span>
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+                    </div> -->
+                    <div class="footer-meta">
+                        <div class="last-updated">
+                            <i data-lucide="clock"></i>
+                            Última actualización: <%= new Date().toLocaleDateString() %>
+                        </div>
+                        <div class="contribute-link">
+                            <a href="#">
+                                <i data-lucide="github"></i>
+                                Editar en GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>

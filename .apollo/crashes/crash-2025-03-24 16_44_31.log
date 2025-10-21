@@ -1,0 +1,90 @@
+NodeJS version: v17.9.1
+NPM version: 8.11.0
+Yarn version: 22.19
+Git version: 2.30.2
+Discord.js version: 12.5.3
+customer@apollopanel:~# cd /home/container && npm install && node ${BOT_JS_FILE} ${NO_INSTALL}
+[?25l[[100;90m..................[0m] \ reify: [32;40mtiming[0m [35marborist:ctor[0m Completed in 0ms[0m[K[K[?25h[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'helmet@8.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18.0.0' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'youtube-po-token-generator@0.4.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18.0' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'cssstyle@4.1.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'data-urls@5.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'html-encoding-sniffer@4.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'jsdom@24.1.3',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'tr46@5.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'w3c-xmlserializer@5.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'whatwg-encoding@3.1.1',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'whatwg-mimetype@4.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'whatwg-url@14.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m Unsupported engine {
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   package: 'xml-name-validator@5.0.0',
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   required: { node: '>=18' },
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m   current: { node: 'v17.9.1', npm: '8.11.0' }
+[0m[37;40mnpm[0m [0m[30;43mWARN[0m [0m[35mEBADENGINE[0m }
+[0m[?25l[[107;97m#########[0m[100;90m.........[0m] | idealTree: [32;40mtiming[0m [35midealTree[0m Completed in 400ms[0m[K[[107;97m#########[0m[100;90m.........[0m] | idealTree: [32;40mtiming[0m [35midealTree[0m Completed in 400ms[0m[K[[107;97m#########[0m[100;90m.........[0m] / idealTree: [32;40mtiming[0m [35midealTree[0m Completed in 400ms[0m[K[[107;97m#########[0m[100;90m.........[0m] | reify:ogg-packet: [7msill[0m [35maudit[0m bulk request {[0m[K[[107;97m#########[0m[100;90m.........[0m] | reify:ogg-packet: [7msill[0m [35maudit[0m bulk request {[0m[K[[107;97m##################[0m] \ reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] \ reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] \ reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] / reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] - reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[[107;97m##################[0m] | reify:ref: [32;40mtiming[0m [35mreifyNode:node_modules/ref-struct[0m Comp[0m[K[K[?25h
+up to date, audited 431 packages in 4s
+
+37 packages are looking for funding
+  run `npm fund` for details
+
+[31m[1m21[22m[39m vulnerabilities (4 [1mlow[22m, 8 [33m[1mmoderate[22m[39m, 8 [31m[1mhigh[22m[39m, 1 [35m[1mcritical[22m[39m)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+/home/container/dashboard/dashboard.js:21
+const fetch = require("node-fetch")
+              ^
+
+Error [ERR_REQUIRE_ESM]: require() of ES Module /home/container/node_modules/node-fetch/src/index.js from /home/container/dashboard/dashboard.js not supported.
+Instead change the require of index.js in /home/container/dashboard/dashboard.js to a dynamic import() which is available in all CommonJS modules.
+    at Object.<anonymous> (/home/container/dashboard/dashboard.js:21:15)
+    at Object.<anonymous> (/home/container/index.js:6:19) {
+  code: [32m'ERR_REQUIRE_ESM'[39m
+}
+
+Node.js v17.9.1

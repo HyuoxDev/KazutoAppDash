@@ -1,0 +1,48 @@
+<%- include("../partials/header", { bot, user, path, title: "WebPlayer" }) %>
+  <head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      <link rel="stylesheet" href="/setting.css">
+             <link rel="stylesheet" href="/dash.css">
+  </head>
+<body>
+    <h1>Web Player</h1>
+    <form id="connectForm">
+<button type="button" name="action" value="connect" onclick="connectBot(<%= guildID %>)">Conectar</button>
+<button type="button" name="action" value="disconnect" onclick="disconnectBot(<%= guildID %>)">Desconectar</button>
+
+    </form>
+    <div id="resultMessage"></div>
+
+    <script>
+    var guildID = <%= guildID %>;
+        function connectBot() {
+            sendAction("connect");
+        }
+
+        function disconnectBot() {
+            sendAction("disconnect");
+        }
+
+        function sendAction(action) {
+            const formData = new FormData();
+            formData.append("action", action);
+
+            fetch(`/dashboard/${guildID}/webplayer`, {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Maneja la respuesta aquí
+                if (data.success) {
+                    document.getElementById("resultMessage").innerText = "Operación exitosa";
+                } else {
+                    document.getElementById("resultMessage").innerText = `Error: ${data.message}`;
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        }
+    </script>
+</body>

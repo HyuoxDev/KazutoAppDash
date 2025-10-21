@@ -1,0 +1,41 @@
+<%- include("../partials/header", { bot, user, path, title: "Enviar Reseña" }) %>
+  <head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      <link rel="stylesheet" href="/setting.css">
+             <link rel="stylesheet" href="/dash.css">
+  </head>
+<div class="Contenido">
+<h1>¿Quieres calificar el bot?</h1>
+<p>Envía una reseña para el bot, cualquier opinión cuenta.</p>
+</div>
+
+<div class="Contenido2">
+<h1 style="font-size:18px;"><i class="fa fa-book" style="color:#DC0101;"></i> Sigue estas reglas antes de enviar una reseña. <i class="fa fa-warning" style="color:#DC0101;"></i></h1>
+<div class="rules-container">
+
+  <ol>
+    <li><strong>Sé específico:</strong> Detalla qué funciones del bot te gustan o no te gustan, y proporciona ejemplos concretos de cómo lo usaste.</li>
+    
+    <li><strong>Mantén la objetividad:</strong> Evita opiniones excesivamente subjetivas y asegúrate de respaldar tus comentarios con razones concretas.</li>
+    
+    <li><strong>Sé constructivo:</strong> Si tienes críticas, asegúrate de que sean constructivas y que sugieran formas de mejorar el bot.</li>
+    
+    <li><strong>Evita el lenguaje ofensivo:</strong> Mantén un tono respetuoso en tus comentarios y evita usar lenguaje grosero o insultante.</li>
+    
+    <li><strong>Sé honesto:</strong> Proporciona una revisión honesta y sincera, tanto de las cosas que te gustaron como de las que no te gustaron del bot.</li>
+    
+    <li><strong>Verifica la precisión de la información:</strong> Asegúrate de que la información que proporcionas en tu reseña sea precisa y esté actualizada.</li>
+    
+    <li><strong>Sé breve y al punto:</strong> Intenta mantener tus comentarios claros y concisos para que sean fáciles de entender para otros usuarios.</li>
+    
+    <li><strong>No incluyas información sensible:</strong> Evita incluir información personal o sensible en tu reseña, como direcciones de correo electrónico o contraseñas.</li>
+    
+    <li><strong>Utiliza etiquetas si es necesario:</strong> Si tu reseña contiene contenido específico para adultos, spoilers u otro tipo de contenido sensible, utiliza etiquetas apropiadas para advertir a los lectores.</li>
+    
+    <li><strong>Respeta las políticas de la plataforma:</strong> Asegúrate de que tu reseña cumpla con las políticas de la plataforma desde la cual estás enviando la reseña, incluyendo cualquier requisito de moderación o contenido permitido.</li>
+  </ol>
+<button class="button3" id="titulo-2" name="button" tyle="button" onclick="window.location.href='/review/<%- user.id %>/send'">Ir al formulario</button>
+</div>
+<br>
+<br>
+<br>

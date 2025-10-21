@@ -1,0 +1,29 @@
+.imagenf {
+  /* display:inline-block;
+  position:relative; */
+}
+.mint{
+  color:white;
+  text-align:center;
+  margin-top:-5%;
+    position:relative;
+}
+.imagenf > div {
+  position:absolute;
+  z-index:-1;
+  padding:10px;
+}
+
+.imgdesv:hover {
+  opacity: 0.07;
+  -webkit-transition: opacity 500ms;
+  -moz-transition: opacity 500ms;
+  -o-transition: opacity 500ms;
+  -ms-transition: opacity 500ms;
+  transition: opacity 500ms;
+}
+.imgdesv{
+  width: 200px;
+  height: 200px;
+  border-radius:200px;
+}

@@ -1,0 +1,60 @@
+NodeJS version: v18.20.4
+NPM version: 10.8.3
+Yarn version: 22.19
+Git version: 2.39.2
+Discord.js version: 12.5.3
+customer@apollopanel:~# if [[ -d .git ]]; then git pull; fi; if [[ ! -z ${NODE_PACKAGES} ]]; then npm install ${NODE_PACKAGES}; fi; if [ -f /home/container/package.json ]; then npm install --production; fi; node /home/container/${STARTUP_FILE}
+[1mnpm[22m [33mwarn[39m [94mconfig[39m production Use `--omit=dev` instead.
+[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K
+up to date, audited 366 packages in 7s
+[1G[0K-[1G[0K
+[1G[0K-[1G[0K26 packages are looking for funding
+[1G[0K-[1G[0K  run `npm fund` for details
+[1G[0K-[1G[0K
+[31m[1m20[22m[39m vulnerabilities (4 [1mlow[22m, 8 [33m[1mmoderate[22m[39m, 7 [31m[1mhigh[22m[39m, 1 [35m[1mcritical[22m[39m)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+[1G[0K\[1G[0K(node:114) [MONGOOSE] DeprecationWarning: Mongoose: the `strictQuery` option will be switched back to `false` by default in Mongoose 7. Use `mongoose.set('strictQuery', false);` if you want to prepare for this change. Or use `mongoose.set('strictQuery', true);` to suppress this warning.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Se ha conectado a mongo correctamente
+Kazuto Bot Beta esta listo en la dashboard
+Dashboard lista:
+https://kazutobot.xyz/callback
+Dashboard corriendo en el puerto: 8102.
+node:internal/modules/cjs/loader:1140
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'js'
+Require stack:
+- /home/container/node_modules/express/lib/view.js
+- /home/container/node_modules/express/lib/application.js
+- /home/container/node_modules/express/lib/express.js
+- /home/container/node_modules/express/index.js
+- /home/container/dashboard/dashboard.js
+- /home/container/index.js
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:981:27)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1231:19)[39m
+[90m    at require (node:internal/modules/helpers:177:18)[39m
+    at new View [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/view.js:81:14[90m)[39m
+    at Function.render [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/application.js:587:12[90m)[39m
+    at ServerResponse.render [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/response.js:1039:7[90m)[39m
+    at res.render [90m(/home/container/[39mnode_modules/[4mexpress-flash[24m/lib/express-flash.js:29:16[90m)[39m
+    at renderTemplate [90m(/home/container/[39mdashboard/dashboard.js:110:9[90m)[39m
+    at [90m/home/container/[39mdashboard/dashboard.js:199:75 {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: [
+    [32m'/home/container/node_modules/express/lib/view.js'[39m,
+    [32m'/home/container/node_modules/express/lib/application.js'[39m,
+    [32m'/home/container/node_modules/express/lib/express.js'[39m,
+    [32m'/home/container/node_modules/express/index.js'[39m,
+    [32m'/home/container/dashboard/dashboard.js'[39m,
+    [32m'/home/container/index.js'[39m
+  ]
+}
+
+Node.js v18.20.4

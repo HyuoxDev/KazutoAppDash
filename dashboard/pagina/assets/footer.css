@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.pie-pagina {
+  width: 100%;
+  background-color: #0a141d;
+}
+
+.pie-pagina .grupo-1 {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 50px;
+  padding: 45px 20px; /* Espaciado horizontal en móviles */
+}
+
+.pie-pagina .grupo-1 .box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pie-pagina .grupo-1 .box figure {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px; /* Espaciado debajo de la imagen */
+}
+
+.pie-pagina .grupo-1 .box figure img {
+  width: 120px; /* Ajustar tamaño */
+  border-radius: 50%; /* Mantener el ícono redondo */
+  animation: infinite-spin 3s linear infinite; /* Añadir animación de giro */
+}
+
+.pie-pagina .grupo-1 .box h2 {
+  color: #fff;
+  margin: 15px 0; /* Espaciado superior e inferior */
+  font-size: 22px;
+}
+
+.pie-pagina .grupo-1 .box p {
+  color: #efefef;
+  margin-bottom: 10px;
+}
+
+.pie-pagina .grupo-1 .red-social {
+  display: flex;
+  gap: 10px; /* Espaciado entre iconos */
+}
+
+.pie-pagina .grupo-1 .red-social a {
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  color: #fff;
+  background-color: #0d2033;
+  border-radius: 50%; /* Bordes redondeados */
+  transition: background-color 300ms ease, transform 300ms ease; /* Transiciones suaves */
+}
+
+.pie-pagina .grupo-1 .red-social a:hover {
+  background-color: white; /* Cambiar color de fondo al pasar el ratón */
+  transform: scale(1.1); /* Efecto de aumento */
+  color: #000;
+  cursor: pointer;
+}
+
+.pie-pagina .grupo-2 {
+  background-color: #0a1a2a;
+  padding: 10px;
+  text-align: center;
+  color: #fff;
+}
+
+.pie-pagina .grupo-2 small {
+  font-size: 15px;
+}
+
+@media screen and (max-width: 800px) {
+  .pie-pagina .grupo-1 {
+    grid-template-columns: 1fr; /* Una sola columna en pantallas pequeñas */
+    padding: 35px 20px; /* Espaciado horizontal en móviles */
+  }
+}
+
+/* Animación de giro infinito */
+@keyframes infinite-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

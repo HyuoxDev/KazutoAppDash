@@ -1,0 +1,794 @@
+<%- include("partials/header", { title: `Formulario ${user.username}` }) %>
+
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5865F2;
+            --primary-dark: #4752C4;
+            --secondary: #2C2F33;
+            --accent: #EB459E;
+            --accent-dark: #C73984;
+            --success: #57F287;
+            --background: #1a1b1e;
+            --surface: #2a2b30;
+            --text: #FFFFFF;
+            --text-muted: #B9BBBE;
+            --error: #f04747;
+            --warning: #faa61a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--background) 0%, var(--secondary) 100%);
+        }
+
+        .container-post {
+            display: flex;
+            background: var(--surface);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .form-sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .progress-steps {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-step.active {
+            background: rgba(88, 101, 242, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .progress-step.completed .step-number {
+            background: var(--success);
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-header {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .form-content {
+            padding: 2rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .form-section {
+            display: none;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .alert-warning {
+            background: rgba(250, 166, 26, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .required-label {
+            color: var(--error);
+            margin-left: 0.25rem;
+        }
+        select {
+    background-color: #333; /* Fondo oscuro */
+    color: #fff;           /* Texto blanco */
+    border: 1px solid #555; /* Borde oscuro */
+    padding: 8px;
+    border-radius: 4px;
+}
+
+select option {
+    background-color: #333; /* Fondo oscuro para las opciones */
+    color: #fff;           /* Texto blanco */
+}
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.1);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-button.submit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-button.submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0;
+            transition: width 0.3s ease;
+        }
+
+        .user-stats {
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(88, 101, 242, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .form-sidebar {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container-post {
+                flex-direction: column;
+                margin: 0;
+            }
+
+            .form-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .form-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-content {
+                padding: 1.5rem;
+            }
+
+            .nav-button {
+                padding: 0.75rem 1.5rem;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .floating-label {
+            position: relative;
+        }
+
+        .floating-label label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            padding: 0 0.5rem;
+            background: var(--surface);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .floating-label input:focus ~ label,
+        .floating-label input:not(:placeholder-shown) ~ label,
+        .floating-label textarea:focus ~ label,
+        .floating-label textarea:not(:placeholder-shown) ~ label {
+            top: -0.5rem;
+            left: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<br>
+<br>
+<br>
+<br>
+<body>
+    <div class="container-post">
+        <aside class="form-sidebar">
+            <div class="user-profile">
+                <div class="profile-avatar">
+<img style="border-radius: 15%;border:5px;";
+  src="<%= user.avatar 
+    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}` 
+    : '/default-avatar.png' %>" 
+  alt="<%= user.username %>"
+>
+
+                </div>
+                <h3>Postulación Staff</h3>
+                <p class="text-muted">Completa todos los pasos</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <ul class="progress-steps" id="progressSteps">
+                <li class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-info">
+                        <div class="step-title">Información Básica</div>
+                        <small>Datos personales</small>
+                    </div>
+                </li>
+                <li class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-info">
+                        <div class="step-title">Experiencia</div>
+                        <small>Experiencia previa</small>
+                    </div>
+                </li>
+                <li class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-info">
+                        <div class="step-title">Motivación</div>
+                        <small>¿Por qué quieres unirte?</small>
+                    </div>
+                </li>
+                <li class="progress-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-info">
+                        <div class="step-title">Disponibilidad</div>
+                        <small>Tiempo disponible</small>
+                    </div>
+                </li>
+                <li class="progress-step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-info">
+                        <div class="step-title">Resolución</div>
+                        <small>Manejo de situaciones</small>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-title">Tiempo estimado</div>
+                        <div class="stat-value">15-20 min</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-title">Progreso</div>
+                        <div class="stat-value" id="progressText">0%</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="form-header">
+                <h1><i class="fas fa-users-cog"></i> Postulación de Staff</h1>
+            </div>
+              <form id="postulacionForm" action="/<%= req.language %>/postulacion" method="POST">
+
+            <div class="form-content">
+               
+                    <!-- Sección 1: Información Básica -->
+                    <div class="form-section active" data-step="1">
+                        <div class="alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>Asegúrate de tener activados los mensajes directos (DMs) en Discord.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edad">¿Cuál es tu edad? <span class="required-label">*</span></label>
+                            <select id="edad" name="edad" required>
+                                <option value="" disabled selected>Selecciona tu edad</option>
+                                <option value="13">13 años</option>
+                                <option value="14">14 años</option>
+                                <option value="15">15 años</option>
+                                <option value="16">16 años</option>
+                                <option value="17">17 años</option>
+                                <option value="18">18 años</option>
+                                <option value="19">+19 años</option>
+                            </select>
+                        </div>
+
+<div class="form-group">
+                            <label for="rol">Selecciona el rol al que deseas postularte <span class="required-label">*</span></label>
+                            <select id="rol" name="rolSeleccionado" required>
+                                <option value="Soporte">Soporte</option>
+                                <option value="Mod Jr">Mod Jr</option>
+                                <option value="Mod">Mod</option>
+                                <option value="Jefe Moderador">Jefe Moderador</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sección 2: Experiencia -->
+                    <div class="form-section" data-step="2">
+                        <div class="form-group">
+                            <label for="experiencia">¿Tienes experiencia previa en moderación o soporte? <span class="required-label">*</span></label>
+                            <textarea id="experiencia" name="experiencia" required minlength="100"
+                                placeholder="Describe tu experiencia en moderación o soporte. Incluye detalles sobre tus roles anteriores, responsabilidades y logros..."></textarea>
+                            <small class="character-count">Mínimo 100 caracteres</small>
+                        </div>
+                    </div>
+
+                    <!-- Sección 3: Motivación -->
+                    <div class="form-section" data-step="3">
+                        <div class="form-group">
+                            <label for="motivacion">¿Por qué quieres unirte al equipo de staff? <span class="required-label">*</span></label>
+                            <textarea id="motivacion" name="motivacion" required minlength="100"
+                                placeholder="Comparte tus motivaciones para unirte al equipo. ¿Qué te impulsa a querer ser parte del staff?..."></textarea>
+                            <small class="character-count">Mínimo 100 caracteres</small>
+                        </div>
+                    </div>
+
+                    <!-- Sección 4: Disponibilidad -->
+                    <div class="form-section" data-step="4">
+                        <div class="form-group">
+                            <label for="disponibilidad">¿Cuántas horas puedes estar disponible al día? <span class="required-label">*</span></label>
+                            <input type="text" id="disponibilidad" name="disponibilidad" required
+                                placeholder="Ej: 5 horas">
+                        </div>
+                        <div class="form-group">
+                            <label>Selecciona tus horarios disponibles:</label>
+                            <div class="time-slots">
+                                <div class="time-slot">
+                                    <input type="checkbox" id="morning" name="timeSlots[]" value="morning">
+                                    <label for="morning">Mañana (6:00 - 12:00)</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="checkbox" id="afternoon" name="timeSlots[]" value="afternoon">
+                                    <label for="afternoon">Tarde (12:00 - 18:00)</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="checkbox" id="night" name="timeSlots[]" value="night">
+                                    <label for="night">Noche (18:00 - 00:00)</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="checkbox" id="latenight" name="timeSlots[]" value="latenight">
+                                    <label for="latenight">Madrugada (00:00 - 6:00)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección 5: Resolución de Conflictos -->
+                    <div class="form-section" data-step="5">
+                        <div class="form-group">
+                            <label for="preguntaTecnica">¿Cómo resolverías un conflicto entre usuarios? <span class="required-label">*</span></label>
+                            <textarea id="preguntaTecnica" name="preguntaTecnica" required minlength="100"
+                                placeholder="Describe paso a paso cómo manejarías una situación de conflicto entre usuarios..."></textarea>
+                            <small class="character-count">Mínimo 100 caracteres</small>
+                        </div>
+
+                        <!-- Campos adicionales para Jefe Moderador -->
+                        <div class="form-group field-jefeModerador">
+                            <label for="jefeModeradorGestion">Como Jefe Moderador, ¿cómo gestionarías una crisis? <span class="required-label">*</span></label>
+                            <textarea id="jefeModeradorGestion" name="jefeModeradorGestion" minlength="150"
+                                placeholder="Describe tu estrategia para gestionar una crisis en el equipo..."></textarea>
+                            <small class="character-count">Mínimo 150 caracteres</small>
+                        </div>
+
+                        <!-- Campos adicionales para Admin -->
+                        <div class="form-group field-admin">
+                            <label for="adminGestion">Como Admin, ¿cómo mejorarías el rendimiento del equipo? <span class="required-label">*</span></label>
+                            <textarea id="adminGestion" name="adminGestion" minlength="200"
+                                placeholder="Comparte tus estrategias para mejorar el rendimiento del equipo..."></textarea>
+                            <small class="character-count">Mínimo 200 caracteres</small>
+                        </div>
+
+                        <div class="form-group field-admin">
+                            <label for="adminResponsabilidad">¿Cómo manejarías errores en el equipo? <span class="required-label">*</span></label>
+                            <textarea id="adminResponsabilidad" name="adminResponsabilidad" minlength="200"
+                                placeholder="Explica cómo manejarías situaciones donde un moderador comete un error..."></textarea>
+                            <small class="character-count">Mínimo 200 caracteres</small>
+                        </div>
+                    </div>
+               
+            </div>
+
+            <div class="form-navigation">
+                <button type="button" class="nav-button prev-button" id="prevButton">
+                    <i class="fas fa-arrow-left"></i>
+                    Anterior
+                </button>
+                <button type="button" class="nav-button next-button" id="nextButton">
+                    Siguiente
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button type="submit" class="nav-button submit" id="submitButton" style="display: none;">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar postulación
+                </button>
+            </div>
+            </form> 
+        </main>
+       
+    </div>
+<br>
+
+    <script>
+        const form = document.getElementById('postulacionForm');
+        const sections = document.querySelectorAll('.form-section');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+        const submitButton = document.getElementById('submitButton');
+        const rolField = document.getElementById('rol');
+        const edadField = document.getElementById('edad');
+
+        let currentStep = 1;
+        const totalSteps = sections.length;
+
+        function updateProgressBar() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}%`;
+        }
+
+        function updateButtons() {
+            prevButton.style.display = currentStep === 1 ? 'none' : 'flex';
+            nextButton.style.display = currentStep === totalSteps ? 'none' : 'flex';
+            submitButton.style.display = currentStep === totalSteps ? 'flex' : 'none';
+        }
+
+        function updateSteps() {
+            sections.forEach((section, index) => {
+                section.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    section.classList.add('active');
+                }
+            });
+
+            progressSteps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                } else if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+
+        function validateCurrentSection() {
+            const currentSection = document.querySelector(`.form-section[data-step="${currentStep}"]`);
+            const requiredFields = currentSection.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value || (field.minLength && field.value.length < field.minLength)) {
+                    isValid = false;
+                    field.classList.add('invalid');
+                } else {
+                    field.classList.remove('invalid');
+                }
+            });
+
+            return isValid;
+        }
+
+        function showValidationMessage() {
+            const currentSection = document.querySelector(`.form-section[data-step="${currentStep}"]`);
+            let message = currentSection.querySelector('.validation-message');
+            
+            if (!message) {
+                message = document.createElement('div');
+                message.className = 'validation-message';
+                message.style.color = 'var(--error)';
+                message.style.marginTop = '1rem';
+                currentSection.appendChild(message);
+            }
+            
+            message.textContent = 'Por favor, completa todos los campos requeridos correctamente.';
+            
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+
+        nextButton.addEventListener('click', () => {
+            if (validateCurrentSection()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateSteps();
+                    updateProgressBar();
+                    updateButtons();
+                }
+            } else {
+                showValidationMessage();
+            }
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateSteps();
+                updateProgressBar();
+                updateButtons();
+            }
+        });
+
+        // Manejo de campos específicos por rol
+        function toggleRoleFields() {
+            const rolSeleccionado = rolField.value;
+            const edad = parseInt(edadField.value);
+            const jefeModeradorFields = document.querySelectorAll('.field-jefeModerador');
+            const adminFields = document.querySelectorAll('.field-admin');
+
+            jefeModeradorFields.forEach(field => field.style.display = 'none');
+            adminFields.forEach(field => field.style.display = 'none');
+
+            if (edad >= 17) {
+                if (rolSeleccionado === 'Jefe Moderador') {
+                    jefeModeradorFields.forEach(field => field.style.display = 'block');
+                } else if (rolSeleccionado === 'Admin') {
+                    adminFields.forEach(field => field.style.display = 'block');
+                }
+            }
+        }
+
+        edadField.addEventListener('change', function() {
+            const edad = parseInt(this.value);
+            const jefeModOption = rolField.querySelector('option[value="Jefe Moderador"]');
+            const adminOption = rolField.querySelector('option[value="Admin"]');
+
+            jefeModOption.disabled = edad < 17;
+            adminOption.disabled = edad < 17;
+
+            if (edad < 17 && (rolField.value === "Jefe Moderador" || rolField.value === "Admin")) {
+                rolField.value = 'Soporte';
+            }
+
+            toggleRoleFields();
+        });
+
+        rolField.addEventListener('change', toggleRoleFields);
+
+        // Character counter for textareas
+        document.querySelectorAll('textarea[minlength]').forEach(textarea => {
+            const counter = document.createElement('div');
+            counter.className = 'character-count';
+            counter.style.fontSize = '0.8rem';
+            counter.style.color = 'var(--text-muted)';
+            textarea.parentNode.appendChild(counter);
+
+            function updateCounter() {
+                const remaining = textarea.minLength - textarea.value.length;
+                counter.textContent = remaining > 0 
+                    ? `Faltan ${remaining} caracteres` 
+                    : 'Longitud mínima alcanzada';
+                counter.style.color = remaining > 0 ? 'var(--text-muted)' : 'var(--success)';
+            }
+
+            textarea.addEventListener('input', updateCounter);
+            updateCounter();
+        });
+
+        // Inicialización
+        updateSteps();
+        updateProgressBar();
+        updateButtons();
+        toggleRoleFields();
+
+        // Animaciones para transiciones
+        const animateCSS = (element, animation) => {
+            return new Promise((resolve) => {
+                element.style.animation = `${animation} 0.5s ease forwards`;
+                element.addEventListener('animationend', () => {
+                    element.style.animation = '';
+                    resolve();
+                }, {once: true});
+            });
+        };
+
+        // Hover effect para los progress steps
+        progressSteps.forEach(step => {
+            step.addEventListener('mouseenter', () => {
+                if (!step.classList.contains('active')) {
+                    step.style.transform = 'translateX(5px)';
+                }
+            });
+
+            step.addEventListener('mouseleave', () => {
+                step.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+NodeJS version: v18.20.4
+NPM version: 10.8.3
+Yarn version: 22.19
+Git version: 2.39.2
+Discord.js version: 12.5.3
+customer@apollopanel:~# if [[ -d .git ]]; then git pull; fi; if [[ ! -z ${NODE_PACKAGES} ]]; then npm install ${NODE_PACKAGES}; fi; if [ -f /home/container/package.json ]; then npm install --production; fi; node /home/container/${STARTUP_FILE}
+[1mnpm[22m [33mwarn[39m [94mconfig[39m production Use `--omit=dev` instead.
+[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K\[1G[0K|[1G[0K/[1G[0K-[1G[0K
+up to date, audited 366 packages in 7s
+[1G[0K-[1G[0K
+[1G[0K-[1G[0K26 packages are looking for funding
+[1G[0K-[1G[0K  run `npm fund` for details
+[1G[0K-[1G[0K
+[31m[1m20[22m[39m vulnerabilities (4 [1mlow[22m, 8 [33m[1mmoderate[22m[39m, 7 [31m[1mhigh[22m[39m, 1 [35m[1mcritical[22m[39m)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+[1G[0K\[1G[0K(node:114) [MONGOOSE] DeprecationWarning: Mongoose: the `strictQuery` option will be switched back to `false` by default in Mongoose 7. Use `mongoose.set('strictQuery', false);` if you want to prepare for this change. Or use `mongoose.set('strictQuery', true);` to suppress this warning.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Se ha conectado a mongo correctamente
+Kazuto Bot Beta esta listo en la dashboard
+Dashboard lista:
+https://kazutobot.xyz/callback
+Dashboard corriendo en el puerto: 8102.
+[36;1mexpress[22;39m [33;1mdeprecated[22;39m [0mreq.host: Use req.hostname instead[39m [36mnode_modules/utils-merge/index.js:19:17[39m
+node:internal/errors:496
+    ErrorCaptureStackTrace(err);
+    ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received an instance of ServerResponse
+[90m    at new NodeError (node:internal/errors:405:5)[39m
+[90m    at validateString (node:internal/validators:162:11)[39m
+[90m    at extname (node:path:1385:5)[39m
+    at new View [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/view.js:56:14[90m)[39m
+    at Function.render [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/application.js:587:12[90m)[39m
+    at ServerResponse.render [90m(/home/container/[39mnode_modules/[4mexpress[24m/lib/response.js:1039:7[90m)[39m
+    at res.render [90m(/home/container/[39mnode_modules/[4mexpress-flash[24m/lib/express-flash.js:29:16[90m)[39m
+    at [90m/home/container/[39mdashboard/dashboard.js:191:40
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m {
+  code: [32m'ERR_INVALID_ARG_TYPE'[39m
+}
+
+Node.js v18.20.4

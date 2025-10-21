@@ -1,0 +1,32 @@
+
+
+/* TOOLS TIP */
+
+.tooltip-box {
+  font-weight: bold;
+  color: black;
+  text-decoration: none;
+  position: relative;
+}
+
+.tooltip-info {
+  background: black;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 5px;
+  position: fixed;
+  visibility: hidden;
+}
+
+.tooltip-box:hover .tooltip-info {
+  visibility: visible;
+}
+.skills-top{
+  margin-top: 5%;
+  text-align:center;
+}
+.imgdevs {
+  widh: 50px;
+  height: 50px;
+  border-radius: 180px;
+}

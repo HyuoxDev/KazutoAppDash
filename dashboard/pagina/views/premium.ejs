@@ -1,0 +1,1347 @@
+<%- include("partials/header", { title: "Comprar Premium" }) %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Premium Kazuto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --primary-light: #7983f5;
+    --secondary: #57F287;
+    --accent: #EB459E;
+    
+    --bg-primary: #0a0a0b;
+    --bg-secondary: #151518;
+    --bg-card: rgba(26, 27, 30, 0.6);
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #B9BBBE;
+    --text-muted: #8E9297;
+    
+    --border-primary: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.16);
+    
+    --bronze: #CD7F32;
+    --bronze-light: #E8915C;
+    --silver: #C0C0C0;
+    --silver-light: #E3E3E3;
+    --gold: #FFD700;
+    --gold-light: #FFEEB2;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==================== HEADER ==================== */
+.page-header {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(88, 101, 242, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+.page-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-subtitle {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    line-height: 1.7;
+}
+
+.discord-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 1rem 2rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    transition: all var(--transition-base);
+    box-shadow: 0 8px 16px rgba(88, 101, 242, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.discord-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.discord-cta:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.discord-cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(88, 101, 242, 0.4);
+}
+
+.discord-cta:active {
+    transform: translateY(0);
+}
+
+/* ==================== CATEGORY TABS ==================== */
+.category-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    background: var(--bg-secondary);
+    padding: 6px;
+    border-radius: var(--radius-md);
+    max-width: 700px;
+    margin: 0 auto;
+    border: 1px solid var(--border-primary);
+}
+
+.category-tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-base);
+    white-space: nowrap;
+    position: relative;
+}
+
+.category-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transform: translateX(-50%);
+    transition: width var(--transition-base);
+}
+
+.category-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.category-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.category-tab.active::after {
+    width: 0;
+}
+
+/* ==================== PRECIOS ==================== */
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.pricing-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bronze), var(--bronze-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-base);
+}
+
+.pricing-card.bronze::before {
+    background: linear-gradient(90deg, var(--bronze), var(--bronze-light));
+}
+
+.pricing-card.silver::before {
+    background: linear-gradient(90deg, var(--silver), var(--silver-light));
+}
+
+.pricing-card.gold::before {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+.pricing-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+}
+
+.pricing-card:hover::before {
+    transform: scaleX(1);
+}
+
+.pricing-card.featured {
+    border-color: var(--primary);
+    box-shadow: 0 8px 32px rgba(88, 101, 242, 0.2);
+}
+
+.card-badge {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    transition: transform var(--transition-base);
+}
+
+.pricing-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.pricing-card.bronze .card-icon {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.2), rgba(232, 145, 92, 0.1));
+}
+
+.pricing-card.silver .card-icon {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(227, 227, 227, 0.1));
+}
+
+.pricing-card.gold .card-icon {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 238, 178, 0.1));
+}
+
+.card-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.01em;
+}
+
+.pricing-card.bronze .card-name {
+    color: var(--bronze-light);
+}
+
+.pricing-card.silver .card-name {
+    color: var(--silver-light);
+}
+
+.pricing-card.gold .card-name {
+    color: var(--gold-light);
+}
+
+.card-description {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+.card-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.price-amount {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.pricing-card.bronze .price-amount {
+    color: var(--bronze-light);
+}
+
+.pricing-card.silver .price-amount {
+    color: var(--silver-light);
+}
+
+.pricing-card.gold .price-amount {
+    color: var(--gold-light);
+}
+
+.price-period {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.card-features {
+    flex: 1;
+    margin-bottom: var(--spacing-lg);
+}
+
+.features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    padding: 0.25rem 0;
+}
+
+.feature-item:hover {
+    transform: translateX(4px);
+    color: var(--text-primary);
+}
+
+.feature-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    transition: transform var(--transition-fast);
+}
+
+.feature-item:hover .feature-icon {
+    transform: scale(1.2);
+}
+
+.pricing-card.bronze .feature-icon {
+    color: var(--bronze-light);
+}
+
+.pricing-card.silver .feature-icon {
+    color: var(--silver-light);
+}
+
+.pricing-card.gold .feature-icon {
+    color: var(--gold-light);
+}
+
+.card-cta {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.card-cta:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.card-cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+}
+
+.card-cta:active {
+    transform: translateY(0);
+}
+
+/* ==================== DIFERENCIAS ==================== */
+.comparison-section {
+    margin: var(--spacing-2xl) 0;
+}
+
+.comparison-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.comparison-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.02em;
+}
+
+.comparison-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+}
+
+.comparison-table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-primary);
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.comparison-table thead {
+    background: rgba(255, 255, 255, 0.02);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.comparison-table th {
+    padding: var(--spacing-md);
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 2px solid var(--border-primary);
+    color: var(--text-primary);
+}
+
+.comparison-table th:first-child {
+    width: 35%;
+}
+
+.comparison-table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-primary);
+    transition: background var(--transition-fast);
+}
+
+.comparison-table tbody tr {
+    transition: background var(--transition-fast);
+}
+
+.comparison-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.feature-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.feature-name i {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.plan-header {
+    text-align: center;
+}
+
+.plan-header-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.plan-header.bronze .plan-header-name {
+    color: var(--bronze-light);
+}
+
+.plan-header.silver .plan-header-name {
+    color: var(--silver-light);
+}
+
+.plan-header.gold .plan-header-name {
+    color: var(--gold-light);
+}
+
+.plan-header-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.check-icon {
+    color: var(--secondary);
+    font-size: 1.25rem;
+    display: inline-block;
+    transition: transform var(--transition-fast);
+}
+
+.comparison-table tbody tr:hover .check-icon {
+    transform: scale(1.2);
+}
+
+.cross-icon {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.value-text {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .pricing-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px) {
+    .pricing-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --spacing-xl: 2rem;
+        --spacing-2xl: 3rem;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .page-header {
+        padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .category-tabs {
+        flex-direction: column;
+    }
+    
+    .category-tab {
+        min-width: 100%;
+    }
+    
+    .pricing-cards {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .pricing-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .card-badge {
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        padding: 0.375rem 0.75rem;
+        font-size: 0.6875rem;
+    }
+    
+    .card-name {
+        font-size: 1.5rem;
+    }
+    
+    .price-amount {
+        font-size: 2.5rem;
+    }
+    
+    .comparison-table {
+        font-size: 0.875rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pricing-card,
+.comparison-section {
+    animation: fadeInUp 0.6s var(--transition-base) backwards;
+}
+
+.pricing-card:nth-child(1) { animation-delay: 0.1s; }
+.pricing-card:nth-child(2) { animation-delay: 0.2s; }
+.pricing-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* ==================== UTILIDAD ==================== */
+.hidden {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title">✨ Tienda Premium Kazuto</h1>
+            <p class="page-subtitle">
+                Desbloquea todas las funciones premium y lleva tu experiencia con Kazuto al siguiente nivel. 
+                Elige el plan perfecto para tu comunidad.
+            </p>
+            <a href="https://discord.gg/Wyq8sB8qfy" class="discord-cta" target="_blank" rel="noopener">
+                <i class="fab fa-discord"></i>
+                Unirse al Servidor de Soporte
+            </a>
+        </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <section class="category-section">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="monthly">
+                    Planes Mensuales
+                </button>
+                <button class="category-tab" data-category="annual">
+                    Planes Anuales
+                </button>
+                <button class="category-tab" data-category="permanent">
+                    Planes Permanentes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <main class="container">
+        <!-- Monthly Plans -->
+        <div class="pricing-cards" data-category="monthly">
+            <article class="pricing-card bronze">
+                <div class="card-header">
+                    <div class="card-icon">💎</div>
+                    <h2 class="card-name">Bronze</h2>
+                    <p class="card-description">Ideal para comunidades pequeñas</p>
+                    <div class="card-price">
+                        <span class="price-amount">$4.99</span>
+                        <span class="price-period">/mes</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Función 24/7 en hasta 5 servidores</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Autoplay automático</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Hasta 15 playlists</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>x4 Boost de XP (4h/día)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Insignia Bronze exclusiva</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card silver featured">
+                <div class="card-badge">Más Popular</div>
+                <div class="card-header">
+                    <div class="card-icon">⭐</div>
+                    <h2 class="card-name">Silver</h2>
+                    <p class="card-description">Perfecto para comunidades activas</p>
+                    <div class="card-price">
+                        <span class="price-amount">$9.99</span>
+                        <span class="price-period">/mes</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Función 24/7 en hasta 12 servidores</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Autoplay automático</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Hasta 50 playlists</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>x5.5 Boost de XP (4h/día)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Acceso BETA anticipado</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte prioritario</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card gold">
+                <div class="card-header">
+                    <div class="card-icon">👑</div>
+                    <h2 class="card-name">Gold</h2>
+                    <p class="card-description">Máximo poder sin límites</p>
+                    <div class="card-price">
+                        <span class="price-amount">$17.99</span>
+                        <span class="price-period">/mes</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Función 24/7 ilimitada</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Autoplay automático</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Playlists ilimitadas</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>x6 Boost de XP (4h/día)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Acceso BETA anticipado</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte VIP 24/7</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Configuración personalizada</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+        </div>
+
+        <!-- Annual Plans -->
+        <div class="pricing-cards hidden" data-category="annual">
+            <article class="pricing-card bronze">
+                <div class="card-header">
+                    <div class="card-icon">💎</div>
+                    <h2 class="card-name">Bronze Anual</h2>
+                    <p class="card-description">Ahorra 30% anualmente</p>
+                    <div class="card-price">
+                        <span class="price-amount">$41.99</span>
+                        <span class="price-period">/año</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Bronze</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>30% de descuento</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Pago único anual</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Sin interrupciones</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Precio fijo 12 meses</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card silver featured">
+                <div class="card-badge">Mejor Valor</div>
+                <div class="card-header">
+                    <div class="card-icon">⭐</div>
+                    <h2 class="card-name">Silver Anual</h2>
+                    <p class="card-description">Ahorra 40% anualmente</p>
+                    <div class="card-price">
+                        <span class="price-amount">$71.99</span>
+                        <span class="price-period">/año</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Silver</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>40% de descuento</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Pago único anual</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte prioritario 24/7</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Insignia "Early Supporter"</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card gold">
+                <div class="card-header">
+                    <div class="card-icon">👑</div>
+                    <h2 class="card-name">Gold Anual</h2>
+                    <p class="card-description">Ahorra 50% anualmente</p>
+                    <div class="card-price">
+                        <span class="price-amount">$107.99</span>
+                        <span class="price-period">/año</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Gold</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>50% de descuento</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Pago único anual</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte VIP 24/7/365</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Reunión mensual con desarrollo</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+        </div>
+
+        <!-- Permanent Plans -->
+        <div class="pricing-cards hidden" data-category="permanent">
+            <article class="pricing-card bronze">
+                <div class="card-header">
+                    <div class="card-icon">💎</div>
+                    <h2 class="card-name">Bronze Permanente</h2>
+                    <p class="card-description">Un solo pago, para siempre</p>
+                    <div class="card-price">
+                        <span class="price-amount">$59.99</span>
+                        <span class="price-period">único</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Bronze</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Acceso de por vida</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Sin pagos recurrentes</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Transferible 1 vez</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Inmune a aumentos de precio</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card silver">
+                <div class="card-header">
+                    <div class="card-icon">⭐</div>
+                    <h2 class="card-name">Silver Permanente</h2>
+                    <p class="card-description">Un solo pago, para siempre</p>
+                    <div class="card-price">
+                        <span class="price-amount">$119.99</span>
+                        <span class="price-period">único</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Silver</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Acceso de por vida</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Sin pagos recurrentes</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte prioritario vitalicio</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Insignia "Lifetime Silver"</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+
+            <article class="pricing-card gold featured">
+                <div class="card-badge">Mejor Inversión</div>
+                <div class="card-header">
+                    <div class="card-icon">👑</div>
+                    <h2 class="card-name">Gold Permanente</h2>
+                    <p class="card-description">Un solo pago, para siempre</p>
+                    <div class="card-price">
+                        <span class="price-amount">$199.99</span>
+                        <span class="price-period">único</span>
+                    </div>
+                </div>
+                
+                <div class="card-features">
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Todos los beneficios Gold</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Acceso de por vida</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Sin pagos recurrentes</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Soporte VIP vitalicio 24/7</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Participación en desarrollo</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <a href="https://discord.gg/Wyq8sB8qfy" class="card-cta" target="_blank" rel="noopener">
+                    <i class="fab fa-discord"></i>
+                    Comprar Ahora
+                </a>
+            </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <section class="comparison-section">
+            <div class="comparison-header">
+                <h2 class="comparison-title">Compara todos los planes</h2>
+                <p class="comparison-subtitle">Encuentra el plan perfecto para tu comunidad</p>
+            </div>
+
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Características</th>
+                            <th>
+                                <div class="plan-header bronze">
+                                    <div class="plan-header-name">Bronze</div>
+                                    <div class="plan-header-price">$4.99/mes</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="plan-header silver">
+                                    <div class="plan-header-name">Silver</div>
+                                    <div class="plan-header-price">$9.99/mes</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="plan-header gold">
+                                    <div class="plan-header-name">Gold</div>
+                                    <div class="plan-header-price">$17.99/mes</div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-server"></i>
+                                    Servidores con 24/7
+                                </div>
+                            </td>
+                            <td><span class="value-text">Hasta 5</span></td>
+                            <td><span class="value-text">Hasta 12</span></td>
+                            <td><span class="value-text">Ilimitado</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-play-circle"></i>
+                                    Autoplay automático
+                                </div>
+                            </td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-list-music"></i>
+                                    Playlists personalizadas
+                                </div>
+                            </td>
+                            <td><span class="value-text">Hasta 15</span></td>
+                            <td><span class="value-text">Hasta 50</span></td>
+                            <td><span class="value-text">Ilimitado</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-rocket"></i>
+                                    Boost de experiencia
+                                </div>
+                            </td>
+                            <td><span class="value-text">x4 (4h/día)</span></td>
+                            <td><span class="value-text">x5.5 (4h/día)</span></td>
+                            <td><span class="value-text">x6 (4h/día)</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-headset"></i>
+                                    Soporte técnico
+                                </div>
+                            </td>
+                            <td><span class="value-text">Estándar</span></td>
+                            <td><span class="value-text">Prioritario</span></td>
+                            <td><span class="value-text">VIP 24/7</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-flask"></i>
+                                    Acceso a versión BETA
+                                </div>
+                            </td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-medal"></i>
+                                    Insignia exclusiva
+                                </div>
+                            </td>
+                            <td><span class="value-text">Bronze</span></td>
+                            <td><span class="value-text">Silver</span></td>
+                            <td><span class="value-text">Gold Animada</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-terminal"></i>
+                                    Comandos premium
+                                </div>
+                            </td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="feature-name">
+                                    <i class="fas fa-sliders-h"></i>
+                                    Configuración personalizada
+                                </div>
+                            </td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Category switching with smooth transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.category-tab');
+            const cardGroups = document.querySelectorAll('.pricing-cards');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide card groups
+                    cardGroups.forEach(group => {
+                        const groupCategory = group.getAttribute('data-category');
+                        
+                        if (groupCategory === category) {
+                            group.classList.remove('hidden');
+                        } else {
+                            group.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+<%- include("partials/footer") %>

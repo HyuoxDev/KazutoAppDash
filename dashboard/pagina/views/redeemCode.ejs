@@ -1,0 +1,1026 @@
+<%- include("partials/header", { user, title: `Canjear Código` }) %>
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <% if (!error && code) { %>
+    <meta property="og:description" content="¡Canjear Código <%= code.plan %>!">
+    <% } %>
+    <style>
+        /* ========================================
+           VARIABLES GLOBALES
+           ======================================== */
+        :root {
+            --gift-primary: #6366f1;
+            --gift-primary-light: #818cf8;
+            --gift-secondary: #8b5cf6;
+            --gift-accent: #ec4899;
+            --gift-success: #10b981;
+            --gift-error: #ef4444;
+            --gift-bg-dark: #0a0a0a;
+            --gift-bg-card: #141414;
+            --gift-text-primary: #ffffff;
+            --gift-text-secondary: #e5e7eb;
+            --gift-text-muted: #9ca3af;
+            --gift-border: rgba(255, 255, 255, 0.08);
+            --gift-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --gift-radius: 24px;
+        }
+
+        /* ========================================
+           BASE & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gift-bg-dark);
+            color: var(--gift-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           CONTENEDOR PRINCIPAL
+           ======================================== */
+        .gift-page {
+            min-height: 100vh;
+            padding: 100px 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--gift-bg-dark) 0%, #0f0f1a 100%);
+        }
+
+        /* Efecto de fondo animado */
+        .gift-page::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+            animation: gift-rotate 30s linear infinite;
+            pointer-events: none;
+        }
+
+        .gift-container {
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           TARJETA PRINCIPAL
+           ======================================== */
+        .gift-card {
+            background: var(--gift-bg-card);
+            border-radius: var(--gift-radius);
+            border: 1px solid var(--gift-border);
+            box-shadow: var(--gift-shadow);
+            position: relative;
+            overflow: hidden;
+            animation: gift-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Borde superior degradado */
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gift-primary), var(--gift-secondary), var(--gift-accent));
+            z-index: 1;
+        }
+
+        /* Efecto de brillo */
+        .gift-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: gift-shine 3s ease-in-out infinite;
+        }
+
+        .gift-card-content {
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========================================
+           CABECERA CON ICONO
+           ======================================== */
+        .gift-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .gift-icon-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--gift-primary), var(--gift-secondary));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+            animation: gift-float 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Círculos decorativos */
+        .gift-icon::before,
+        .gift-icon::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--gift-primary);
+            opacity: 0.2;
+            animation: gift-pulse-ring 2s ease-out infinite;
+        }
+
+        .gift-icon::before {
+            inset: -15px;
+            animation-delay: 0s;
+        }
+
+        .gift-icon::after {
+            inset: -25px;
+            animation-delay: 0.5s;
+        }
+
+        .gift-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--gift-primary-light), var(--gift-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .gift-description {
+            color: var(--gift-text-muted);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           INFORMACIÓN DEL CÓDIGO
+           ======================================== */
+        .gift-info {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.06));
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gift-info-item:first-child {
+            padding-top: 0;
+        }
+
+        .gift-info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .gift-info-label {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            color: var(--gift-text-muted);
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .gift-info-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gift-primary);
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .gift-info-value {
+            color: var(--gift-text-primary);
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        /* ========================================
+           BOTÓN DE CANJE
+           ======================================== */
+        .gift-action {
+            margin-bottom: 1rem;
+        }
+
+        .gift-button {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--gift-primary), var(--gift-secondary));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .gift-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gift-secondary), var(--gift-accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gift-button:not(:disabled):hover::before {
+            opacity: 1;
+        }
+
+        .gift-button:not(:disabled):hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+        }
+
+        .gift-button:not(:disabled):active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .gift-button-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .gift-button:disabled {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--gift-text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .gift-button:disabled .gift-button-content {
+            opacity: 0.6;
+        }
+
+        /* ========================================
+           MENSAJE DE LOGIN
+           ======================================== */
+        .gift-notice {
+            text-align: center;
+            padding: 1.25rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .gift-notice-text {
+            color: var(--gift-text-secondary);
+            font-size: 0.9375rem;
+            margin: 0;
+        }
+
+        .gift-notice-link {
+            color: var(--gift-primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .gift-notice-link:hover {
+            color: var(--gift-accent);
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           ESTADO DE ERROR
+           ======================================== */
+        .gift-error {
+            text-align: center;
+        }
+
+        .gift-error-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gift-error);
+            animation: gift-error-shake 0.6s ease;
+        }
+
+        .gift-error-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gift-error);
+            margin-bottom: 1rem;
+        }
+
+        .gift-error-message {
+            color: var(--gift-text-muted);
+            font-size: 1.0625rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .gift-error-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.125rem 2rem;
+            background: transparent;
+            color: var(--gift-text-primary);
+            border: 2px solid var(--gift-primary);
+            border-radius: 14px;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .gift-error-button:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ========================================
+           MODAL DE ÉXITO
+           ======================================== */
+        .gift-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gift-modal.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gift-modal-dialog {
+            background: var(--gift-bg-card);
+            border-radius: var(--gift-radius);
+            border: 1px solid var(--gift-border);
+            box-shadow: var(--gift-shadow);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-modal.is-active .gift-modal-dialog {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .gift-modal-content {
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .gift-success-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.75rem;
+            color: var(--gift-success);
+            animation: gift-success-bounce 1s ease infinite;
+        }
+
+        .gift-success-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .gift-success-message {
+            color: var(--gift-text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .gift-success-details {
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-modal-button {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--gift-success), var(--gift-primary));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            text-decoration: none;
+        }
+
+        .gift-modal-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+        }
+
+        /* ========================================
+           PARTÍCULAS FLOTANTES
+           ======================================== */
+        .gift-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .gift-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--gift-primary);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 8px var(--gift-primary);
+            animation: gift-particle-rise 25s linear infinite;
+        }
+
+        /* ========================================
+           ANIMACIONES
+           ======================================== */
+        @keyframes gift-slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gift-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gift-pulse-ring {
+            0% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes gift-shine {
+            to {
+                left: 100%;
+            }
+        }
+
+        @keyframes gift-rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gift-error-shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes gift-success-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        @keyframes gift-particle-rise {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 768px) {
+            .gift-page {
+                padding: 90px 1rem 2rem;
+            }
+
+            .gift-card-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .gift-icon {
+                width: 85px;
+                height: 85px;
+                font-size: 2.5rem;
+            }
+
+            .gift-icon::before,
+            .gift-icon::after {
+                inset: -12px;
+            }
+
+            .gift-icon::after {
+                inset: -20px;
+            }
+
+            .gift-title {
+                font-size: 2rem;
+            }
+
+            .gift-description {
+                font-size: 0.9375rem;
+            }
+
+            .gift-info {
+                padding: 1.25rem;
+            }
+
+            .gift-info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 0.75rem 0;
+            }
+
+            .gift-info-value {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+            .gift-button {
+                padding: 1.125rem;
+                font-size: 1rem;
+            }
+
+            .gift-error-icon,
+            .gift-success-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .gift-error-title,
+            .gift-success-title {
+                font-size: 1.625rem;
+            }
+
+            .gift-modal-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gift-page {
+                padding: 80px 1rem 1.5rem;
+            }
+
+            .gift-card-content {
+                padding: 1.75rem 1.25rem;
+            }
+
+            .gift-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 2.25rem;
+            }
+
+            .gift-icon::before,
+            .gift-icon::after {
+                display: none;
+            }
+
+            .gift-title {
+                font-size: 1.75rem;
+            }
+
+            .gift-info {
+                padding: 1rem;
+            }
+
+            .gift-info-item {
+                padding: 0.625rem 0;
+            }
+
+            .gift-info-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8125rem;
+            }
+
+            .gift-button,
+            .gift-modal-button {
+                padding: 1rem;
+                font-size: 0.9375rem;
+            }
+
+            .gift-notice {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de Fondo -->
+    <div class="gift-particles" id="giftParticles"></div>
+    
+    <div class="gift-page">
+        <div class="gift-container">
+            <% if (error) { %>
+                <!-- Estado de Error -->
+                <div class="gift-card">
+                    <div class="gift-card-content gift-error">
+                        <div class="gift-error-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h1 class="gift-error-title">¡Código Inválido!</h1>
+                        <p class="gift-error-message"><%= message %></p>
+                        <a href="/" class="gift-error-button">
+                            <i class="fas fa-home"></i>
+                            <span>Volver al Inicio</span>
+                        </a>
+                    </div>
+                </div>
+            <% } else if (code) { %>
+                <!-- Card de Código Válido -->
+                <div class="gift-card">
+                    <div class="gift-card-content">
+                        <!-- Cabecera -->
+                        <div class="gift-header">
+                            <div class="gift-icon-wrapper">
+                                <div class="gift-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                            </div>
+                            <h1 class="gift-title">¡Código Premium!</h1>
+                            <p class="gift-description">
+                                Has descubierto un código especial. Canjéalo ahora para desbloquear beneficios exclusivos.
+                            </p>
+                        </div>
+                        
+                        <!-- Información del Código -->
+                        <div class="gift-info">
+                            <div class="gift-info-item">
+                                <div class="gift-info-label">
+                                    <div class="gift-info-icon">
+                                        <i class="fas fa-key"></i>
+                                    </div>
+                                    <span>Código</span>
+                                </div>
+                                <div class="gift-info-value"><%= code.code %></div>
+                            </div>
+                            <div class="gift-info-item">
+                                <div class="gift-info-label">
+                                    <div class="gift-info-icon">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <span>Plan</span>
+                                </div>
+                                <div class="gift-info-value"><%= code.plan %></div>
+                            </div>
+                            <div class="gift-info-item">
+                                <div class="gift-info-label">
+                                    <div class="gift-info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <span>Duración</span>
+                                </div>
+                                <div class="gift-info-value"><%= code.duration %></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Botón de Canje -->
+                        <div class="gift-action">
+                            <% if (user) { %>
+                                <button id="giftRedeemBtn" class="gift-button" data-code="<%= code.code %>">
+                                    <div class="gift-button-content">
+                                        <i class="fas fa-award"></i>
+                                        <span>Canjear Código</span>
+                                    </div>
+                                </button>
+                            <% } else { %>
+                                <button class="gift-button" disabled>
+                                    <div class="gift-button-content">
+                                        <i class="fas fa-lock"></i>
+                                        <span>Iniciar Sesión Requerido</span>
+                                    </div>
+                                </button>
+                            <% } %>
+                        </div>
+
+                        <% if (!user) { %>
+                        <!-- Mensaje de Login -->
+                        <div class="gift-notice">
+                            <p class="gift-notice-text">
+                                Necesitas <a href="/login?redirect=<%= encodeURIComponent('/gift/' + code.code) %>" class="gift-notice-link">iniciar sesión</a> para canjear este código
+                            </p>
+                        </div>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Modal de Éxito -->
+    <div class="gift-modal" id="giftSuccessModal">
+        <div class="gift-modal-dialog">
+            <div class="gift-modal-content">
+                <div class="gift-success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="gift-success-title">¡Código Canjeado!</h2>
+                <p class="gift-success-message" id="giftSuccessMsg">
+                    Tu plan premium ha sido activado exitosamente
+                </p>
+                
+                <div class="gift-success-details">
+                    <div class="gift-info-item">
+                        <div class="gift-info-label">
+                            <div class="gift-info-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <span>Plan</span>
+                        </div>
+                        <div class="gift-info-value" id="giftModalPlan"></div>
+                    </div>
+                    <div class="gift-info-item">
+                        <div class="gift-info-label">
+                            <div class="gift-info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span>Duración</span>
+                        </div>
+                        <div class="gift-info-value" id="giftModalDuration"></div>
+                    </div>
+                    <div class="gift-info-item">
+                        <div class="gift-info-label">
+                            <div class="gift-info-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <span>Expira</span>
+                        </div>
+                        <div class="gift-info-value" id="giftModalExpires"></div>
+                    </div>
+                </div>
+                
+                <% if (user) { %>
+                    <a href="/<%= req.language %>/user/<%= user.id %>" class="gift-modal-button">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Ver Mi Perfil</span>
+                    </a>
+                <% } else { %>
+                    <a href="/" class="gift-modal-button">
+                        <i class="fas fa-home"></i>
+                        <span>Ir al Inicio</span>
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // GENERADOR DE PARTÍCULAS
+        // ========================================
+        function initParticles() {
+            const container = document.getElementById('giftParticles');
+            if (!container) return;
+            
+            const particleCount = 35;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('gift-particle');
+                
+                const posX = Math.random() * window.innerWidth;
+                const size = Math.random() * 4 + 3;
+                const duration = Math.random() * 20 + 15;
+                const delay = Math.random() * 15;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}px`;
+                particle.style.bottom = '-10px';
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // ========================================
+        // INICIALIZACIÓN
+        // ========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+            
+            const redeemBtn = document.getElementById('giftRedeemBtn');
+            const successModal = document.getElementById('giftSuccessModal');
+            
+            // ========================================
+            // MANEJAR CANJE DE CÓDIGO
+            // ========================================
+            if (redeemBtn) {
+                redeemBtn.addEventListener('click', async function() {
+                    const codeValue = this.getAttribute('data-code');
+                    
+                    if (!codeValue) {
+                        alert('Error: Código no encontrado');
+                        return;
+                    }
+                    
+                    // Deshabilitar botón y mostrar carga
+                    redeemBtn.disabled = true;
+                    redeemBtn.querySelector('.gift-button-content').innerHTML = `
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Procesando...</span>
+                    `;
+                    
+                    try {
+                        // Obtener idioma de la URL
+                        const pathParts = window.location.pathname.split('/');
+                        const lang = pathParts[1] || 'es';
+                        
+                        // Enviar solicitud
+                        const response = await fetch(`/${lang}/gift/${codeValue}/redeem`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            }
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            // Actualizar modal con información
+                            document.getElementById('giftSuccessMsg').textContent = 
+                                data.message || 'Tu plan premium ha sido activado exitosamente';
+                            document.getElementById('giftModalPlan').textContent = data.plan;
+                            document.getElementById('giftModalDuration').textContent = data.duration;
+                            
+                            // Formatear fecha
+                            if (data.expiresAt === 'Nunca') {
+                                document.getElementById('giftModalExpires').textContent = 'Nunca';
+                            } else {
+                                const date = new Date(data.expiresAt);
+                                document.getElementById('giftModalExpires').textContent = 
+                                    date.toLocaleDateString('es-ES', { 
+                                        day: 'numeric', 
+                                        month: 'long', 
+                                        year: 'numeric' 
+                                    });
+                            }
+                            
+                            // Mostrar modal
+                            successModal.classList.add('is-active');
+                        } else {
+                            throw new Error(data.message || 'Error al canjear el código');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert(error.message || 'Ocurrió un error. Por favor, intenta de nuevo.');
+                        
+                        // Restaurar botón
+                        redeemBtn.disabled = false;
+                        redeemBtn.querySelector('.gift-button-content').innerHTML = `
+                            <i class="fas fa-award"></i>
+                            <span>Canjear Código</span>
+                        `;
+                    }
+                });
+            }
+            
+            // ========================================
+            // CERRAR MODAL
+            // ========================================
+            if (successModal) {
+                successModal.addEventListener('click', function(e) {
+                    if (e.target === successModal) {
+                        successModal.classList.remove('is-active');
+                    }
+                });
+            }
+            
+            // ========================================
+            // REGENERAR PARTÍCULAS AL REDIMENSIONAR
+            // ========================================
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    const container = document.getElementById('giftParticles');
+                    if (container) {
+                        container.innerHTML = '';
+                        initParticles();
+                    }
+                }, 300);
+            });
+        });
+    </script>
+</body>

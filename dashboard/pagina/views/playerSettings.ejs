@@ -1,0 +1,778 @@
+<%- include('partials/header', { title: 'Configuración del Reproductor', user }) %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">Personalizar Botones del Reproductor</h1>
+      <p class="text-muted">Arrastra y suelta los botones para cambiar su posición o desactívalos según tus preferencias.</p>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-header">
+          <h5>Configuración de Botones</h5>
+        </div>
+        <div class="card-body">
+          <div id="buttonContainer" class="sortable-container">
+            <% buttons.sort((a, b) => a.position - b.position).forEach(button => { %>
+              <div class="sortable-item" data-id="<%= button.id %>" data-position="<%= button.position %>">
+                <div class="d-flex align-items-center p-2 border rounded mb-2 bg-light">
+                  <span class="drag-handle me-2">☰</span>
+                  <span class="button-label flex-grow-1">
+                    <% if (button.id === 'play') { %>
+                      <i class="fas fa-play"></i> Reproducir
+                    <% } else if (button.id === 'pause') { %>
+                      <i class="fas fa-pause"></i> Pausar
+                    <% } else if (button.id === 'skip') { %>
+                      <i class="fas fa-step-forward"></i> Siguiente
+                    <% } else if (button.id === 'previous') { %>
+                      <i class="fas fa-step-backward"></i> Anterior
+                    <% } else if (button.id === 'shuffle') { %>
+                      <i class="fas fa-random"></i> Aleatorio
+                    <% } else if (button.id === 'repeat') { %>
+                      <i class="fas fa-redo"></i> Repetir
+                    <% } else if (button.id === 'volume') { %>
+                      <i class="fas fa-volume-up"></i> Volumen
+                    <% } %>
+                  </span>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input button-visibility" type="checkbox" 
+                           id="visible-<%= button.id %>" 
+                           <%= button.visible ? 'checked' : '' %>
+                           data-id="<%= button.id %>">
+                    <label class="form-check-label" for="visible-<%= button.id %>">Visible</label>
+                  </div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+          <button id="saveButton" class="btn btn-primary mt-3">Guardar Configuración</button>
+          <button id="resetButton" class="btn btn-outline-secondary mt-3 ms-2">Restablecer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-header">
+          <h5>Vista Previa en Discord</h5>
+        </div>
+        <div class="card-body discord-preview">
+          <div class="discord-message">
+            <div class="discord-message-header">
+              <div class="discord-avatar">
+                <img src="/files/kazutoicon.png" alt="Bot Avatar">
+              </div>
+              <div class="discord-username">
+                <span class="username">Kazuto</span>
+                <span class="bot-tag">App</span>
+              </div>
+            </div>
+            <div class="discord-embed">
+              <div class="embed-content">
+                <p class="now-playing">Reproduciendo ahora: <strong>Amor de Cine</strong></p>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 30%;"></div>
+                </div>
+                <div class="time-info">
+                  <span>1:23</span>
+                  <span>4:56</span>
+                </div>
+              </div>
+              <div class="player-controls" id="previewControls">
+                <!-- Los controles se generarán dinámicamente con JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const userId = '<%= user.id %>';
+    const lang = '<%= lang %>';
+    const buttonContainer = document.getElementById('buttonContainer');
+    const previewControls = document.getElementById('previewControls');
+    
+    // Inicializar drag and drop
+    const sortable = new Sortable(buttonContainer, {
+      animation: 150,
+      handle: '.drag-handle',
+      onEnd: function() {
+        updateButtonPositions();
+        updatePreview();
+      }
+    });
+    
+    // Control de visibilidad de botones
+    document.querySelectorAll('.button-visibility').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        updatePreview();
+      });
+    });
+    
+    // Función para actualizar posiciones de botones
+    function updateButtonPositions() {
+      const items = buttonContainer.querySelectorAll('.sortable-item');
+      items.forEach((item, index) => {
+        item.dataset.position = index + 1;
+      });
+    }
+    
+    // Función para actualizar la vista previa
+// Función para actualizar la vista previa
+function updatePreview() {
+  previewControls.innerHTML = '';
+  
+  const buttons = Array.from(buttonContainer.querySelectorAll('.sortable-item'))
+    .map(item => {
+      const id = item.dataset.id;
+      const position = parseInt(item.dataset.position);
+      const visible = document.getElementById(`visible-${id}`).checked;
+      return { id, position, visible };
+    })
+    .filter(button => button.visible)
+    .sort((a, b) => a.position - b.position);
+  
+  buttons.forEach(button => {
+    const buttonEl = document.createElement('button');
+    buttonEl.className = 'control-button';
+    
+let buttonLabel = '';
+if (button.id === 'play') buttonLabel = '<i class="fas fa-play"></i> Reproducir';
+else if (button.id === 'pause') buttonLabel = '<i class="fas fa-pause"></i> Pausar';
+else if (button.id === 'skip') buttonLabel = '<i class="fas fa-step-forward"></i> Siguiente';
+else if (button.id === 'previous') buttonLabel = '<i class="fas fa-step-backward"></i> Anterior';
+else if (button.id === 'shuffle') buttonLabel = '<i class="fas fa-random"></i> Aleatorio';
+else if (button.id === 'loop') buttonLabel = '<i class="fas fa-redo"></i> Repetir';
+else if (button.id === 'voldown') buttonLabel = '<i class="fas fa-volume-down"></i> Bajar volumen';
+else if (button.id === 'volup') buttonLabel = '<i class="fas fa-volume-up"></i> Subir volumen';
+else if (button.id === 'stop') buttonLabel = '<i class="fas fa-stop"></i> Detener';
+else if (button.id === 'replay') buttonLabel = '<i class="fas fa-sync"></i> Reiniciar';
+    
+    buttonEl.innerHTML = `<i class="fas ${iconClass}"></i>`;
+    previewControls.appendChild(buttonEl);
+  });
+}
+    
+    // Guardar configuración
+// En la sección de guardar configuración
+document.getElementById('saveButton').addEventListener('click', async function() {
+  const buttons = Array.from(buttonContainer.querySelectorAll('.sortable-item'))
+    .map(item => {
+      const id = item.dataset.id;
+      const position = parseInt(item.dataset.position);
+      const visible = document.getElementById(`visible-${id}`).checked;
+      return { id, position, visible };
+    });
+  
+  try {
+    // Muestra un indicador de carga
+    const saveButton = document.getElementById('saveButton');
+    const originalText = saveButton.innerHTML;
+    saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+    saveButton.disabled = true;
+    
+    const response = await fetch(`/${lang}/user/${userId}/settings`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ buttons })
+    });
+    
+    const data = await response.json();
+    
+    // Restaurar el estado del botón
+    saveButton.innerHTML = originalText;
+    saveButton.disabled = false;
+    
+    if (data.success) {
+      showAlert('success', 'Configuración guardada correctamente');
+    } else {
+      showAlert('danger', 'Error al guardar la configuración');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    showAlert('danger', 'Error al guardar la configuración');
+    
+    // Restaurar el estado del botón en caso de error
+    const saveButton = document.getElementById('saveButton');
+    saveButton.innerHTML = 'Guardar Configuración';
+    saveButton.disabled = false;
+  }
+});
+    
+    // Restablecer configuración por defecto
+    document.getElementById('resetButton').addEventListener('click', function() {
+      if (confirm('¿Estás seguro de que quieres restablecer la configuración por defecto?')) {
+    const defaultButtons = [
+      { id: 'play', position: 1, visible: true },      // PlayButton
+      { id: 'previous', position: 2, visible: true },  // PrevButton
+      { id: 'pause', position: 3, visible: true },     // PauseButton
+      { id: 'skip', position: 4, visible: true },      // SkipButton
+      { id: 'stop', position: 5, visible: true },      // StopButton
+      { id: 'voldown', position: 6, visible: true },   // DownButton
+      { id: 'replay', position: 7, visible: true },    // ReplayButton
+      { id: 'loop', position: 8, visible: true },      // LoopButton
+      { id: 'shuffle', position: 9, visible: true },   // ShuffleButton
+      { id: 'volup', position: 10, visible: true }     // UpButton
+    ];
+        
+        // Actualizar la UI
+        buttonContainer.innerHTML = '';
+        defaultButtons.forEach(button => {
+          const item = document.createElement('div');
+          item.className = 'sortable-item';
+          item.dataset.id = button.id;
+          item.dataset.position = button.position;
+          
+          let buttonLabel = '';
+          if (button.id === 'play') buttonLabel = '<i class="fas fa-play"></i> Reproducir';
+          else if (button.id === 'pause') buttonLabel = '<i class="fas fa-pause"></i> Pausar';
+          else if (button.id === 'skip') buttonLabel = '<i class="fas fa-step-forward"></i> Siguiente';
+          else if (button.id === 'previous') buttonLabel = '<i class="fas fa-step-backward"></i> Anterior';
+          else if (button.id === 'shuffle') buttonLabel = '<i class="fas fa-random"></i> Aleatorio';
+          else if (button.id === 'repeat') buttonLabel = '<i class="fas fa-redo"></i> Repetir';
+          else if (button.id === 'volume') buttonLabel = '<i class="fas fa-volume-up"></i> Volumen';
+          
+          item.innerHTML = `
+            <div class="d-flex align-items-center p-2 border rounded mb-2 bg-light">
+              <span class="drag-handle me-2">☰</span>
+              <span class="button-label flex-grow-1">${buttonLabel}</span>
+              <div class="form-check form-switch">
+                <input class="form-check-input button-visibility" type="checkbox" 
+                       id="visible-${button.id}" 
+                       ${button.visible ? 'checked' : ''}
+                       data-id="${button.id}">
+                <label class="form-check-label" for="visible-${button.id}">Visible</label>
+              </div>
+            </div>
+          `;
+          
+          buttonContainer.appendChild(item);
+        });
+        
+        // Reiniciar event listeners
+        document.querySelectorAll('.button-visibility').forEach(checkbox => {
+          checkbox.addEventListener('change', function() {
+            updatePreview();
+          });
+        });
+        
+        updatePreview();
+        showAlert('info', 'Configuración restablecida');
+      }
+    });
+    
+function showAlert(type, message) {
+  // Eliminar alertas existentes primero
+  document.querySelectorAll('.alert').forEach(alert => alert.remove());
+  
+  const alertDiv = document.createElement('div');
+  alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+  alertDiv.role = 'alert';
+  alertDiv.innerHTML = `
+    ${message}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  `;
+  
+  // Insertar al inicio del contenedor
+  const container = document.querySelector('.container');
+  container.insertBefore(alertDiv, container.firstChild);
+  
+  // Desplazarse hacia la alerta
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  // Auto-dismiss after 3 seconds
+  setTimeout(() => {
+    alertDiv.classList.remove('show');
+    setTimeout(() => alertDiv.remove(), 300);
+  }, 3000);
+}
+    
+    // Inicializar la vista previa al cargar la página
+    updatePreview();
+  });
+</script>
+
+<style>
+:root {
+    /* Variables del tema oscuro (default) */
+    --primary: #5865F2;
+    --transition-speed: 0.4s;
+    --ease-type: ease-in-out;
+    --primary-dark: #4752C4;
+    --secondary: #2C2F33;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --navbar-bg: rgba(17, 15, 15, 0.95);
+    --navbar-blur: rgba(17, 15, 15, 0.98);
+    --navbar-border: rgba(255, 255, 255, 0.1);
+    --dropdown-bg: #1a1919;
+    --mobile-menu-bg: #1a1919;
+    --cookie-bg: rgba(26, 27, 30, 0.95);
+    --cookie-border: rgba(88, 101, 242, 0.1);
+    --cookie-text: var(--text);
+    --cookie-backdrop: blur(10px);
+}
+
+/* Ajustes para el tema claro */
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #f0f0f0;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --navbar-blur: rgba(255, 255, 255, 0.98);
+    --navbar-border: rgba(0, 0, 0, 0.1);
+    --dropdown-bg: #ffffff;
+    --mobile-menu-bg: #ffffff;
+    --nav-text: #2c2c2c;
+    --nav-text-hover: #5865F2;
+    --cookie-bg: rgba(255, 255, 255, 0.95);
+    --cookie-border: rgba(88, 101, 242, 0.2);
+    --cookie-text: var(--text);
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Estilos específicos para la configuración del reproductor */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+h1, h5 {
+    color: var(--text);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    box-shadow: 0 6px 12px var(--card-hover-shadow);
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Estilos para los elementos arrastrables */
+.drag-handle {
+    cursor: move;
+    color: var(--text-muted);
+    font-size: 18px;
+}
+
+.sortable-container {
+    min-height: 200px;
+}
+
+.sortable-item {
+    margin-bottom: 10px;
+}
+
+.sortable-item .border {
+    border: 1px solid var(--card-border) !important;
+}
+
+.sortable-item .bg-light {
+    background-color: var(--surface) !important;
+}
+
+.button-label {
+    color: var(--text);
+}
+
+/* Estilos para los checkboxes y switches */
+.form-check-input {
+    background-color: var(--surface);
+    border-color: var(--text-muted);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-label {
+    color: var(--text);
+}
+
+/* Estilos para los botones */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-secondary {
+    color: var(--text);
+    border-color: var(--text-muted);
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(185, 187, 190, 0.1);
+    color: var(--text);
+}
+
+/* Vista previa de Discord */
+.discord-preview {
+    background-color: #36393f;
+    border-radius: 8px;
+    padding: 15px;
+    color: #dcddde;
+}
+
+.discord-message {
+    background-color: #2f3136;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.discord-message-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.discord-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.discord-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discord-username {
+    display: flex;
+    align-items: center;
+}
+
+.username {
+    font-weight: bold;
+    color: white;
+    margin-right: 5px;
+}
+
+.bot-tag {
+    background-color: #5865f2;
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.discord-embed {
+    background-color: #202225;
+    border-left: 4px solid #5865f2;
+    border-radius: 3px;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.embed-content {
+    margin-bottom: 15px;
+}
+
+.now-playing {
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    background-color: #4f545c;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress {
+    background-color: #5865f2;
+    height: 100%;
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #72767d;
+    margin-bottom: 10px;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.control-button {
+    background-color: #4f545c;
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.control-button:hover {
+    background-color: #5d6269;
+}
+
+/* Estilos para alertas */
+.alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    animation: fadeIn 0.3s ease;
+}
+
+.alert-success {
+    background-color: rgba(87, 242, 135, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.alert-danger {
+    background-color: rgba(237, 66, 69, 0.15);
+    border-color: #ED4245;
+    color: #ED4245;
+}
+
+.alert-info {
+    background-color: rgba(88, 101, 242, 0.15);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-close {
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    float: right;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tema claro específico para la configuración del reproductor */
+[data-theme="light"] .card {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .card-header {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .sortable-item .bg-light {
+    background-color: #f5f5f7 !important;
+}
+
+/* Ajustes para responsive */
+@media (max-width: 992px) {
+    .row {
+        flex-direction: column;
+    }
+    
+    .col-lg-6 {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .btn {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
+
+/* Toggle de tema */
+.theme-toggle.navbartheme-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 64px;
+    height: 32px;
+    padding: 4px;
+    margin: 5%;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 34px;
+    transition: background-color 0.3s ease;
+    justify-content: space-between;
+}
+
+.theme-toggle.navbartheme-link::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    background: #5865F2;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+[data-theme='light'] .theme-toggle.navbartheme-link::before {
+    transform: translateX(32px);
+}
+
+.theme-toggle.navbartheme-link i {
+    font-size: 16px;
+    color: var(--nav-text-hover);
+    z-index: 1;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+[data-theme='light'] .theme-toggle.navbartheme-link i {
+    opacity: 0.5;
+}
+
+.theme-toggle.navbartheme-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='light'] .theme-toggle.navbartheme-link:hover {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    .theme-toggle.navbartheme-link {
+        margin-right: 50%;
+        width: 64px;
+        margin-top: -5%;
+    }
+}
+</style>
+
+<%- include('partials/footer') %>

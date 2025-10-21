@@ -1,0 +1,91 @@
+:root {
+    /* Variables del tema oscuro (default) */
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #2C2F33;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --navbar-bg: rgba(17, 15, 15, 0.95);
+    --navbar-blur: rgba(17, 15, 15, 0.98);
+    --navbar-border: rgba(255, 255, 255, 0.1);
+    --dropdown-bg: #1a1919;
+    --mobile-menu-bg: #1a1919;
+}
+
+/* Tema claro */
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #f0f0f0;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --navbar-blur: rgba(255, 255, 255, 0.98);
+    --navbar-border: rgba(0, 0, 0, 0.1);
+    --dropdown-bg: #ffffff;
+    --mobile-menu-bg: #ffffff;
+}
+
+/* Estilos del botón de tema */
+.theme-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    margin-left: 1rem;
+}
+
+.theme-toggle:hover {
+    background: var(--surface);
+}
+
+/* Transiciones suaves para cambios de tema */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ajustes específicos para el navbar en modo claro */
+[data-theme="light"] .navbar {
+    border-bottom: 1px solid var(--navbar-border);
+    background: var(--navbar-bg);
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background: var(--navbar-blur);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .dropdown-content {
+    background: var(--dropdown-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .navbar-menu {
+    background: var(--mobile-menu-bg);
+}

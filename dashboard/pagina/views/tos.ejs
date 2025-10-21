@@ -1,0 +1,684 @@
+<%- include("partials/header", { title: "Términos de Servicio" }) %>
+
+<style>
+:root {
+    /* Variables del tema oscuro (default) */
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #57F287;
+    --accent: #EB459E;
+    --accent-dark: #C73984; 
+    --success: #57F287;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --card-bg: #1a1b1e;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --hover: rgba(88, 101, 242, 0.1);
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --divider: rgba(255, 255, 255, 0.1);
+}
+
+/* Ajustes para el tema claro */
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #57F287;
+    --accent: #EB459E;
+    --accent-dark: #C73984;
+    --success: #57F287;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --card-bg: #ffffff;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --hover: rgba(88, 101, 242, 0.1);
+    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
+    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+    --divider: rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos base */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.privacy-container {
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fondo simplificado */
+.privacy-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(88, 101, 242, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(87, 242, 135, 0.05) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.privacy-header {
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.privacy-header p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.privacy-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-navigation {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--divider);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.nav-list {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+}
+
+.nav-list::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-item {
+    padding: 0.75rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.nav-item:hover {
+    transform: translateY(-2px);
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.2);
+}
+
+.nav-item.active {
+    background: var(--gradient-primary);
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
+}
+
+.privacy-sections {
+    padding: 2rem;
+}
+
+.privacy-section {
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+    scroll-margin-top: 100px;
+}
+
+.privacy-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.section-header i {
+    color: var(--primary);
+    background: rgba(88, 101, 242, 0.1);
+    padding: 1rem;
+    border-radius: 16px;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.section-header:hover i {
+    transform: scale(1.1);
+}
+
+.info-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid var(--divider);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.info-list li:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+.info-list i {
+    color: var(--accent);
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.info-list li:hover i {
+    transform: scale(1.2);
+    color: var(--primary);
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.15), rgba(87, 242, 135, 0.15));
+    border-left: 4px solid var(--primary);
+    padding: 2rem;
+    border-radius: 0 16px 16px 0;
+    margin: 2rem 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.highlight-box:hover {
+    transform: translateX(5px);
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.2), rgba(87, 242, 135, 0.2));
+}
+
+/* Ripple effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.4);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .privacy-container {
+        padding: 1rem;
+    }
+
+    .privacy-header h1 {
+        font-size: 2.25rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .privacy-sections {
+        padding: 1.5rem;
+    }
+
+    .nav-list {
+        gap: 0.5rem;
+    }
+
+    .nav-item {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .info-list li {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    .info-card, .highlight-box {
+        padding: 1.5rem;
+    }
+}
+
+/* Scroll indicator for mobile */
+.scroll-indicator {
+    display: none;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+    .scroll-indicator {
+        display: block;
+    }
+}
+</style>
+
+<div class="privacy-container">
+    <header class="privacy-header">
+        <h1>Términos de Servicio</h1>
+        <p>Al utilizar nuestro servicio, aceptas cumplir con estos términos. Por favor, léelos cuidadosamente.</p>
+    </header>
+
+    <main class="privacy-content">
+        <nav class="privacy-navigation">
+            <div class="nav-list">
+                <a href="#uso" class="nav-item active">Uso del Servicio</a>
+                <a href="#cuentas" class="nav-item">Cuentas</a>
+                <a href="#contenido" class="nav-item">Contenido</a>
+                <a href="#pagos" class="nav-item">Pagos</a>
+                <a href="#reembolsos" class="nav-item">Reembolsos</a>
+                <a href="#limitaciones" class="nav-item">Limitaciones</a>
+                <a href="#terminacion" class="nav-item">Terminación</a>
+            </div>
+            <div class="scroll-indicator">← Desliza →</div>
+        </nav>
+
+        <div class="privacy-sections">
+            <section id="uso" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2>Uso del Servicio</h2>
+                </div>
+                <div class="section-content">
+                    <p>Al utilizar nuestro bot, aceptas las siguientes condiciones de uso:</p>
+                    <div class="info-card">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-user-shield"></i>
+                                <div>
+                                    <strong>Uso Apropiado</strong>
+                                    <p>Te comprometes a utilizar el bot de manera ética y legal, respetando las políticas de Discord y nuestras directrices.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-shield-check"></i>
+                                <div>
+                                    <strong>Seguridad</strong>
+                                    <p>No intentarás acceder, deshabilitar o interferir con las características de seguridad del bot.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <div>
+                                    <strong>API y Recursos</strong>
+                                    <p>El uso de nuestra API y recursos debe ser razonable y no debe afectar negativamente a otros usuarios.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cuentas" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <h2>Cuentas y Responsabilidades</h2>
+                </div>
+                <div class="section-content">
+                    <p>Como usuario del bot, tienes ciertas responsabilidades:</p>
+                    <div class="highlight-box">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-key"></i>
+                                <div>
+                                    <strong>Seguridad de la Cuenta</strong>
+                                    <p>Eres responsable de mantener la seguridad de tu cuenta de Discord y cualquier actividad relacionada con el bot.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-user-lock"></i>
+                                <div>
+                                    <strong>Información Verdadera</strong>
+                                    <p>Toda la información proporcionada debe ser precisa y mantenerse actualizada.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contenido" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <h2>Contenido y Comportamiento</h2>
+                </div>
+                <div class="section-content">
+                    <div class="info-card">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-comment-slash"></i>
+                                <div>
+                                    <strong>Contenido Prohibido</strong>
+                                    <p>No se permite contenido ilegal, ofensivo, difamatorio o que viole derechos de terceros.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-copyright"></i>
+                                <div>
+                                    <strong>Propiedad Intelectual</strong>
+                                    <p>Respeta los derechos de autor y propiedad intelectual al usar el bot.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <div>
+                                    <strong>Spam y Abuso</strong>
+                                    <p>El spam, acoso o cualquier forma de abuso resultará en la suspensión del servicio.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pagos" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <h2>Pagos y Suscripciones</h2>
+                </div>
+                <div class="section-content">
+                    <p>A continuación se detallan nuestras políticas de pago:</p>
+                    <div class="info-card">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <div>
+                                    <strong>Métodos de Pago</strong>
+                                    <p>Aceptamos pagos mediante tarjetas de crédito/débito, PayPal y otros métodos específicos indicados en nuestra página de pagos. Toda la información de pago es procesada de forma segura por nuestros proveedores de servicios de pago.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <div>
+                                    <strong>Suscripciones Anuales</strong>
+                                    <p>Las suscripciones anuales se cobran por adelantado para el período completo de 12 meses. Se renovarán automáticamente al final del período a menos que decidas cancelar la suscripción al menos 7 días antes de la fecha de renovación.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-infinity"></i>
+                                <div>
+                                    <strong>Planes Permanentes</strong>
+                                    <p>Los planes permanentes (de por vida) requieren un pago único y proporcionan acceso indefinido a las características incluidas en el momento de la compra. Las nuevas características agregadas posteriormente pueden requerir una actualización con costo adicional.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-chart-line"></i>
+                                <div>
+                                    <strong>Cambios en los Precios</strong>
+                                    <p>Nos reservamos el derecho de modificar nuestros precios en cualquier momento. Si hay un cambio en el precio de tu suscripción, te notificaremos con al menos 30 días de anticipación.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reembolsos" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <h2>Política de Reembolsos</h2>
+                </div>
+                <div class="section-content">
+                    <div class="highlight-box">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                                <div>
+                                    <strong>Período de Reembolso</strong>
+                                    <p>Puedes solicitar un reembolso completo dentro de los primeros 14 días después de la compra si no estás satisfecho con nuestro servicio. Después de este período, los reembolsos serán evaluados caso por caso.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-calendar-xmark"></i>
+                                <div>
+                                    <strong>Cancelaciones</strong>
+                                    <p>Si cancelas tu suscripción anual antes de que finalice el período, no recibirás un reembolso proporcional por el tiempo restante, pero podrás seguir utilizando el servicio hasta el final del período pagado.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-ban"></i>
+                                <div>
+                                    <strong>Exclusiones</strong>
+                                    <p>No se ofrecen reembolsos para planes permanentes después del período inicial de 14 días. Tampoco se reembolsarán compras en caso de violación de estos términos de servicio o uso indebido del bot.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-message"></i>
+                                <div>
+                                    <strong>Proceso de Solicitud</strong>
+                                    <p>Para solicitar un reembolso, debes contactar a nuestro equipo de soporte con tu comprobante de compra e información de la cuenta. Las solicitudes serán procesadas en un plazo máximo de 7 días hábiles.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="limitaciones" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h2>Limitaciones del Servicio</h2>
+                </div>
+                <div class="section-content">
+                    <div class="highlight-box">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-robot"></i>
+                                <div>
+                                    <strong>Disponibilidad</strong>
+                                    <p>No garantizamos un servicio ininterrumpido o libre de errores. El bot puede estar temporalmente no disponible por mantenimiento o actualizaciones.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-clock"></i>
+                                <div>
+                                    <strong>Límites de Uso</strong>
+                                    <p>Podemos implementar límites de uso para garantizar un servicio justo para todos los usuarios.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="terminacion" class="privacy-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <h2>Terminación del Servicio</h2>
+                </div>
+                <div class="section-content">
+                    <div class="info-card">
+                        <ul class="info-list">
+                            <li>
+                                <i class="fa-solid fa-ban"></i>
+                                <div>
+                                    <strong>Suspensión de Servicio</strong>
+                                    <p>Nos reservamos el derecho de suspender o terminar el acceso al bot por violación de estos términos.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                <div>
+                                    <strong>Cancelación</strong>
+                                    <p>Puedes dejar de usar nuestro servicio en cualquier momento, eliminando el bot de tu servidor.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+// Optimized JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Scroll suave para enlaces internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            // Actualizar clases activas
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            this.classList.add('active');
+
+            // Scroll suave
+            window.scrollTo({
+                top: targetSection.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Intersection Observer para secciones
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                const id = entry.target.getAttribute('id');
+                
+                // Actualizar navegación
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${id}`) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, {
+        rootMargin: '-10% 0px -20% 0px',
+        threshold: 0.1
+    });
+
+    // Observar todas las secciones
+    document.querySelectorAll('.privacy-section').forEach((section) => {
+        sectionObserver.observe(section);
+    });
+
+    // Navegación sticky
+    let lastScroll = 0;
+    const nav = document.querySelector('.privacy-navigation');
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        // Solo aplicar efecto después de 100px de scroll
+        if (currentScroll > 100) {
+            if (currentScroll > lastScroll) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+        }
+        
+        lastScroll = currentScroll;
+    });
+
+    // Efecto Ripple para botones
+    document.querySelectorAll('.nav-item').forEach(button => {
+        button.addEventListener('click', function(e) {
+            const rect = button.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${size}px`;
+            
+            ripple.classList.add('ripple');
+            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+
+    // Inicialmente hacer visible la primera sección
+    document.querySelector('#uso.privacy-section').classList.add('visible');
+});
+</script>
+
+<%- include("partials/footer") %>

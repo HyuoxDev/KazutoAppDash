@@ -1,0 +1,1138 @@
+<html lang="es">
+<head>
+<%- include("../partials/header", { bot, user, path, title: "Recompensa Diaria" }) %>
+</head>
+<body>
+    <div class="daily-page">
+        <div class="daily-container">
+            <!-- Header -->
+            <div class="daily-header">
+                <div class="daily-header-decoration">
+                    <div class="daily-header-circle"></div>
+                    <div class="daily-header-circle"></div>
+                    <div class="daily-header-circle"></div>
+                </div>
+                <div class="daily-header-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h1 class="daily-header-title">Recompensa Diaria</h1>
+                <p class="daily-header-subtitle">Reclama tu regalo especial cada 24 horas</p>
+            </div>
+
+            <!-- Content -->
+            <div class="daily-content">
+                <!-- Main Card -->
+                <div class="daily-main-card">
+                    <% if (!canClaim) { %>
+                        <!-- Timer State -->
+                        <div class="daily-timer-section">
+                            <div class="daily-timer-badge">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <h2 class="daily-section-title">Próxima Recompensa</h2>
+                            <p class="daily-section-subtitle">Tu regalo estará disponible en:</p>
+                            
+                            <div class="daily-timer" data-remaining="<%= remainingTime %>">
+                                <div class="daily-timer-item">
+                                    <div class="daily-timer-value hours">00</div>
+                                    <div class="daily-timer-label">Horas</div>
+                                </div>
+                                <div class="daily-timer-separator">:</div>
+                                <div class="daily-timer-item">
+                                    <div class="daily-timer-value minutes">00</div>
+                                    <div class="daily-timer-label">Minutos</div>
+                                </div>
+                                <div class="daily-timer-separator">:</div>
+                                <div class="daily-timer-item">
+                                    <div class="daily-timer-value seconds">00</div>
+                                    <div class="daily-timer-label">Segundos</div>
+                                </div>
+                            </div>
+
+                            <div class="daily-progress-bar">
+                                <div class="daily-progress-fill"></div>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        <!-- Ready State -->
+                        <div class="daily-ready-section">
+                            <div class="daily-ready-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2 class="daily-section-title">¡Recompensa Lista!</h2>
+                            <p class="daily-section-subtitle">Tu regalo está esperando por ti</p>
+                        </div>
+                    <% } %>
+
+                    <!-- Claim Button -->
+                    <button id="claimBtn" class="daily-claim-btn" <%= !canClaim ? 'disabled' : '' %>>
+                        <span class="daily-claim-btn-icon">
+                            <i class="fas <%= canClaim ? 'fa-gift' : 'fa-lock' %>"></i>
+                        </span>
+                        <span class="daily-claim-btn-text">
+                            <%= canClaim ? 'Reclamar Ahora' : 'Ya Reclamado' %>
+                        </span>
+                        <span class="daily-claim-btn-loader">
+                            <span class="spinner"></span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Rewards Card -->
+                <div class="daily-rewards-card">
+                    <div class="daily-rewards-header">
+                        <div class="daily-rewards-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h2 class="daily-section-title">Recompensas Posibles</h2>
+                            <p class="daily-section-subtitle">Descubre qué puedes ganar</p>
+                        </div>
+                    </div>
+
+                    <div class="daily-rewards-list">
+                        <!-- Bronze -->
+                        <div class="daily-reward-card daily-reward-card--bronze">
+                            <div class="daily-reward-header">
+                                <div class="daily-reward-badge daily-reward-badge--bronze">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="daily-reward-info">
+                                    <h3>Bronze</h3>
+                                    <p>Plan básico perfecto para comenzar</p>
+                                </div>
+                                <div class="daily-reward-percent">65%</div>
+                            </div>
+                            <div class="daily-reward-progress">
+                                <div class="daily-reward-progress-bar" style="width: 65%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Silver -->
+                        <div class="daily-reward-card daily-reward-card--silver">
+                            <div class="daily-reward-header">
+                                <div class="daily-reward-badge daily-reward-badge--silver">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="daily-reward-info">
+                                    <h3>Silver</h3>
+                                    <p>Más beneficios y experiencia</p>
+                                </div>
+                                <div class="daily-reward-percent">30%</div>
+                            </div>
+                            <div class="daily-reward-progress">
+                                <div class="daily-reward-progress-bar" style="width: 30%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Gold -->
+                        <div class="daily-reward-card daily-reward-card--gold">
+                            <div class="daily-reward-header">
+                                <div class="daily-reward-badge daily-reward-badge--gold">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="daily-reward-info">
+                                    <h3>Gold</h3>
+                                    <p>¡El premio más exclusivo!</p>
+                                </div>
+                                <div class="daily-reward-percent">5%</div>
+                            </div>
+                            <div class="daily-reward-progress">
+                                <div class="daily-reward-progress-bar" style="width: 5%"></div>
+                            </div>
+                            <div class="daily-reward-shine"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="daily-modal" id="rewardModal">
+        <div class="daily-modal-backdrop"></div>
+        <div class="daily-modal-content">
+            <button class="daily-modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+            <div class="daily-modal-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+
+            <h2 class="daily-modal-title">¡Felicidades!</h2>
+            <p class="daily-modal-subtitle">Has recibido tu recompensa diaria</p>
+
+            <div class="daily-modal-reward">
+                <div class="daily-modal-badge" id="modalBadge"></div>
+                <h3 class="daily-modal-plan" id="modalPlan">Plan Bronze</h3>
+            </div>
+
+            <div class="daily-modal-details">
+                <div class="daily-modal-xp" id="modalXP">
+                    <i class="fas fa-bolt"></i>
+                    <span>+100 XP</span>
+                </div>
+
+                <div class="daily-modal-code">
+                    <label><i class="fas fa-key"></i> Tu Código</label>
+                    <div class="daily-modal-code-box" id="codeBox">
+                        <code id="codeText">XXXX-XXXX-XXXX</code>
+                        <button id="copyBtn"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <small>Click para copiar</small>
+                </div>
+            </div>
+
+            <button class="daily-modal-btn" id="acceptBtn">
+                <i class="fas fa-check"></i>
+                Aceptar
+            </button>
+        </div>
+    </div>
+
+<%- include("../partials/footer") %>
+
+<style>
+/* Nueva Paleta de Colores */
+:root {
+    --daily-primary: #6366f1;
+    --daily-primary-dark: #4f46e5;
+    --daily-secondary: #8b5cf6;
+    --daily-accent: #ec4899;
+    
+    --daily-bronze: #cd7f32;
+    --daily-bronze-light: #d4955b;
+    --daily-silver: #c0c0c0;
+    --daily-silver-light: #d3d3d3;
+    --daily-gold: #ffd700;
+    --daily-gold-light: #ffe45c;
+    
+    --daily-success: #10b981;
+    --daily-bg: #0f0f0f;
+    --daily-bg-light: #1a1a1a;
+    --daily-bg-card: #1a1a1a;
+    --daily-text: #f1f5f9;
+    --daily-text-muted: #94a3b8;
+}
+
+[data-theme="light"] {
+    --daily-bg: #f8fafc;
+    --daily-bg-light: #ffffff;
+    --daily-bg-card: #ffffff;
+    --daily-text: #0f172a;
+    --daily-text-muted: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--daily-bg);
+    color: var(--daily-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.daily-page {
+    min-height: 100vh;
+    padding: 100px 2rem 3rem;
+    background: var(--daily-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.08), transparent);
+    pointer-events: none;
+}
+
+.daily-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Header */
+.daily-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.daily-header-decoration {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+}
+
+.daily-header-circle {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--daily-primary);
+    opacity: 0.6;
+    animation: float-circles 3s ease-in-out infinite;
+}
+
+.daily-header-circle:nth-child(2) {
+    animation-delay: 0.5s;
+    background: var(--daily-secondary);
+}
+
+.daily-header-circle:nth-child(3) {
+    animation-delay: 1s;
+    background: var(--daily-accent);
+}
+
+.daily-header-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-secondary));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+    animation: float-icon 3s ease-in-out infinite;
+}
+
+.daily-header-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.daily-header-subtitle {
+    color: var(--daily-text-muted);
+    font-size: 1.125rem;
+}
+
+/* Content Grid */
+.daily-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Cards */
+.daily-main-card,
+.daily-rewards-card {
+    background: var(--daily-bg-card);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-main-card::before,
+.daily-rewards-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--daily-primary), var(--daily-secondary), var(--daily-accent));
+}
+
+/* Timer Section */
+.daily-timer-section {
+    text-align: center;
+}
+
+.daily-timer-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--daily-primary);
+}
+
+.daily-section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.daily-section-subtitle {
+    color: var(--daily-text-muted);
+    margin-bottom: 2rem;
+}
+
+.daily-timer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.daily-timer-item {
+    background: rgba(99, 102, 241, 0.1);
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    min-width: 100px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.daily-timer-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.daily-timer-label {
+    font-size: 0.75rem;
+    color: var(--daily-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.daily-timer-separator {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--daily-primary);
+    display: flex;
+    align-items: center;
+}
+
+.daily-progress-bar {
+    height: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.daily-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--daily-primary), var(--daily-secondary));
+    border-radius: 8px;
+    transition: width 1s linear;
+    box-shadow: 0 0 10px var(--daily-primary);
+}
+
+/* Ready State */
+.daily-ready-section {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.daily-ready-icon {
+    font-size: 5rem;
+    color: var(--daily-success);
+    margin-bottom: 1.5rem;
+    animation: scale-pulse 2s ease-in-out infinite;
+}
+
+/* Claim Button */
+.daily-claim-btn {
+    width: 100%;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-secondary));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.daily-claim-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--daily-secondary), var(--daily-accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.daily-claim-btn:not([disabled]):hover::before {
+    opacity: 1;
+}
+
+.daily-claim-btn:not([disabled]):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+}
+
+.daily-claim-btn:disabled {
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--daily-text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.daily-claim-btn-icon,
+.daily-claim-btn-text {
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+.daily-claim-btn.loading .daily-claim-btn-icon,
+.daily-claim-btn.loading .daily-claim-btn-text {
+    opacity: 0;
+}
+
+.daily-claim-btn-loader {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.daily-claim-btn.loading .daily-claim-btn-loader {
+    opacity: 1;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Rewards Card */
+.daily-rewards-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.daily-rewards-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--daily-gold);
+    flex-shrink: 0;
+}
+
+.daily-rewards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.daily-reward-card {
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-reward-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.daily-reward-card--bronze:hover {
+    border-color: var(--daily-bronze);
+    background: rgba(205, 127, 50, 0.05);
+}
+
+.daily-reward-card--silver:hover {
+    border-color: var(--daily-silver);
+    background: rgba(192, 192, 192, 0.05);
+}
+
+.daily-reward-card--gold:hover {
+    border-color: var(--daily-gold);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.daily-reward-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.daily-reward-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.daily-reward-badge--bronze {
+    background: linear-gradient(135deg, var(--daily-bronze), var(--daily-bronze-light));
+    color: white;
+}
+
+.daily-reward-badge--silver {
+    background: linear-gradient(135deg, var(--daily-silver), var(--daily-silver-light));
+    color: #334155;
+}
+
+.daily-reward-badge--gold {
+    background: linear-gradient(135deg, var(--daily-gold), var(--daily-gold-light));
+    color: #78350f;
+}
+
+.daily-reward-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.daily-reward-info h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.daily-reward-info p {
+    font-size: 0.875rem;
+    color: var(--daily-text-muted);
+}
+
+.daily-reward-percent {
+    padding: 0.375rem 0.875rem;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--daily-primary);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.daily-reward-progress {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.daily-reward-progress-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease-out;
+}
+
+.daily-reward-card--bronze .daily-reward-progress-bar {
+    background: linear-gradient(90deg, var(--daily-bronze), var(--daily-bronze-light));
+}
+
+.daily-reward-card--silver .daily-reward-progress-bar {
+    background: linear-gradient(90deg, var(--daily-silver), var(--daily-silver-light));
+}
+
+.daily-reward-card--gold .daily-reward-progress-bar {
+    background: linear-gradient(90deg, var(--daily-gold), var(--daily-gold-light));
+    box-shadow: 0 0 10px var(--daily-gold);
+}
+
+.daily-reward-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+    animation: shine 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Modal */
+.daily-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.daily-modal.active {
+    display: block;
+    opacity: 1;
+}
+
+.daily-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.daily-modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    max-width: 500px;
+    width: 90%;
+    background: var(--daily-bg-card);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.daily-modal.active .daily-modal-content {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.daily-modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 8px;
+    color: var(--daily-text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.daily-modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--daily-text);
+}
+
+.confetti-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.daily-modal-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-secondary));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    animation: gift-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.daily-modal-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--daily-primary), var(--daily-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.daily-modal-subtitle {
+    color: var(--daily-text-muted);
+    margin-bottom: 2rem;
+}
+
+.daily-modal-badge {
+    display: inline-flex;
+    margin-bottom: 1rem;
+    animation: badge-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+}
+
+.daily-modal-plan {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.daily-modal-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.daily-modal-xp {
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--daily-success);
+}
+
+.daily-modal-code label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--daily-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.daily-modal-code-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.daily-modal-code-box:hover {
+    border-color: var(--daily-primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.daily-modal-code-box code {
+    flex: 1;
+    font-family: 'Courier New', monospace;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--daily-text);
+}
+
+.daily-modal-code-box button {
+    padding: 0.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: none;
+    border-radius: 8px;
+    color: var(--daily-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.daily-modal-code-box button:hover {
+    background: var(--daily-primary);
+    color: white;
+}
+
+.daily-modal-code small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--daily-text-muted);
+    margin-top: 0.5rem;
+}
+
+.daily-modal-btn {
+    width: 100%;
+    padding: 1.125rem;
+    background: linear-gradient(135deg, var(--daily-success), var(--daily-primary));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+}
+
+.daily-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
+}
+
+/* Animations */
+@keyframes float-circles {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes float-icon {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes scale-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shine {
+    0% { left: -50%; }
+    100% { left: 100%; }
+}
+
+@keyframes gift-pop {
+    0% { transform: scale(0) rotate(-180deg); }
+    60% { transform: scale(1.1) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes badge-pop {
+    from { transform: scale(0) rotate(-90deg); }
+    to { transform: scale(1) rotate(0deg); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .daily-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .daily-page {
+        padding: 80px 1rem 2rem;
+    }
+
+    .daily-header-title {
+        font-size: 2rem;
+    }
+
+    .daily-main-card,
+    .daily-rewards-card {
+        padding: 2rem;
+    }
+
+    .daily-timer {
+        gap: 0.5rem;
+    }
+
+    .daily-timer-item {
+        min-width: 80px;
+        padding: 1rem 0.75rem;
+    }
+
+    .daily-timer-value {
+        font-size: 2rem;
+    }
+
+    .daily-modal-content {
+        padding: 2.5rem 2rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const timer = document.querySelector('.daily-timer');
+    const progressFill = document.querySelector('.daily-progress-fill');
+    const claimBtn = document.getElementById('claimBtn');
+    const modal = document.getElementById('rewardModal');
+    
+    // Timer
+    if (timer) {
+        function updateTimer() {
+            let remaining = parseInt(timer.dataset.remaining);
+            if (remaining <= 0) {
+                location.reload();
+                return;
+            }
+
+            const hours = Math.floor(remaining / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+
+            timer.querySelector('.hours').textContent = hours.toString().padStart(2, '0');
+            timer.querySelector('.minutes').textContent = minutes.toString().padStart(2, '0');
+            timer.querySelector('.seconds').textContent = seconds.toString().padStart(2, '0');
+
+            // Progress
+            if (progressFill) {
+                const totalTime = 86400000;
+                const progress = ((totalTime - remaining) / totalTime) * 100;
+                progressFill.style.width = progress + '%';
+            }
+
+            remaining -= 1000;
+            timer.dataset.remaining = remaining;
+            setTimeout(updateTimer, 1000);
+        }
+
+        updateTimer();
+    }
+
+    // Confetti
+    function createConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#ffd700'];
+        const particles = [];
+        
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: -20,
+                size: Math.random() * 6 + 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 4 + 2,
+                vx: (Math.random() - 0.5) * 3
+            });
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, i) => {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                
+                p.y += p.vy;
+                p.x += p.vx;
+                p.vy += 0.1;
+                
+                if (p.y > canvas.height) {
+                    particles.splice(i, 1);
+                }
+            });
+            
+            if (particles.length > 0) requestAnimationFrame(animate);
+        }
+        
+        animate();
+    }
+
+    // Claim
+    if (claimBtn && !claimBtn.disabled) {
+        claimBtn.addEventListener('click', async function() {
+            claimBtn.disabled = true;
+            claimBtn.classList.add('loading');
+            
+            try {
+                const response = await fetch(`/<%= req.language %>/user/<%= user.id %>/daily-claim`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    modal.classList.add('active');
+                    createConfetti();
+                    
+                    const badges = {
+                        bronze: '<div class="daily-reward-badge daily-reward-badge--bronze"><i class="fas fa-medal"></i></div>',
+                        silver: '<div class="daily-reward-badge daily-reward-badge--silver"><i class="fas fa-medal"></i></div>',
+                        gold: '<div class="daily-reward-badge daily-reward-badge--gold"><i class="fas fa-crown"></i></div>'
+                    };
+                    
+                    const colors = {
+                        bronze: 'var(--daily-bronze)',
+                        silver: 'var(--daily-silver)',
+                        gold: 'var(--daily-gold)'
+                    };
+                    
+                    document.getElementById('modalBadge').innerHTML = badges[data.reward.plan];
+                    document.getElementById('modalPlan').textContent = `Plan ${data.reward.plan.toUpperCase()}`;
+                    document.getElementById('modalPlan').style.color = colors[data.reward.plan];
+                    document.getElementById('modalXP').querySelector('span').textContent = `+${data.reward.xpGain} XP`;
+                    document.getElementById('codeText').textContent = data.reward.code;
+                    
+                    // Copy
+                    const codeBox = document.getElementById('codeBox');
+                    const copyBtn = document.getElementById('copyBtn');
+                    
+                    function copyCode() {
+                        navigator.clipboard.writeText(data.reward.code);
+                        copyBtn.querySelector('i').className = 'fas fa-check';
+                        setTimeout(() => copyBtn.querySelector('i').className = 'fas fa-copy', 2000);
+                    }
+                    
+                    codeBox.addEventListener('click', copyCode);
+                    copyBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        copyCode();
+                    });
+                    
+                    // Close
+                    function closeModal() {
+                        modal.classList.remove('active');
+                        setTimeout(() => location.reload(), 300);
+                    }
+                    
+                    document.getElementById('acceptBtn').addEventListener('click', closeModal);
+                    document.getElementById('closeModal').addEventListener('click', closeModal);
+                    modal.querySelector('.daily-modal-backdrop').addEventListener('click', closeModal);
+                    
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+                    });
+                    
+                } else {
+                    throw new Error(data.error || 'Error');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Error al reclamar. Intenta de nuevo.');
+                claimBtn.disabled = false;
+                claimBtn.classList.remove('loading');
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

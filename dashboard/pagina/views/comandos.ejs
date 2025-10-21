@@ -1,0 +1,1210 @@
+<%- include("partials/header", { title: "Comandos" }) %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+:root {
+    /* Sistema de Colores */
+    --commands-color-primary: #5865F2;
+    --commands-color-primary-light: #7289da;
+    --commands-color-primary-dark: #4752C4;
+    --commands-color-secondary: #57F287;
+    --commands-color-accent: #EB459E;
+    --commands-color-gold: #FFD700;
+    
+    /* Fondos */
+    --commands-bg-primary: #0a0b0d;
+    --commands-bg-secondary: #16181d;
+    --commands-bg-tertiary: #1e2124;
+    --commands-bg-elevated: #232428;
+    --commands-bg-card: #1a1b1e;
+    
+    /* Textos */
+    --commands-text-primary: #ffffff;
+    --commands-text-secondary: #b9bbbe;
+    --commands-text-muted: #72767d;
+    
+    /* Bordes y Efectos */
+    --commands-border-color: rgba(255, 255, 255, 0.05);
+    --commands-divider: rgba(255, 255, 255, 0.08);
+    --commands-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --commands-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --commands-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    
+    /* Transiciones */
+    --commands-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --commands-transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Espaciado */
+    --commands-spacing-xs: 0.5rem;
+    --commands-spacing-sm: 1rem;
+    --commands-spacing-md: 1.5rem;
+    --commands-spacing-lg: 2rem;
+    --commands-spacing-xl: 3rem;
+}
+
+[data-theme="light"] {
+    --commands-bg-primary: #ffffff;
+    --commands-bg-secondary: #f6f6f7;
+    --commands-bg-tertiary: #ebedef;
+    --commands-bg-elevated: #ffffff;
+    --commands-bg-card: #ffffff;
+    --commands-text-primary: #060607;
+    --commands-text-secondary: #4e5058;
+    --commands-text-muted: #80848e;
+    --commands-border-color: rgba(0, 0, 0, 0.08);
+    --commands-divider: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--commands-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--commands-color-primary);
+    border-radius: 4px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--commands-bg-primary);
+    color: var(--commands-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   MOBILE MENU TOGGLE
+   ======================================== */
+.commands-mobile-toggle {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 1rem;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    background: var(--commands-bg-secondary);
+    border: 1px solid var(--commands-border-color);
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--commands-shadow-md);
+}
+
+.commands-mobile-toggle__icon {
+    font-size: 1.5rem;
+    color: var(--commands-text-primary);
+}
+
+/* ========================================
+   MAIN WRAPPER
+   ======================================== */
+.commands-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    padding-top: 80px;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+.commands-sidebar {
+    width: 280px;
+    min-width: 280px;
+    flex-shrink: 0;
+    background: var(--commands-bg-secondary);
+    border-right: 1px solid var(--commands-border-color);
+    padding: var(--commands-spacing-lg) var(--commands-spacing-sm);
+    position: fixed;
+    left: 0;
+    top: 80px;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform var(--commands-transition-base);
+}
+
+.commands-sidebar__header {
+    padding: 0 var(--commands-spacing-sm) var(--commands-spacing-md);
+    border-bottom: 1px solid var(--commands-divider);
+    margin-bottom: var(--commands-spacing-md);
+}
+
+.commands-sidebar__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--commands-text-muted);
+}
+
+/* Navegación del Sidebar */
+.commands-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.commands-nav__link {
+    display: flex;
+    align-items: center;
+    padding: 0.875rem var(--commands-spacing-sm);
+    margin-bottom: var(--commands-spacing-xs);
+    border-radius: 12px;
+    color: var(--commands-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--commands-transition-fast);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.commands-nav__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--commands-color-primary);
+    transform: scaleY(0);
+    transition: transform var(--commands-transition-fast);
+}
+
+.commands-nav__link:hover {
+    background: var(--commands-bg-tertiary);
+    color: var(--commands-text-primary);
+    transform: translateX(4px);
+}
+
+.commands-nav__link:hover::before {
+    transform: scaleY(1);
+}
+
+.commands-nav__link--active {
+    background: linear-gradient(90deg, rgba(88, 101, 242, 0.1), transparent);
+    color: var(--commands-color-primary);
+}
+
+.commands-nav__link--active::before {
+    transform: scaleY(1);
+}
+
+.commands-nav__icon {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.commands-nav__count {
+    margin-left: auto;
+    padding: 0.25rem 0.625rem;
+    background: rgba(88, 101, 242, 0.1);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--commands-color-primary);
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+.commands-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: var(--commands-spacing-lg);
+    width: calc(100% - 280px);
+    max-width: 1400px;
+    margin-right: auto;
+}
+
+/* ========================================
+   HERO CARD
+   ======================================== */
+.commands-hero {
+    background: linear-gradient(135deg, var(--commands-bg-secondary), var(--commands-bg-tertiary));
+    border-radius: 20px;
+    padding: var(--commands-spacing-xl);
+    margin-bottom: var(--commands-spacing-lg);
+    border: 1px solid var(--commands-border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.commands-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(88, 101, 242, 0.1), transparent);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+    pointer-events: none;
+}
+
+.commands-hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.commands-hero__title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--commands-spacing-xs);
+    background: linear-gradient(135deg, var(--commands-text-primary), var(--commands-text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.commands-hero__subtitle {
+    color: var(--commands-text-secondary);
+    font-size: 1rem;
+    margin-bottom: var(--commands-spacing-md);
+}
+
+.commands-hero__stats {
+    display: flex;
+    gap: var(--commands-spacing-lg);
+    flex-wrap: wrap;
+}
+
+.commands-hero__stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.commands-hero__stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--commands-color-primary);
+}
+
+.commands-hero__stat-label {
+    font-size: 0.875rem;
+    color: var(--commands-text-muted);
+}
+
+/* ========================================
+   SEARCH CARD
+   ======================================== */
+.commands-search-card {
+    background: var(--commands-bg-secondary);
+    border-radius: 16px;
+    padding: var(--commands-spacing-md);
+    margin-bottom: var(--commands-spacing-lg);
+    border: 1px solid var(--commands-border-color);
+}
+
+.commands-search {
+    position: relative;
+}
+
+.commands-search__input {
+    width: 100%;
+    padding: 1rem 1.25rem 1rem 3.5rem;
+    background: var(--commands-bg-tertiary);
+    border: 2px solid var(--commands-border-color);
+    border-radius: 12px;
+    color: var(--commands-text-primary);
+    font-size: 1rem;
+    transition: all var(--commands-transition-base);
+}
+
+.commands-search__input:focus {
+    outline: none;
+    border-color: var(--commands-color-primary);
+    box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.1);
+}
+
+.commands-search__icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--commands-text-muted);
+    font-size: 1.25rem;
+    pointer-events: none;
+}
+
+/* ========================================
+   FILTERS
+   ======================================== */
+.commands-filters {
+    display: flex;
+    gap: var(--commands-spacing-sm);
+    margin-top: var(--commands-spacing-md);
+    flex-wrap: wrap;
+}
+
+.commands-filters__button {
+    padding: 0.75rem 1.25rem;
+    background: var(--commands-bg-tertiary);
+    border: 2px solid var(--commands-border-color);
+    border-radius: 12px;
+    color: var(--commands-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--commands-transition-base);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.commands-filters__button:hover {
+    background: var(--commands-bg-elevated);
+    color: var(--commands-text-primary);
+    border-color: var(--commands-color-primary);
+}
+
+.commands-filters__button--active {
+    background: var(--commands-color-primary);
+    color: white;
+    border-color: var(--commands-color-primary);
+}
+
+/* ========================================
+   SECTION
+   ======================================== */
+.commands-section {
+    display: none;
+    animation: commands-fadeInUp 0.5s ease-out;
+    padding: var(--commands-spacing-sm);
+}
+
+.commands-section.active {
+    display: block;
+}
+
+@keyframes commands-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.commands-section__header {
+    margin-bottom: var(--commands-spacing-lg);
+}
+
+.commands-section__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--commands-text-primary);
+    margin-bottom: var(--commands-spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--commands-spacing-sm);
+}
+
+.commands-section__title-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--commands-color-primary), var(--commands-color-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.commands-section__description {
+    color: var(--commands-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   COMMAND GRID
+   ======================================== */
+.commands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--commands-spacing-md);
+}
+
+/* ========================================
+   COMMAND CARD
+   ======================================== */
+.commands-card {
+    background: var(--commands-bg-secondary);
+    border-radius: 16px;
+    padding: var(--commands-spacing-lg);
+    border: 1px solid var(--commands-border-color);
+    transition: all var(--commands-transition-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--commands-spacing-md);
+}
+
+.commands-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--commands-shadow-lg);
+    border-color: var(--commands-color-primary);
+}
+
+.commands-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--commands-spacing-sm);
+}
+
+.commands-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(88, 101, 242, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--commands-color-primary);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.commands-card__title-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.commands-card__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--commands-color-primary);
+    font-family: 'Courier New', monospace;
+    margin-bottom: 0.25rem;
+}
+
+.commands-card__summary {
+    color: var(--commands-text-secondary);
+    font-size: 0.9rem;
+}
+
+.commands-card__description {
+    color: var(--commands-text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.commands-card__permissions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.commands-card__permissions-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--commands-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.commands-card__permissions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.commands-card__permission-tag {
+    padding: 0.375rem 0.875rem;
+    background: rgba(87, 242, 135, 0.1);
+    color: var(--commands-color-secondary);
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.commands-card__code-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.commands-card__code-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--commands-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.commands-card__code-container {
+    display: flex;
+    align-items: center;
+    gap: var(--commands-spacing-sm);
+    background: var(--commands-bg-primary);
+    border: 1px solid var(--commands-border-color);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.commands-card__code {
+    flex: 1;
+    color: var(--commands-color-secondary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.commands-card__copy-btn {
+    padding: 0.5rem;
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--commands-color-primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--commands-transition-base);
+    flex-shrink: 0;
+}
+
+.commands-card__copy-btn:hover {
+    background: var(--commands-color-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.commands-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    display: none;
+}
+
+.commands-empty__icon {
+    font-size: 3rem;
+    color: var(--commands-text-muted);
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+}
+
+.commands-empty__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.commands-empty__description {
+    color: var(--commands-text-muted);
+}
+
+/* ========================================
+   TOAST
+   ======================================== */
+.commands-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--commands-bg-elevated);
+    border: 1px solid var(--commands-border-color);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--commands-shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all var(--commands-transition-base);
+    z-index: 9999;
+}
+
+.commands-toast--show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.commands-toast__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--commands-color-secondary), var(--commands-color-primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.commands-toast__content {
+    flex: 1;
+}
+
+.commands-toast__title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.commands-toast__message {
+    font-size: 0.875rem;
+    color: var(--commands-text-secondary);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+    .commands-content {
+        margin-left: 0;
+        width: 100%;
+        padding: var(--commands-spacing-md);
+    }
+    
+    .commands-sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .commands-sidebar--active {
+        transform: translateX(0);
+    }
+    
+    .commands-mobile-toggle {
+        display: flex;
+    }
+    
+    .commands-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .commands-wrapper {
+        padding-top: 60px;
+    }
+    
+    .commands-sidebar {
+        top: 60px;
+        width: 280px;
+        box-shadow: var(--commands-shadow-lg);
+    }
+    
+    .commands-content {
+        padding: var(--commands-spacing-sm);
+    }
+    
+    .commands-hero {
+        padding: var(--commands-spacing-lg);
+    }
+    
+    .commands-hero__title {
+        font-size: 1.5rem;
+    }
+    
+    .commands-hero__stats {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .commands-mobile-toggle {
+        width: 44px;
+        height: 44px;
+        top: 70px;
+    }
+    
+    .commands-hero {
+        padding: var(--commands-spacing-md);
+    }
+    
+    .commands-card {
+        padding: var(--commands-spacing-md);
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="commands-mobile-toggle" id="commandsMobileToggle">
+        <i class="fas fa-bars commands-mobile-toggle__icon"></i>
+    </button>
+
+    <div class="commands-wrapper">
+        <!-- Sidebar -->
+        <aside class="commands-sidebar" id="commandsSidebar">
+            <div class="commands-sidebar__header">
+                <h3 class="commands-sidebar__title">Categorías</h3>
+            </div>
+            
+            <nav class="commands-nav">
+                <a class="commands-nav__link commands-nav__link--active" data-target="all" onclick="scrollToCommandSection('all')">
+                    <i class="fas fa-layer-group commands-nav__icon"></i>
+                    <span>Todos los Comandos</span>
+                    <span class="commands-nav__count" id="countAll">0</span>
+                </a>
+                
+                <a class="commands-nav__link" data-target="musica" onclick="scrollToCommandSection('musica')">
+                    <i class="fas fa-music commands-nav__icon"></i>
+                    <span>Música</span>
+                    <span class="commands-nav__count">2</span>
+                </a>
+                
+                <a class="commands-nav__link" data-target="utilidad" onclick="scrollToCommandSection('utilidad')">
+                    <i class="fas fa-tools commands-nav__icon"></i>
+                    <span>Utilidad</span>
+                    <span class="commands-nav__count">1</span>
+                </a>
+                
+                <a class="commands-nav__link" data-target="informacion" onclick="scrollToCommandSection('informacion')">
+                    <i class="fas fa-info-circle commands-nav__icon"></i>
+                    <span>Información</span>
+                    <span class="commands-nav__count">1</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="commands-content">
+            <!-- Hero Card -->
+            <div class="commands-hero">
+                <div class="commands-hero__content">
+                    <h1 class="commands-hero__title">Lista de Comandos</h1>
+                    <p class="commands-hero__subtitle">
+                        Explora todos los comandos disponibles de Kazuto Bot organizados por categorías
+                    </p>
+                    <div class="commands-hero__stats">
+                        <div class="commands-hero__stat">
+                            <span class="commands-hero__stat-value" id="commandsTotal">0</span>
+                            <span class="commands-hero__stat-label">Comandos Totales</span>
+                        </div>
+                        <div class="commands-hero__stat">
+                            <span class="commands-hero__stat-value" id="commandsCategories">3</span>
+                            <span class="commands-hero__stat-label">Categorías</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Card -->
+            <div class="commands-search-card">
+                <div class="commands-search">
+                    <input 
+                        type="text" 
+                        class="commands-search__input" 
+                        id="commandsSearchInput"
+                        placeholder="Buscar comandos por nombre o descripción..."
+                        autocomplete="off">
+                    <i class="fas fa-search commands-search__icon"></i>
+                </div>
+                
+                <div class="commands-filters">
+                    <button class="commands-filters__button commands-filters__button--active" data-category="all">
+                        <i class="fas fa-layer-group"></i>
+                        Todos
+                    </button>
+                    <button class="commands-filters__button" data-category="musica">
+                        <i class="fas fa-music"></i>
+                        Música
+                    </button>
+                    <button class="commands-filters__button" data-category="utilidad">
+                        <i class="fas fa-tools"></i>
+                        Utilidad
+                    </button>
+                    <button class="commands-filters__button" data-category="informacion">
+                        <i class="fas fa-info-circle"></i>
+                        Información
+                    </button>
+                </div>
+            </div>
+
+            <!-- Música Section -->
+            <section id="musica" class="commands-section active" data-category="musica">
+                <div class="commands-section__header">
+                    <h2 class="commands-section__title">
+                        <div class="commands-section__title-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        Música
+                    </h2>
+                    <p class="commands-section__description">
+                        Controla la reproducción de música en tu servidor
+                    </p>
+                </div>
+
+                <div class="commands-grid">
+                    <!-- Play Command -->
+                    <div class="commands-card" data-search="play musica reproducir canción">
+                        <div class="commands-card__header">
+                            <div class="commands-card__icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="commands-card__title-wrapper">
+                                <h3 class="commands-card__name">/play</h3>
+                                <p class="commands-card__summary">Reproduce una canción</p>
+                            </div>
+                        </div>
+                        
+                        <p class="commands-card__description">
+                            Busca y reproduce canciones de múltiples plataformas incluyendo Spotify, YouTube, SoundCloud y más. Simplemente escribe el nombre de la canción o pega un enlace directo.
+                        </p>
+                        
+                        <div class="commands-card__permissions">
+                            <div class="commands-card__permissions-title">Permisos Requeridos</div>
+                            <div class="commands-card__permissions-list">
+                                <span class="commands-card__permission-tag">Conectar</span>
+                                <span class="commands-card__permission-tag">Hablar</span>
+                            </div>
+                        </div>
+                        
+                        <div class="commands-card__code-wrapper">
+                            <div class="commands-card__code-title">Uso del Comando</div>
+                            <div class="commands-card__code-container">
+                                <div class="commands-card__code">/play [nombre de la canción]</div>
+                                <button class="commands-card__copy-btn" data-copy="/play [nombre de la canción]">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pause Command -->
+                    <div class="commands-card" data-search="pause pausar detener musica">
+                        <div class="commands-card__header">
+                            <div class="commands-card__icon">
+                                <i class="fas fa-pause"></i>
+                            </div>
+                            <div class="commands-card__title-wrapper">
+                                <h3 class="commands-card__name">/pause</h3>
+                                <p class="commands-card__summary">Pausa la reproducción</p>
+                            </div>
+                        </div>
+                        
+                        <p class="commands-card__description">
+                            Detiene temporalmente la reproducción de la canción actual. Usa el comando /resume para continuar desde donde lo dejaste.
+                        </p>
+                        
+                        <div class="commands-card__permissions">
+                            <div class="commands-card__permissions-title">Permisos Requeridos</div>
+                            <div class="commands-card__permissions-list">
+                                <span class="commands-card__permission-tag">Conectar</span>
+                                <span class="commands-card__permission-tag">Hablar</span>
+                            </div>
+                        </div>
+                        
+                        <div class="commands-card__code-wrapper">
+                            <div class="commands-card__code-title">Uso del Comando</div>
+                            <div class="commands-card__code-container">
+                                <div class="commands-card__code">/pause</div>
+                                <button class="commands-card__copy-btn" data-copy="/pause">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Utilidad Section -->
+            <section id="utilidad" class="commands-section active" data-category="utilidad">
+                <div class="commands-section__header">
+                    <h2 class="commands-section__title">
+                        <div class="commands-section__title-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        Utilidad
+                    </h2>
+                    <p class="commands-section__description">
+                        Herramientas útiles para tu servidor
+                    </p>
+                </div>
+
+                <div class="commands-grid">
+                    <!-- Shop Command -->
+                    <div class="commands-card" data-search="shop tienda comprar sao">
+                        <div class="commands-card__header">
+                            <div class="commands-card__icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="commands-card__title-wrapper">
+                                <h3 class="commands-card__name">/shop</h3>
+                                <p class="commands-card__summary">Tienda SAO</p>
+                            </div>
+                        </div>
+                        
+                        <p class="commands-card__description">
+                            Abre la tienda especial de SAO donde puedes comprar objetos, mejoras y recompensas exclusivas para tu perfil y servidor.
+                        </p>
+                        
+                        <div class="commands-card__permissions">
+                            <div class="commands-card__permissions-title">Permisos Requeridos</div>
+                            <div class="commands-card__permissions-list">
+                                <span class="commands-card__permission-tag">Ninguno</span>
+                            </div>
+                        </div>
+                        
+                        <div class="commands-card__code-wrapper">
+                            <div class="commands-card__code-title">Uso del Comando</div>
+                            <div class="commands-card__code-container">
+                                <div class="commands-card__code">/shop</div>
+                                <button class="commands-card__copy-btn" data-copy="/shop">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Información Section -->
+            <section id="informacion" class="commands-section active" data-category="informacion">
+                <div class="commands-section__header">
+                    <h2 class="commands-section__title">
+                        <div class="commands-section__title-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        Información
+                    </h2>
+                    <p class="commands-section__description">
+                        Obtén información sobre el bot
+                    </p>
+                </div>
+
+                <div class="commands-grid">
+                    <!-- Kazuto Command -->
+                    <div class="commands-card" data-search="kazuto info información bot">
+                        <div class="commands-card__header">
+                            <div class="commands-card__icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="commands-card__title-wrapper">
+                                <h3 class="commands-card__name">/kazuto</h3>
+                                <p class="commands-card__summary">Info del bot</p>
+                            </div>
+                        </div>
+                        
+                        <p class="commands-card__description">
+                            Muestra información detallada sobre Kazuto Bot, incluyendo estadísticas, versión, servidores activos y más datos interesantes.
+                        </p>
+                        
+                        <div class="commands-card__permissions">
+                            <div class="commands-card__permissions-title">Permisos Requeridos</div>
+                            <div class="commands-card__permissions-list">
+                                <span class="commands-card__permission-tag">Enviar Mensajes</span>
+                                <span class="commands-card__permission-tag">Ver Canal</span>
+                                <span class="commands-card__permission-tag">Historial</span>
+                            </div>
+                        </div>
+                        
+                        <div class="commands-card__code-wrapper">
+                            <div class="commands-card__code-title">Uso del Comando</div>
+                            <div class="commands-card__code-container">
+                                <div class="commands-card__code">/kazuto</div>
+                                <button class="commands-card__copy-btn" data-copy="/kazuto">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <div class="commands-empty" id="commandsEmpty">
+                <div class="commands-empty__icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="commands-empty__title">No se encontraron comandos</h3>
+                <p class="commands-empty__description">
+                    No pudimos encontrar ningún comando que coincida con tu búsqueda.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="commands-toast" id="commandsToast">
+        <div class="commands-toast__icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="commands-toast__content">
+            <div class="commands-toast__title">¡Copiado!</div>
+            <div class="commands-toast__message">Comando copiado al portapapeles</div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // MOBILE MENU
+        // ========================================
+        const menuToggle = document.getElementById('commandsMobileToggle');
+        const sidebar = document.getElementById('commandsSidebar');
+        
+        menuToggle?.addEventListener('click', () => {
+            sidebar.classList.toggle('commands-sidebar--active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('commands-sidebar--active');
+                }
+            }
+        });
+
+        // ========================================
+        // NAVEGACIÓN
+        // ========================================
+        function scrollToCommandSection(id) {
+            const navLinks = document.querySelectorAll('.commands-nav__link');
+            const sections = document.querySelectorAll('.commands-section');
+            const filterButtons = document.querySelectorAll('.commands-filters__button');
+            
+            navLinks.forEach(link => link.classList.remove('commands-nav__link--active'));
+            document.querySelector(`[data-target="${id}"]`)?.classList.add('commands-nav__link--active');
+            
+            filterButtons.forEach(btn => btn.classList.remove('commands-filters__button--active'));
+            document.querySelector(`.commands-filters__button[data-category="${id}"]`)?.classList.add('commands-filters__button--active');
+            
+            if (id === 'all') {
+                sections.forEach(s => s.classList.add('active'));
+            } else {
+                sections.forEach(s => {
+                    if (s.dataset.category === id) {
+                        s.classList.add('active');
+                        s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            }
+            
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.remove('commands-sidebar--active');
+            }
+        }
+
+        // ========================================
+        // CONTADOR
+        // ========================================
+        function actualizarEstadisticas() {
+            const totalComandos = document.querySelectorAll('.commands-card').length;
+            document.getElementById('commandsTotal').textContent = totalComandos;
+            document.getElementById('countAll').textContent = totalComandos;
+        }
+
+        // ========================================
+        // BÚSQUEDA
+        // ========================================
+        function inicializarBusqueda() {
+            const searchInput = document.getElementById('commandsSearchInput');
+            const cards = document.querySelectorAll('.commands-card');
+            const sections = document.querySelectorAll('.commands-section');
+            const emptyState = document.getElementById('commandsEmpty');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+                
+                cards.forEach(card => {
+                    const searchData = card.dataset.search || '';
+                    const cardText = card.textContent.toLowerCase();
+                    
+                    if (searchData.includes(searchTerm) || cardText.includes(searchTerm) || searchTerm === '') {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                sections.forEach(section => {
+                    const visibleCards = section.querySelectorAll('.commands-card[style*="display: flex"]').length;
+                    section.style.display = visibleCards > 0 || searchTerm === '' ? 'block' : 'none';
+                });
+                
+                emptyState.style.display = visibleCount === 0 && searchTerm !== '' ? 'block' : 'none';
+            });
+        }
+
+        // ========================================
+        // FILTROS
+        // ========================================
+        function inicializarFiltros() {
+            const filterButtons = document.querySelectorAll('.commands-filters__button');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const category = button.dataset.category;
+                    scrollToCommandSection(category);
+                });
+            });
+        }
+
+        // ========================================
+        // COPIAR
+        // ========================================
+        function inicializarCopiado() {
+            const copyButtons = document.querySelectorAll('[data-copy]');
+            const toast = document.getElementById('commandsToast');
+            
+            copyButtons.forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const textToCopy = button.dataset.copy;
+                    
+                    try {
+                        await navigator.clipboard.writeText(textToCopy);
+                        toast.classList.add('commands-toast--show');
+                        setTimeout(() => toast.classList.remove('commands-toast--show'), 3000);
+                    } catch (err) {
+                        console.error('Error al copiar:', err);
+                    }
+                });
+            });
+        }
+
+        // ========================================
+        // INICIALIZAR
+        // ========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarEstadisticas();
+            inicializarBusqueda();
+            inicializarFiltros();
+            inicializarCopiado();
+            
+            console.log('%c⚡ Kazuto Bot - Commands Page', 'color: #5865F2; font-size: 16px; font-weight: bold;');
+        });
+
+        // ========================================
+        // ATAJOS
+        // ========================================
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('commandsSearchInput').focus();
+            }
+            
+            if (e.key === 'Escape' && window.innerWidth <= 1024) {
+                sidebar.classList.remove('commands-sidebar--active');
+            }
+        });
+    </script>
+</body>
+<%- include("partials/footer") %>
+</html>

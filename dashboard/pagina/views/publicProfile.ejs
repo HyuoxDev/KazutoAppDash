@@ -1,0 +1,624 @@
+
+<body>
+<%- include("partials/header", { bot, user, path, title: `Perfil de ${usuarioName || 'Usuario'}` }) %>
+  
+<style>
+/* Variables de colores y estilos generales */
+:root {
+    /* Variables del tema oscuro (default) */
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #2C2F33;
+    --accent: #EB459E;
+    --background: #1a1b1e;
+    --surface: #2a2b30;
+    --text: #FFFFFF;
+    --text-muted: #B9BBBE;
+    --card-border: rgba(88, 101, 242, 0.1);
+    --card-hover-shadow: rgba(88, 101, 242, 0.2);
+    --border-radius: 12px;
+    --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Ajustes para el tema claro */
+[data-theme="light"] {
+    --primary: #5865F2;
+    --primary-dark: #4752C4;
+    --secondary: #f0f0f0;
+    --accent: #EB459E;
+    --background: #ffffff;
+    --surface: #f5f5f7;
+    --text: #2c2c2c;
+    --text-muted: #666666;
+    --card-border: rgba(88, 101, 242, 0.2);
+    --card-hover-shadow: rgba(88, 101, 242, 0.15);
+    --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.col-md-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+    padding: 0 15px;
+}
+
+.col-md-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+    padding: 0 15px;
+}
+
+.col-md-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    padding: 0 15px;
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--card-border);
+}
+
+.user-info {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.user-info h2 {
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.user-level {
+    margin: 1.5rem 0;
+}
+
+.user-level h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+}
+
+.progress {
+    height: 10px;
+    background-color: var(--secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+.user-plan {
+    margin: 1.5rem 0;
+}
+
+.user-plan h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+}
+
+.plan-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    background-color: var(--secondary);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.plan-badge.premium {
+    background: var(--accent);
+    color: white;
+}
+
+.user-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(88, 101, 242, 0.1);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Sidebar playlists */
+.playlists-sidebar {
+    margin-top: 1.5rem;
+}
+
+.playlists-sidebar h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.playlist-quick-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.playlist-quick-links li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.playlist-quick-links li:last-child {
+    border-bottom: none;
+}
+
+.playlist-quick-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.playlist-quick-links a:hover {
+    color: var(--primary);
+}
+
+.public-badge {
+    font-size: 0.75rem;
+    background-color: #57F287;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50px;
+}
+
+.see-all {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.see-all a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Main content */
+.main-content {
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    border: 1px solid var(--card-border);
+}
+
+.main-content h2 {
+    margin-bottom: 1.5rem;
+    color: var(--text);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.playlists-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.playlist-card {
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    height: 100%;
+    background: var(--background);
+    border: 1px solid var(--card-border);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--card-hover-shadow);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.card-text {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+    font-weight: 600;
+}
+
+.badge-secondary {
+    background-color: var(--secondary);
+    color: var(--text-muted);
+}
+
+.badge-success {
+    background-color: #57F287;
+    color: white;
+}
+
+.badge-info {
+    background-color: var(--primary);
+    color: white;
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Paginación */
+.pagination-container {
+    margin-top: 2rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.page-item {
+    margin: 0 0.3rem;
+}
+
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--background);
+    color: var(--primary);
+    text-decoration: none;
+    border: 1px solid var(--card-border);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.no-playlists {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .col-md-3, .col-md-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-md-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .user-actions {
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .sidebar, .main-content {
+        padding: 1.2rem;
+    }
+}
+</style>
+<br>
+<br>
+<br>
+<br>
+  <div class="container">
+    <div class="row">
+      <!-- Sidebar con información del usuario -->
+      <div class="col-md-3 sidebar">
+        <div class="user-info">
+          <h2><%= usuarioName || 'Usuario' %></h2>
+          
+          <div class="user-level">
+            <h3>Nivel <%= userLevel.level %></h3>
+            <div class="progress">
+              <div class="progress-bar" role="progressbar" style="width: <%= (userLevel.xp / 100) * 100 %>%"></div>
+            </div>
+            <p><%= userLevel.xp %> XP</p>
+          </div>
+          
+          <div class="user-plan">
+            <h3>Plan</h3>
+            <p class="plan-badge <%= premiumPlan !== 'Gratuito' ? 'premium' : '' %>">
+              <%= premiumPlan %>
+            </p>
+          </div>
+
+          <% if (isOwnProfile) { %>
+            <div class="user-actions">
+              <a href="/user/edit" class="btn btn-primary">Editar perfil</a>
+              <a href="/user/settings" class="btn btn-secondary">Configuración</a>
+            </div>
+          <% } %>
+        </div>
+        
+        <!-- Sección de playlists en sidebar -->
+        <div class="playlists-sidebar">
+          <h3>Playlists</h3>
+          <ul class="playlist-quick-links">
+            <% playlists.slice(0, 5).forEach(function(playlist) { %>
+              <li>
+                <a href="/playlist/<%= playlist.ID %>">
+                  <%= playlist.PlaylistName %>
+                  <% if (playlist.Privacy !== 'Privada') { %>
+                    <span class="public-badge">Pública</span>
+                  <% } %>
+                </a>
+              </li>
+            <% }); %>
+            <% if (playlists.length > 5) { %>
+              <li class="see-all">
+                <a href="#playlists-section">Ver todas</a>
+              </li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Contenido principal -->
+      <div class="col-md-9 main-content">
+        <div id="playlists-section">
+          <h2>Playlists de <%= userData.Username || 'Usuario' %></h2>
+          
+          <div class="playlists-container">
+            <% if (playlists.length === 0) { %>
+              <p class="no-playlists">Este usuario no tiene playlists <%= isOwnProfile ? '' : 'públicas' %>.</p>
+            <% } else { %>
+              <div class="row playlists-grid" id="playlists-grid">
+                <% playlists.forEach(function(playlist) { %>
+                  <div class="col-md-4 playlist-card">
+                    <div class="card">
+                      <div class="card-body">
+                        <h5 class="card-title"><%= playlist.PlaylistName %></h5>
+                        <p class="card-text">
+                          <span class="badge <%= playlist.Privacy === 'Privada' ? 'badge-secondary' : 'badge-success' %>">
+                            <%= playlist.Privacy %>
+                          </span>
+                          <span class="badge badge-info"><%= playlist.Plan %></span>
+                        </p>
+                        <p class="card-text">
+                          <small class="text-muted">
+                            Creada el <%= new Date(playlist.CreatedOn).toLocaleDateString() %>
+                          </small>
+                        </p>
+                        <p class="card-text">
+                          <small class="text-muted">
+                            <%= playlist.Playlist.length %> canciones
+                          </small>
+                        </p>
+                        <a href="/playlist/<%= playlist.ID %>" class="btn btn-primary btn-sm">Ver playlist</a>
+                      </div>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+              
+              <% if (pagination.totalPages > 1) { %>
+                <div class="pagination-container">
+                  <nav aria-label="Navegación de playlists">
+                    <ul class="pagination justify-content-center" id="pagination">
+                      <% for (let i = 1; i <= pagination.totalPages; i++) { %>
+                        <li class="page-item <%= i === pagination.currentPage ? 'active' : '' %>">
+                          <a class="page-link page-number" href="#" data-page="<%= i %>"><%= i %></a>
+                        </li>
+                      <% } %>
+                    </ul>
+                  </nav>
+                </div>
+              <% } %>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <%- include('partials/footer') %>
+  
+  <!-- JavaScript para manejar la paginación sin recargar -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Solo configurar paginación si existe
+      const pagination = document.getElementById('pagination');
+      if (pagination) {
+        const pageLinks = document.querySelectorAll('.page-number');
+        
+        pageLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const page = this.getAttribute('data-page');
+            const userId = '<%= userData.Id %>';
+            
+            // Marcar como activa la página actual
+            document.querySelectorAll('.page-item').forEach(item => {
+              item.classList.remove('active');
+            });
+            this.parentElement.classList.add('active');
+            
+            // Realizar petición AJAX
+            fetch(`/<%= req.language %>/profile/${userId}/playlists`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ page: page })
+            })
+            .then(response => response.json())
+            .then(data => {
+              const playlistsGrid = document.getElementById('playlists-grid');
+              playlistsGrid.innerHTML = '';
+              
+              // Construir HTML para cada playlist
+              data.playlists.forEach(playlist => {
+                const playlistCard = document.createElement('div');
+                playlistCard.className = 'col-md-4 playlist-card';
+                
+                playlistCard.innerHTML = `
+                  <div class="card">
+                    <div class="card-body">
+                      <h5 class="card-title">${playlist.PlaylistName}</h5>
+                      <p class="card-text">
+                        <span class="badge ${playlist.Privacy === 'Privada' ? 'badge-secondary' : 'badge-success'}">
+                          ${playlist.Privacy}
+                        </span>
+                        <span class="badge badge-info">${playlist.Plan}</span>
+                      </p>
+                      <p class="card-text">
+                        <small class="text-muted">
+                          Creada el ${new Date(playlist.CreatedOn).toLocaleDateString()}
+                        </small>
+                      </p>
+                      <p class="card-text">
+                        <small class="text-muted">
+                          ${playlist.Playlist.length} canciones
+                        </small>
+                      </p>
+                      <a href="/<%= req.language %>/playlist/${playlist.ID}" class="btn btn-primary btn-sm">Ver playlist</a>
+                    </div>
+                  </div>
+                `;
+                
+                playlistsGrid.appendChild(playlistCard);
+              });
+              
+              // Desplazarse suavemente a la sección de playlists
+              document.getElementById('playlists-section').scrollIntoView({
+                behavior: 'smooth'
+              });
+            })
+            .catch(error => {
+              console.error('Error al cargar playlists:', error);
+            });
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
