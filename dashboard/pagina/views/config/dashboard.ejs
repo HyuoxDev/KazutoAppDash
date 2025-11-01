@@ -1,55 +1,548 @@
-<%- include("../partials/header", { bot, user, path, title: "Seleccionar Servidor" }) %>
-  <head>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-      <link rel="stylesheet" href="/setting.css">
-             <link rel="stylesheet" href="/dash.css">
-  </head>
-         
+<%- include("../partials/header", { title: "Dashboard" }) %>
 
-         <div class="background"> 
-          <h1 id="titulo-2" class="inicio" >Lista de servidores</h1>
-         </div>
+<style>
+:root {
+  --kzdash-primary: #6366f1;
+  --kzdash-primary-light: #818cf8;
+  --kzdash-accent: #ec4899;
+  --kzdash-bg: #0f0f14;
+  --kzdash-surface: #1a1a22;
+  --kzdash-surface-elevated: #222230;
+  --kzdash-border: rgba(255,255,255,.06);
+  --kzdash-text: #e4e4e7;
+  --kzdash-text-muted: #a1a1aa;
+  --kzdash-success: #10b981;
+}
 
-<center><div >
-<div>
-<pre><a>Selecciona un servidor para configurar el bot,
-estas configuraciones pueden llegar a ser extensas o cortas, puedes personalizar el bot totalmente a tu gusto
-para más información usa el comando</a><code style="color:#151e3f"> /help</code></pre>
- 
-</div>
-</div></center>
-  
-    <br>
+[data-theme="light"] {
+  --kzdash-bg: #fafafa;
+  --kzdash-surface: #ffffff;
+  --kzdash-surface-elevated: #f5f5f7;
+  --kzdash-border: rgba(0,0,0,.08);
+  --kzdash-text: #1a1a1a;
+  --kzdash-text-muted: #71717a;
+}
 
-<div class="Container">
-  <% user.guilds.forEach(guild => {
-      const permsOnGuild = new perms(guild.permissions);
-      if(!permsOnGuild.has("MANAGE_GUILD")) return;
-  %>
-<div class="menu"> 
-   <!--  <div class="info"><a onclick="window.location.href='/dashboard/<%- guild.id %>/server'" class="boton"><i style="margin-top:10px;" class="fa fa-book"></i></a> </div> -->
-        <%- guild.icon ? `<img class="IconG" src="https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}" />` : `<img  class="IconG" src="https://cdn.discordapp.com/avatars/${bot.id}/${bot.avatarURL}" />` %>    
-<h1 class="texto3" style=''><hp ><%= guild.name %></hp></h1>
- 
-        
-        <% if (bot.guilds.cache.get(guild.id)) { %>
-     
-         <button class="button2" id="titulo-2" name="button" tyle="button" onclick="window.location.href='/dashboard/<%- guild.id %>/webplayer'">Configurar</button>
+* { box-sizing: border-box; }
 
+body {
+  background: var(--kzdash-bg) !important;
+  color: var(--kzdash-text) !important;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif !important;
+}
 
-        <% } else { %>
+.kzdash-page {
+  min-height: 100vh;
+  padding: 5rem 2rem 3rem;
+  position: relative;
+}
 
-         <!--- <a href="<%= `https://discord.com/oauth2/authorize?client_id=739231660721045524&scope=bot&guild_id=${guild.id}&redirect_uri=https%3A//kazutobot.ml/invitado&permissions=1642824461566&response_type=code&scope=bot%20applications.commands&prompt=none`  %>" class="btn draw-border">Invitar Bot</a> -->
-          <button class="button" id="titulo-2" name="button" tyle="button" onclick="window.open('<%= `https://discord.com/oauth2/authorize?client_id=739231660721045524&scope=bot&guild_id=${guild.id}&redirect_uri=https%3A//kazutobot.ml/invitado&permissions=1642824461566&response_type=code&scope=bot%20applications.commands&prompt=none`  %>','_blank')" >Añadir</button>
-        
-        <% } %>
+/* Background sutil */
+.kzdash-background {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 25% 20%, rgba(99,102,241,.04) 0%, transparent 50%),
+    radial-gradient(circle at 75% 80%, rgba(236,72,153,.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
 
+.kzdash-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.kzdash-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: kzdash-fadein .8s ease;
+}
+@keyframes kzdash-fadein {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kzdash-badge {
+  display: inline-block;
+  padding: .5rem 1.4rem;
+  background: rgba(99,102,241,.08);
+  color: var(--kzdash-primary);
+  border-radius: 50px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(99,102,241,.15);
+}
+.kzdash-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: .8rem;
+  color: var(--kzdash-text);
+  letter-spacing: -.02em;
+}
+.kzdash-subtitle {
+  font-size: clamp(.95rem, 2vw, 1.1rem);
+  color: var(--kzdash-text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Toolbar */
+.kzdash-toolbar {
+  margin: 2.5rem 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+}
+.kzdash-search {
+  position: relative;
+}
+.kzdash-search input {
+  width: 100%;
+  padding: 1.1rem 3.5rem 1.1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--kzdash-border);
+  background: var(--kzdash-surface);
+  color: var(--kzdash-text);
+  outline: none;
+  transition: all .3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.kzdash-search input:focus {
+  border-color: var(--kzdash-primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08), 0 2px 6px rgba(0,0,0,.08);
+}
+.kzdash-search input::placeholder {
+  color: var(--kzdash-text-muted);
+}
+.kzdash-search i {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--kzdash-text-muted);
+  font-size: 1.1rem;
+  transition: color .3s ease;
+}
+.kzdash-search input:focus ~ i {
+  color: var(--kzdash-primary);
+}
+.kzdash-actions {
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+.kzdash-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.3rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .35s ease;
+  border: 1px solid var(--kzdash-border);
+  background: var(--kzdash-surface-elevated);
+  color: var(--kzdash-text);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.kzdash-btn:hover {
+  border-color: var(--kzdash-primary);
+  color: var(--kzdash-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+
+/* Grid */
+.kzdash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Card */
+.kzdash-card {
+  background: var(--kzdash-surface);
+  border-radius: 16px;
+  border: 1px solid var(--kzdash-border);
+  padding: 1.5rem;
+  transition: all .4s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  backdrop-filter: blur(10px);
+}
+.kzdash-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--kzdash-primary), var(--kzdash-accent));
+  opacity: 0;
+  transition: opacity .4s ease;
+  border-radius: 16px 16px 0 0;
+}
+.kzdash-card:hover::before {
+  opacity: 1;
+}
+.kzdash-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(99,102,241,.2);
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.kzdash-card-header {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.kzdash-guild-icon {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--kzdash-border);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  transition: all .4s ease;
+}
+.kzdash-card:hover .kzdash-guild-icon {
+  transform: scale(1.06);
+  border-color: var(--kzdash-primary);
+  box-shadow: 0 8px 20px rgba(99,102,241,.25);
+}
+.kzdash-guild-info {
+  flex: 1;
+  min-width: 0;
+}
+.kzdash-guild-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: .4rem;
+}
+.kzdash-guild-meta {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+.kzdash-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem;
+  border-radius: 8px;
+  background: rgba(16,185,129,.08);
+  color: var(--kzdash-success);
+  border: 1px solid rgba(16,185,129,.2);
+  font-weight: 600;
+  font-size: .85rem;
+}
+.kzdash-guild-id {
+  color: var(--kzdash-text-muted);
+  font-size: .85rem;
+}
+
+/* Acciones */
+.kzdash-card-actions {
+  display: flex;
+  gap: .8rem;
+}
+.kzdash-card-btn {
+  flex: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .35s ease;
+  font-size: .95rem;
+}
+.kzdash-card-primary {
+  background: var(--kzdash-primary);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(99,102,241,.25);
+}
+.kzdash-card-primary:hover {
+  background: var(--kzdash-primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99,102,241,.35);
+}
+.kzdash-card-secondary {
+  background: var(--kzdash-surface-elevated);
+  color: var(--kzdash-text-muted);
+  border: 1px solid var(--kzdash-border);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.kzdash-card-secondary:hover {
+  border-color: var(--kzdash-primary);
+  color: var(--kzdash-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+
+/* Paginación */
+.kzdash-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem;
+  margin: 2rem 0 1rem;
+}
+.kzdash-page-btn {
+  padding: .7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--kzdash-surface);
+  border: 1px solid var(--kzdash-border);
+  color: var(--kzdash-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+  user-select: none;
+}
+.kzdash-page-btn:hover:not(:disabled) {
+  background: var(--kzdash-primary);
+  border-color: var(--kzdash-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.kzdash-page-btn.active {
+  background: var(--kzdash-primary);
+  border-color: var(--kzdash-primary);
+  color: #fff;
+}
+.kzdash-page-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.kzdash-page-info {
+  color: var(--kzdash-text-muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Empty */
+.kzdash-empty {
+  margin: 3rem auto;
+  max-width: 600px;
+  background: var(--kzdash-surface);
+  border: 1px solid var(--kzdash-border);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.kzdash-empty i {
+  font-size: 3rem;
+  color: var(--kzdash-primary);
+  opacity: .7;
+  margin-bottom: 1rem;
+}
+.kzdash-empty h3 {
+  margin: .5rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.kzdash-empty p {
+  color: var(--kzdash-text-muted);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .kzdash-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .kzdash-page { padding: 4rem 1rem 2rem; }
+  .kzdash-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .kzdash-actions {
+    justify-content: center;
+  }
+  .kzdash-grid {
+    grid-template-columns: 1fr;
+  }
+  .kzdash-pagination {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .kzdash-card-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .kzdash-guild-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .kzdash-card-actions {
+    flex-direction: column;
+  }
+  .kzdash-page-btn {
+    padding: .6rem .9rem;
+    font-size: .9rem;
+  }
+}
+</style>
+
+<div class="kzdash-background"></div>
+
+<div class="kzdash-page">
+  <div class="kzdash-container">
+
+    <!-- Header -->
+    <div class="kzdash-header">
+      <div class="kzdash-badge">⚙️ Dashboard</div>
+      <h1 class="kzdash-title">Configura tus servidores</h1>
+      <p class="kzdash-subtitle">Selecciona un servidor donde tengas permisos de administrador para acceder a sus herramientas y configuraciones.</p>
     </div>
-  <%
-      });
-  %>
-    <div style="margin-top:2%">
- 
-</div>
+
+    <!-- Toolbar -->
+    <div class="kzdash-toolbar">
+      <div class="kzdash-search">
+        <input id="guildSearch" type="text" placeholder="Buscar servidor por nombre...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="kzdash-actions">
+        <a href="/<%= req.language || 'es' %>/invite" class="kzdash-btn"><i class="fab fa-discord"></i><span>Invitar bot</span></a>
+        <a href="/<%= req.language || 'es' %>/support" class="kzdash-btn"><i class="fas fa-life-ring"></i><span>Soporte</span></a>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <% if (guilds && guilds.length) { %>
+      <div id="guildGrid" class="kzdash-grid">
+        <% guilds.forEach(g => { %>
+          <div class="kzdash-card" data-name="<%= g.name.toLowerCase() %>">
+            <div class="kzdash-card-header">
+              <img src="<%= g.iconURL || 'https://cdn.discordapp.com/embed/avatars/0.png' %>" class="kzdash-guild-icon" alt="<%= g.name %>" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+              <div class="kzdash-guild-info">
+                <div class="kzdash-guild-name" title="<%= g.name %>"><%= g.name %></div>
+                <div class="kzdash-guild-meta">
+                  <span class="kzdash-admin-badge"><i class="fas fa-shield-alt"></i> Admin</span>
+                  <span class="kzdash-guild-id"><i class="fas fa-id-badge"></i> <%= g.id %></span>
+                </div>
+              </div>
+            </div>
+            <div class="kzdash-card-actions">
+              <a href="/<%= req.language || 'es' %>/dashboard/<%= g.id %>" class="kzdash-card-btn kzdash-card-primary">
+                <i class="fas fa-sliders-h"></i><span>Configurar</span>
+              </a>
+              <a href="https://discord.com/channels/<%= g.id %>" target="_blank" class="kzdash-card-btn kzdash-card-secondary">
+                <i class="fas fa-external-link-alt"></i><span>Discord</span>
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <!-- Paginación -->
+      <div id="pagination" class="kzdash-pagination"></div>
+
+    <% } else { %>
+      <div class="kzdash-empty">
+        <i class="fas fa-server"></i>
+        <h3>No se encontraron servidores</h3>
+        <p>Asegúrate de haber iniciado sesión y tener permisos de administrador en algún servidor.</p>
+        <div style="margin-top:1.5rem">
+          <a href="/<%= req.language || 'es' %>/invite" class="kzdash-card-btn kzdash-card-primary" style="display:inline-flex"><i class="fab fa-discord"></i><span>Invitar bot</span></a>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
 </div>
 
+<script>
+(function(){
+  const input = document.getElementById('guildSearch');
+  const grid = document.getElementById('guildGrid');
+  const paginationEl = document.getElementById('pagination');
+  
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.kzdash-card'));
+  const itemsPerPage = 10;
+  let currentPage = 1;
+  let filteredCards = cards;
+
+  function renderPagination() {
+    if (!paginationEl) return;
+    const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
+    if (totalPages <= 1) {
+      paginationEl.innerHTML = '';
+      return;
+    }
+
+    let html = '';
+    html += `<button class="kzdash-page-btn" ${currentPage === 1 ? 'disabled' : ''} data-page="prev"><i class="fas fa-chevron-left"></i></button>`;
+    
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+        html += `<button class="kzdash-page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+      } else if (i === currentPage - 2 || i === currentPage + 2) {
+        html += `<span class="kzdash-page-info">...</span>`;
+      }
+    }
+
+    html += `<button class="kzdash-page-btn" ${currentPage === totalPages ? 'disabled' : ''} data-page="next"><i class="fas fa-chevron-right"></i></button>`;
+    paginationEl.innerHTML = html;
+
+    paginationEl.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const page = this.dataset.page;
+        if (page === 'prev') currentPage = Math.max(1, currentPage - 1);
+        else if (page === 'next') currentPage = Math.min(totalPages, currentPage + 1);
+        else currentPage = parseInt(page);
+        showPage();
+      });
+    });
+  }
+
+  function showPage() {
+    cards.forEach(c => c.style.display = 'none');
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    filteredCards.slice(start, end).forEach(c => c.style.display = '');
+    renderPagination();
+  }
+
+  if (input) {
+    input.addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      filteredCards = cards.filter(card => {
+        const name = card.getAttribute('data-name') || '';
+        return name.includes(q);
+      });
+      currentPage = 1;
+      showPage();
+    });
+  }
+
+  showPage();
+})();
+</script>
+
+<%- include("../partials/footer") %>

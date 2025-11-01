@@ -1,263 +1,703 @@
 <style>
-.footer-container {
-    background: var(--dark);
-    color: var(--text);
-    border-top: 1px solid var(--divider);
+/* ========================================
+   FOOTER KAZUTO - CON DROPDOWNS MÓVIL
+   ======================================== */
+:root {
+    --kz-footer-bg: #0d0d12;
+    --kz-footer-surface: #16161f;
+    --kz-footer-border: rgba(88, 101, 242, 0.1);
+}
+
+[data-theme="light"] {
+    --kz-footer-bg: #f8f9fa;
+    --kz-footer-surface: #ffffff;
+    --kz-footer-border: rgba(88, 101, 242, 0.15);
+}
+
+.kz-footer {
+    background: var(--kz-footer-bg);
+    border-top: 1px solid var(--kz-footer-border);
     padding: 4rem 2rem 2rem;
-    font-family: 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
 }
 
-.footer-content {
-    max-width: 1200px;
+.kz-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--kz-primary), transparent);
+    opacity: 0.5;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+   ======================================== */
+.kz-footer-wrapper {
+    max-width: 1400px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 3rem;
 }
 
-.footer-brand {
+.kz-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+/* ========================================
+   BRAND SECTION
+   ======================================== */
+.kz-footer-brand {
     display: flex;
     flex-direction: column;
+}
+
+.kz-brand-header {
+    display: flex;
     align-items: center;
-    text-align: center;
-}
-
-.footer-logo {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin-bottom: 1rem;
-    border: 3px solid var(--primary);
-    padding: 3px;
-    transition: all 0.3s ease;
-}
-
-.footer-logo:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
-}
-
-.footer-description {
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin: 1rem 0;
-    font-size: 0.95rem;
-}
-
-.footer-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-.footer-section h3 {
-    color: var(--text);
-    font-size: 1.1rem;
+    gap: 1rem;
     margin-bottom: 1.5rem;
-    position: relative;
-    padding-bottom: 0.5rem;
 }
 
-.footer-section h3::after {
+.kz-footer-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--kz-primary);
+    padding: 3px;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.2);
+}
+
+.kz-footer-logo:hover {
+    transform: scale(1.05) rotate(3deg);
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+.kz-brand-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--kz-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.kz-footer-description {
+    color: var(--kz-text-muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.kz-footer-social {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.kz-social-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--kz-footer-surface);
+    border: 1px solid var(--kz-footer-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-text-muted);
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.kz-social-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 16px;
+    background: var(--kz-gradient);
+    transform: translate(-50%, -50%);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-social-btn:hover::before {
+    width: 120%;
+    height: 120%;
+}
+
+.kz-social-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: var(--kz-primary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+}
+
+.kz-social-btn .material-icons {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-social-btn:hover .material-icons {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ========================================
+   SECCIONES DE LINKS
+   ======================================== */
+.kz-footer-column {
+    position: relative;
+}
+
+.kz-footer-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.kz-footer-column h3 {
+    color: var(--kz-text);
+    font-size: 1rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin: 0;
+}
+
+.kz-footer-column h3::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 50px;
-    height: 2px;
-    background: linear-gradient(to right, var(--primary), var(--secondary));
-}
-
-.footer-nav {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-nav li {
-    margin-bottom: 0.8rem;
-}
-
-.footer-nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.footer-nav a:hover {
-    color: var(--primary);
-    transform: translateX(5px);
-}
-
-.footer-nav i {
-    font-size: 0.8rem;
-    color: var(--primary);
-}
-
-.footer-social {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.social-icon {
     width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    display: flex;
+    height: 3px;
+    background: var(--kz-gradient);
+    border-radius: 2px;
+}
+
+.kz-dropdown-toggle {
+    display: none;
+    width: 32px;
+    height: 32px;
+    background: var(--kz-footer-surface);
+    border: 1px solid var(--kz-footer-border);
+    border-radius: 12px;
     align-items: center;
     justify-content: center;
-    color: var(--text);
+    color: var(--kz-text-muted);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-dropdown-toggle .material-icons {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-footer-column.kz-active .kz-dropdown-toggle .material-icons {
+    transform: rotate(180deg);
+}
+
+.kz-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-footer-links li {
+    margin-bottom: 0.75rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-footer-link {
+    color: var(--kz-text-muted);
     text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
 }
 
-.social-icon:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
-    color: white;
+.kz-footer-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--kz-footer-surface);
+    border-radius: 12px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: -1;
 }
 
-.footer-bottom {
-    margin-top: 3rem;
+.kz-footer-link:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.kz-footer-link:hover {
+    color: var(--kz-primary);
+    transform: translateX(4px);
+}
+
+.kz-footer-link .material-icons {
+    font-size: 1.1rem;
+    color: var(--kz-primary);
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    flex-shrink: 0;
+}
+
+.kz-footer-link:hover .material-icons {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* ========================================
+   BOTTOM BAR
+   ======================================== */
+.kz-footer-bottom {
     padding-top: 2rem;
-    border-top: 1px solid var(--divider);
-    text-align: center;
-    color: var(--text-muted);
+    border-top: 1px solid var(--kz-footer-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.kz-copyright {
+    color: var(--kz-text-muted);
     font-size: 0.9rem;
 }
 
-.footer-bottom span {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+.kz-copyright-brand {
+    background: var(--kz-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-@media (max-width: 968px) {
-    .footer-content {
+.kz-footer-badges {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.kz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--kz-footer-surface);
+    border: 1px solid var(--kz-footer-border);
+    border-radius: 16px;
+    color: var(--kz-text-muted);
+    font-size: 0.85rem;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.kz-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.1), rgba(87, 242, 135, 0.1));
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kz-badge:hover::before {
+    opacity: 1;
+}
+
+.kz-badge:hover {
+    border-color: var(--kz-primary);
+    color: var(--kz-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.2);
+}
+
+.kz-badge .material-icons {
+    font-size: 1.1rem;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.kz-badge:hover .material-icons {
+    transform: scale(1.15) rotate(10deg);
+}
+
+/* ========================================
+   RESPONSIVE - CON DROPDOWNS
+   ======================================== */
+@media (max-width: 1200px) {
+    .kz-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem 2rem;
+    }
+
+    .kz-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .kz-footer {
+        padding: 3rem 1.5rem 2rem;
+    }
+
+    .kz-footer-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* BRAND SECTION - MÓVIL */
+    .kz-footer-brand {
         text-align: center;
+        align-items: center;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--kz-footer-border);
+        margin-bottom: 1rem;
     }
 
-    .footer-links {
-        grid-template-columns: 1fr;
+    .kz-brand-header {
+        flex-direction: column;
+        gap: 0.75rem;
     }
 
-    .footer-section h3::after {
-        left: 50%;
-        transform: translateX(-50%);
+    .kz-footer-logo {
+        width: 80px;
+        height: 80px;
     }
 
-    .footer-nav a {
+    .kz-footer-social {
         justify-content: center;
     }
 
-    .footer-social {
+    /* DROPDOWNS EN MÓVIL */
+    .kz-footer-column {
+        background: var(--kz-footer-surface);
+        border: 1px solid var(--kz-footer-border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .kz-footer-column:hover {
+        border-color: var(--kz-primary);
+    }
+
+    .kz-footer-column-header {
+        margin-bottom: 0;
+    }
+
+    .kz-dropdown-toggle {
+        display: flex;
+    }
+
+    .kz-footer-column h3::after {
+        display: none;
+    }
+
+    .kz-footer-links {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        margin-top: 0;
+    }
+
+    .kz-footer-column.kz-active .kz-footer-links {
+        max-height: 500px;
+        opacity: 1;
+        margin-top: 1rem;
+    }
+
+    .kz-footer-links li {
+        margin-bottom: 0.5rem;
+    }
+
+    .kz-footer-link {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .kz-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .kz-footer-badges {
         justify-content: center;
+        width: 100%;
+    }
+
+    .kz-badge {
+        flex: 1;
+        justify-content: center;
+        min-width: 140px;
     }
 }
+
+@media (max-width: 480px) {
+    .kz-footer {
+        padding: 2.5rem 1rem 1.5rem;
+    }
+
+    .kz-footer-grid {
+        gap: 1rem;
+    }
+
+    .kz-footer-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .kz-brand-name {
+        font-size: 1.3rem;
+    }
+
+    .kz-footer-description {
+        font-size: 0.9rem;
+    }
+
+    .kz-social-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    .kz-footer-column {
+        padding: 1rem;
+    }
+
+    .kz-footer-column h3 {
+        font-size: 0.95rem;
+    }
+
+    .kz-footer-link {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .kz-copyright {
+        font-size: 0.85rem;
+    }
+
+    .kz-footer-badges {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .kz-badge {
+        width: 100%;
+        max-width: 200px;
+        padding: 0.7rem 1rem;
+    }
+}
+
+/* ========================================
+   ANIMACIONES DE ENTRADA
+   ======================================== */
+@keyframes kzFooterSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kz-footer-grid > * {
+    animation: kzFooterSlideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.kz-footer-grid > *:nth-child(1) { animation-delay: 0.1s; }
+.kz-footer-grid > *:nth-child(2) { animation-delay: 0.2s; }
+.kz-footer-grid > *:nth-child(3) { animation-delay: 0.3s; }
+.kz-footer-grid > *:nth-child(4) { animation-delay: 0.4s; }
 </style>
 
-<footer class="footer-container">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <img src="/files/kazutoicon.png" alt="Kazuto Bot" class="footer-logo">
-            <h2>Kazuto Bot</h2>
-            <p class="footer-description">
-                Con Kazuto a tu lado, la música fluye y las emociones se desatan mientras te sumerges en un mundo de utilidad y anime.
-                ¡Permite que Kazuto te lleve en un viaje inolvidable de melodías y emociones!
-            </p>
-        </div>
+<footer class="kz-footer">
+    <div class="kz-footer-wrapper">
+        <!-- Grid Principal -->
+        <div class="kz-footer-grid">
+            <!-- Brand Section -->
+            <div class="kz-footer-brand">
+                <div class="kz-brand-header">
+                    <img src="/files/kazutoicon.png" alt="Kazuto Bot" class="kz-footer-logo">
+                    <h2 class="kz-brand-name">Kazuto Bot</h2>
+                </div>
+                <p class="kz-footer-description">
+                    Con Kazuto a tu lado, la música fluye y las emociones se desatan mientras te sumerges en un mundo de utilidad y anime.
+                    ¡Permite que Kazuto te lleve en un viaje inolvidable de melodías y emociones!
+                </p>
+                <div class="kz-footer-social">
+                    <a onclick="window.open('https://www.youtube.com/c/unNameDev', '_blank'); return false;" class="kz-social-btn" title="YouTube" style="cursor: pointer;">
+                        <span class="material-icons">play_circle</span>
+                    </a>
+                    <a onclick="window.open('https://www.instagram.com/justjuan.wav', '_blank'); return false;" class="kz-social-btn" title="Instagram" style="cursor: pointer;">
+                        <span class="material-icons">photo_camera</span>
+                    </a>
+                    <a onclick="window.open('https://discord.com/invite/Wyq8sB8qfy', '_blank'); return false;" class="kz-social-btn" title="Discord" style="cursor: pointer;">
+                        <span class="material-icons">forum</span>
+                    </a>
+                    <a onclick="alert('PayPal próximamente'); return false;" class="kz-social-btn" title="PayPal" style="cursor: pointer;">
+                        <span class="material-icons">payments</span>
+                    </a>
+                </div>
+            </div>
 
-        <div class="footer-links">
-            <div class="footer-section">
-                <h3>Enlaces Rápidos</h3>
-                <ul class="footer-nav">
+            <!-- Enlaces Rápidos -->
+            <div class="kz-footer-column">
+                <div class="kz-footer-column-header" onclick="this.parentElement.classList.toggle('kz-active')">
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="kz-dropdown-toggle">
+                        <span class="material-icons">expand_more</span>
+                    </div>
+                </div>
+                <ul class="kz-footer-links">
                     <li>
-                        <a href="<%= req.language %>/tos">
-                            <i class="fa-solid fa-file-contract"></i>
-                            Términos de Servicio
+                        <a onclick="window.location='/<%= req.language %>/tos'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">description</span>
+                            <span>Términos de Servicio</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/<%= req.language %>/politica">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            Política de Privacidad
+                        <a onclick="window.location='/<%= req.language %>/politica'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">shield</span>
+                            <span>Política de Privacidad</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/<%= req.language %>/comandos">
-                            <i class="fa-solid fa-terminal"></i>
-                            Comandos
+                        <a onclick="window.location='/<%= req.language %>/comandos'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">code</span>
+                            <span>Comandos</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/<%= req.language %>/contacto">
-                            <i class="fa-solid fa-envelope"></i>
-                            Contacto
+                        <a onclick="window.location='/<%= req.language %>/contacto'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">mail</span>
+                            <span>Contacto</span>
                         </a>
                     </li>
                 </ul>
             </div>
 
-            <div class="footer-section">
-                <h3>Comunidad</h3>
-                <ul class="footer-nav">
+            <!-- Comunidad -->
+            <div class="kz-footer-column">
+                <div class="kz-footer-column-header" onclick="this.parentElement.classList.toggle('kz-active')">
+                    <h3>Comunidad</h3>
+                    <div class="kz-dropdown-toggle">
+                        <span class="material-icons">expand_more</span>
+                    </div>
+                </div>
+                <ul class="kz-footer-links">
                     <li>
-                        <a href="https://discord.com/invite/Wyq8sB8qfy" target="_blank">
-                            <i class="fa-brands fa-discord"></i>
-                            Servidor de Soporte
+                        <a onclick="window.open('https://discord.com/invite/Wyq8sB8qfy', '_blank'); return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">groups</span>
+                            <span>Servidor de Discord</span>
                         </a>
                     </li>
                     <li>
-                        <a href="https://top.gg/bot/739231660721045524/vote" target="_blank">
-                            <i class="fa-solid fa-check-to-slot"></i>
-                            Votar en Topgg
+                        <a onclick="window.open('https://top.gg/bot/739231660721045524/vote', '_blank'); return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">star</span>
+                            <span>Votar en Top.gg</span>
                         </a>
                     </li>
                     <li>
-                        <a href="https://discordbotlist.com/bots/kazuto-3229/upvote" target="_blank">
-                            <i class="fa-solid fa-check-to-slot"></i>
-                            Votar en Dsc Bot List
+                        <a onclick="window.open('https://discordbotlist.com/bots/kazuto-3229/upvote', '_blank'); return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">favorite</span>
+                            <span>Votar en DBL</span>
                         </a>
-                    </li>  
+                    </li>
                     <li>
-                        <a href="https://voidbots.net/bot/739231660721045524/vote" target="_blank">
-                            <i class="fa-solid fa-check-to-slot"></i>
-                            Votar en Void Bots
+                        <a onclick="window.open('https://voidbots.net/bot/739231660721045524/vote', '_blank'); return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">thumb_up</span>
+                            <span>Votar en VoidBots</span>
                         </a>
-                    </li>                  
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recursos -->
+            <div class="kz-footer-column">
+                <div class="kz-footer-column-header" onclick="this.parentElement.classList.toggle('kz-active')">
+                    <h3>Recursos</h3>
+                    <div class="kz-dropdown-toggle">
+                        <span class="material-icons">expand_more</span>
+                    </div>
+                </div>
+                <ul class="kz-footer-links">
+                    <li>
+                        <a onclick="window.location='/<%= req.language %>/'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">home</span>
+                            <span>Página de Inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="window.location='/<%= req.language %>/premium'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">workspace_premium</span>
+                            <span>Kazuto Premium</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="window.location='/<%= req.language %>/dashboard'; return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">dashboard</span>
+                            <span>Panel de Control</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="window.open('https://discord.com/api/oauth2/authorize?client_id=739231660721045524&permissions=36768832&scope=applications.commands%20bot', '_blank'); return false;" class="kz-footer-link" style="cursor: pointer;">
+                            <span class="material-icons">add_circle</span>
+                            <span>Invitar al Bot</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
 
-        <div class="footer-section">
-            <h3>Síguenos</h3>
-            <p class="footer-description">Mantente conectado con nosotros en nuestras redes sociales.</p>
-            <div class="footer-social">
-                <a href="https://www.youtube.com/c/unNameDev" target="_blank" class="social-icon">
-                    <i class="fa fa-youtube"></i>
-                </a>
-                <a href="https://www.instagram.com/justjuan.wav" target="_blank" class="social-icon">
-                    <i class="fa fa-instagram"></i>
-                </a>
-                <a href="https://discord.com/invite/Wyq8sB8qfy" target="_blank" class="social-icon">
-                    <i class="fa-brands fa-discord"></i>
-                </a>
-                <a href="#" class="social-icon">
-                    <i class="fa fa-paypal"></i>
-                </a>
+        <!-- Bottom Bar -->
+        <div class="kz-footer-bottom">
+            <div class="kz-copyright">
+                © 2023-2025 <span class="kz-copyright-brand">Kazuto Bot Studios</span>. Todos los derechos reservados.
+            </div>
+            <div class="kz-footer-badges">
+                <div class="kz-badge">
+                    <span class="material-icons">verified</span>
+                    <span>Verificado</span>
+                </div>
+                <div class="kz-badge">
+                    <span class="material-icons">flash_on</span>
+                    <span>24/7 Online</span>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="footer-bottom">
-        <p>&copy; 2023-2025 <span>Kazuto Bot Studios</span>. Todos los derechos reservados.</p>
     </div>
 </footer>

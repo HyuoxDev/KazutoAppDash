@@ -1,684 +1,1103 @@
 <%- include("partials/header", { title: "Términos de Servicio" }) %>
 
 <style>
+/* ========================================
+   VARIABLES KAZUTO TERMS
+   ======================================== */
 :root {
-    /* Variables del tema oscuro (default) */
-    --primary: #5865F2;
-    --primary-dark: #4752C4;
-    --secondary: #57F287;
-    --accent: #EB459E;
-    --accent-dark: #C73984; 
-    --success: #57F287;
-    --background: #1a1b1e;
-    --surface: #2a2b30;
-    --card-bg: #1a1b1e;
-    --text: #FFFFFF;
-    --text-muted: #B9BBBE;
-    --hover: rgba(88, 101, 242, 0.1);
-    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
-    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
-    --card-border: rgba(88, 101, 242, 0.1);
-    --card-hover-shadow: rgba(88, 101, 242, 0.2);
-    --divider: rgba(255, 255, 255, 0.1);
+    --kz-primary: #5865F2;
+    --kz-primary-dark: #4752C4;
+    --kz-secondary: #57F287;
+    --kz-accent: #EB459E;
+    --kz-warning: #FEE75C;
+    --kz-danger: #ED4245;
+    
+    --kz-bg: #0a0a0f;
+    --kz-bg-alt: #12121a;
+    --kz-surface: #1a1b26;
+    --kz-surface-elevated: #24253a;
+    
+    --kz-text: #ffffff;
+    --kz-text-muted: #a0a0b0;
+    --kz-text-disabled: #6b6b7b;
+    
+    --kz-border: rgba(88, 101, 242, 0.15);
+    --kz-divider: rgba(255, 255, 255, 0.08);
+    
+    --kz-gradient: linear-gradient(135deg, #5865F2 0%, #7289da 100%);
+    --kz-gradient-accent: linear-gradient(135deg, #EB459E 0%, #ff6b9d 100%);
+    --kz-gradient-warning: linear-gradient(135deg, #FEE75C 0%, #FFC107 100%);
+    
+    --kz-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --kz-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --kz-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --kz-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.3);
+    
+    --kz-radius-sm: 8px;
+    --kz-radius-md: 12px;
+    --kz-radius-lg: 16px;
+    --kz-radius-xl: 24px;
+    
+    --kz-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --kz-transition-smooth: 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
-/* Ajustes para el tema claro */
 [data-theme="light"] {
-    --primary: #5865F2;
-    --primary-dark: #4752C4;
-    --secondary: #57F287;
-    --accent: #EB459E;
-    --accent-dark: #C73984;
-    --success: #57F287;
-    --background: #ffffff;
-    --surface: #f5f5f7;
-    --card-bg: #ffffff;
-    --text: #2c2c2c;
-    --text-muted: #666666;
-    --hover: rgba(88, 101, 242, 0.1);
-    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
-    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
-    --card-border: rgba(88, 101, 242, 0.2);
-    --card-hover-shadow: rgba(88, 101, 242, 0.15);
-    --divider: rgba(0, 0, 0, 0.1);
+    --kz-bg: #ffffff;
+    --kz-bg-alt: #f8f9fa;
+    --kz-surface: #ffffff;
+    --kz-surface-elevated: #f5f5f7;
+    --kz-text: #1a1a1a;
+    --kz-text-muted: #666666;
+    --kz-text-disabled: #999999;
+    --kz-border: rgba(88, 101, 242, 0.2);
+    --kz-divider: rgba(0, 0, 0, 0.08);
+    --kz-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --kz-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --kz-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --kz-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
 }
 
-/* Estilos base */
-body {
+/* ========================================
+   BASE
+   ======================================== */
+* {
     margin: 0;
     padding: 0;
-    background-color: var(--background);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
 }
 
-.privacy-container {
-    background-color: var(--background);
-    color: var(--text);
-    min-height: 100vh;
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+    background: var(--kz-bg);
+    color: var(--kz-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.kz-terms-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 2rem;
-    overflow-x: hidden;
+    padding-top: 120px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HERO HEADER
+   ======================================== */
+.kz-terms-hero {
+    text-align: center;
+    margin-bottom: 4rem;
     position: relative;
 }
 
-/* Fondo simplificado */
-.privacy-container::before {
+.kz-terms-hero::before {
     content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 30% 30%, rgba(88, 101, 242, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 70% 70%, rgba(87, 242, 135, 0.05) 0%, transparent 50%);
-    z-index: 0;
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: var(--kz-gradient-warning);
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
     pointer-events: none;
 }
 
-.privacy-header {
-    max-width: 1000px;
-    margin: 0 auto 3rem;
-    text-align: center;
-    position: relative;
-    z-index: 1;
+.kz-hero-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    background: var(--kz-gradient-warning);
+    border-radius: var(--kz-radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: var(--kz-shadow-lg);
+    animation: kzFloatIcon 3s ease-in-out infinite;
 }
 
-.privacy-header h1 {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-    background: var(--gradient-primary);
+@keyframes kzFloatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.kz-terms-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    background: var(--kz-gradient-warning);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-}
-
-.privacy-header p {
-    color: var(--text-muted);
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.privacy-content {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: var(--card-bg);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--divider);
-    overflow: hidden;
     position: relative;
-    z-index: 1;
 }
 
-.privacy-navigation {
-    background: var(--card-bg);
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--divider);
+.kz-terms-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--kz-text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.kz-effective-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-md);
+    color: var(--kz-text-muted);
+    font-size: 0.9rem;
+    border: 1px solid var(--kz-border);
+}
+
+/* ========================================
+   CONTENIDO
+   ======================================== */
+.kz-terms-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* ========================================
+   SIDEBAR NAVEGACIÓN
+   ======================================== */
+.kz-terms-sidebar {
     position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    top: 100px;
 }
 
-.nav-list {
+.kz-nav-card {
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-xl);
+    padding: 1.5rem;
+    border: 1px solid var(--kz-border);
+    box-shadow: var(--kz-shadow-md);
+}
+
+.kz-nav-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--kz-text-muted);
+    margin-bottom: 1rem;
+}
+
+.kz-nav-list {
+    list-style: none;
     display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-.nav-list::-webkit-scrollbar {
-    display: none;
-}
-
-.nav-item {
-    padding: 0.75rem 1.25rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    position: relative;
-    overflow: hidden;
-    text-decoration: none;
-}
-
-.nav-item:hover {
-    transform: translateY(-2px);
-    color: var(--text);
-    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.2);
-}
-
-.nav-item.active {
-    background: var(--gradient-primary);
-    color: var(--text);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
-}
-
-.privacy-sections {
-    padding: 2rem;
-}
-
-.privacy-section {
-    margin-bottom: 4rem;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
-    scroll-margin-top: 100px;
-}
-
-.privacy-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.section-header {
+.kz-nav-link {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: var(--kz-text-muted);
+    text-decoration: none;
+    border-radius: var(--kz-radius-md);
+    transition: all var(--kz-transition);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    white-space: nowrap;
+}
+
+.kz-nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--kz-warning);
+    border-radius: 2px;
+    transition: height var(--kz-transition);
+}
+
+.kz-nav-link:hover {
+    background: var(--kz-surface-elevated);
+    color: var(--kz-text);
+    padding-left: 1.25rem;
+}
+
+.kz-nav-link.kz-active {
+    background: var(--kz-surface-elevated);
+    color: var(--kz-warning);
+    padding-left: 1.25rem;
+}
+
+.kz-nav-link.kz-active::before {
+    height: 60%;
+}
+
+.kz-nav-link i,
+.kz-nav-link .material-icons {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   SECCIONES
+   ======================================== */
+.kz-sections-container {
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-xl);
+    padding: 3rem;
+    border: 1px solid var(--kz-border);
+    box-shadow: var(--kz-shadow-lg);
+}
+
+.kz-terms-section {
+    padding: 2rem 0;
+    scroll-margin-top: 120px;
+}
+
+.kz-terms-section:not(:last-child) {
+    border-bottom: 1px solid var(--kz-divider);
+    margin-bottom: 2rem;
+}
+
+.kz-section-header {
+    display: flex;
+    align-items: flex-start;
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
 
-.section-header i {
-    color: var(--primary);
-    background: rgba(88, 101, 242, 0.1);
-    padding: 1rem;
-    border-radius: 16px;
+.kz-section-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--kz-gradient-warning);
+    border-radius: var(--kz-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
     font-size: 1.5rem;
-    transition: all 0.3s ease;
+    box-shadow: var(--kz-shadow-md);
+    transition: transform var(--kz-transition-smooth);
 }
 
-.section-header:hover i {
-    transform: scale(1.1);
+.kz-terms-section:hover .kz-section-icon {
+    transform: scale(1.05) rotate(5deg);
 }
 
-.info-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 2rem;
+.kz-section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--kz-text);
+    margin-bottom: 0.5rem;
+}
+
+.kz-section-description {
+    color: var(--kz-text-muted);
+    font-size: 1rem;
+}
+
+.kz-section-body {
+    padding-left: 75px;
+}
+
+.kz-section-body p {
+    color: var(--kz-text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   CARDS DE INFORMACIÓN
+   ======================================== */
+.kz-info-grid {
+    display: grid;
+    gap: 1rem;
     margin: 2rem 0;
-    border: 1px solid var(--divider);
-    transition: all 0.3s ease;
 }
 
-.info-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-    border-color: var(--primary);
+.kz-info-card {
+    background: var(--kz-bg);
+    border-radius: var(--kz-radius-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition);
+    position: relative;
+    overflow: hidden;
 }
 
-.info-list {
-    list-style: none;
-    padding: 0;
+.kz-info-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--kz-gradient-warning);
+    opacity: 0;
+    transition: opacity var(--kz-transition);
+}
+
+.kz-info-card:hover {
+    transform: translateX(4px);
+    border-color: var(--kz-warning);
+    box-shadow: var(--kz-shadow-md);
+}
+
+.kz-info-card:hover::before {
+    opacity: 1;
+}
+
+.kz-info-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.kz-info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--kz-surface-elevated);
+    border-radius: var(--kz-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-warning);
+    font-size: 1.1rem;
+}
+
+.kz-info-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--kz-text);
+}
+
+.kz-info-text {
+    color: var(--kz-text-muted);
+    line-height: 1.6;
     margin: 0;
 }
 
-.info-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-}
-
-.info-list li:hover {
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateX(5px);
-}
-
-.info-list i {
-    color: var(--accent);
-    font-size: 1.25rem;
-    transition: all 0.3s ease;
-}
-
-.info-list li:hover i {
-    transform: scale(1.2);
-    color: var(--primary);
-}
-
-.highlight-box {
-    background: linear-gradient(135deg, rgba(88, 101, 242, 0.15), rgba(87, 242, 135, 0.15));
-    border-left: 4px solid var(--primary);
+/* ========================================
+   ALERT BOX
+   ======================================== */
+.kz-alert-box {
+    background: linear-gradient(135deg, rgba(254, 231, 92, 0.1), rgba(235, 69, 158, 0.1));
+    border-left: 4px solid var(--kz-warning);
+    border-radius: 0 var(--kz-radius-lg) var(--kz-radius-lg) 0;
     padding: 2rem;
-    border-radius: 0 16px 16px 0;
     margin: 2rem 0;
     position: relative;
-    transition: all 0.3s ease;
+    overflow: hidden;
 }
 
-.highlight-box:hover {
-    transform: translateX(5px);
-    background: linear-gradient(135deg, rgba(88, 101, 242, 0.2), rgba(87, 242, 135, 0.2));
-}
-
-/* Ripple effect */
-.ripple {
+.kz-alert-box::before {
+    content: '';
     position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--kz-gradient-warning);
     border-radius: 50%;
-    transform: scale(0);
-    background: rgba(255, 255, 255, 0.4);
-    animation: ripple 0.6s linear;
-    pointer-events: none;
+    filter: blur(50px);
+    opacity: 0.15;
 }
 
-@keyframes ripple {
-    to {
-        transform: scale(4);
-        opacity: 0;
+.kz-alert-box p {
+    color: var(--kz-text);
+    font-weight: 500;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   LISTA DE ITEMS
+   ======================================== */
+.kz-items-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.kz-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--kz-bg);
+    border-radius: var(--kz-radius-md);
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition);
+}
+
+.kz-list-item:hover {
+    transform: translateX(4px);
+    border-color: var(--kz-warning);
+}
+
+.kz-list-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--kz-surface-elevated);
+    border-radius: var(--kz-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-warning);
+    font-size: 1rem;
+}
+
+.kz-list-content {
+    flex: 1;
+}
+
+.kz-list-title {
+    font-weight: 700;
+    color: var(--kz-text);
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.kz-list-description {
+    color: var(--kz-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+    .kz-terms-content {
+        grid-template-columns: 1fr;
     }
-}
 
-/* Responsivo */
-@media (max-width: 768px) {
-    .privacy-container {
+    .kz-terms-sidebar {
+        position: static;
+    }
+
+    .kz-nav-card {
+        display: flex;
+        overflow-x: auto;
         padding: 1rem;
     }
 
-    .privacy-header h1 {
-        font-size: 2.25rem;
+    .kz-nav-list {
+        flex-direction: row;
+        gap: 0.75rem;
     }
 
-    .section-header h2 {
+    .kz-nav-link {
+        white-space: nowrap;
+    }
+
+    .kz-nav-title {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .kz-terms-wrapper {
+        padding: 1rem;
+        padding-top: 100px;
+    }
+
+    .kz-terms-hero {
+        margin-bottom: 3rem;
+    }
+
+    .kz-hero-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .kz-sections-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .kz-section-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .kz-section-body {
+        padding-left: 0;
+    }
+
+    .kz-section-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+
+    .kz-section-title {
         font-size: 1.5rem;
     }
 
-    .privacy-sections {
-        padding: 1.5rem;
+    .kz-info-grid {
+        gap: 0.875rem;
     }
 
-    .nav-list {
-        gap: 0.5rem;
-    }
-
-    .nav-item {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
-    }
-    
-    .info-list li {
-        padding: 1rem;
-        gap: 1rem;
-    }
-    
-    .info-card, .highlight-box {
-        padding: 1.5rem;
+    .kz-info-card {
+        padding: 1.25rem;
     }
 }
 
-/* Scroll indicator for mobile */
-.scroll-indicator {
-    display: none;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    padding: 0.5rem 0;
-}
+@media (max-width: 480px) {
+    .kz-terms-wrapper {
+        padding: 0.75rem;
+        padding-top: 90px;
+    }
 
-@media (max-width: 768px) {
-    .scroll-indicator {
-        display: block;
+    .kz-terms-title {
+        font-size: 2rem;
+    }
+
+    .kz-sections-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .kz-section-header {
+        gap: 0.75rem;
+    }
+
+    .kz-section-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+
+    .kz-section-title {
+        font-size: 1.3rem;
+    }
+
+    .kz-alert-box,
+    .kz-info-card {
+        padding: 1.25rem;
     }
 }
 </style>
 
-<div class="privacy-container">
-    <header class="privacy-header">
-        <h1>Términos de Servicio</h1>
-        <p>Al utilizar nuestro servicio, aceptas cumplir con estos términos. Por favor, léelos cuidadosamente.</p>
+<div class="kz-terms-wrapper">
+    <!-- Hero -->
+    <header class="kz-terms-hero">
+        <div class="kz-hero-icon">
+            <span class="material-icons">description</span>
+        </div>
+        <h1 class="kz-terms-title">Términos de Servicio</h1>
+        <p class="kz-terms-subtitle">
+            Al utilizar nuestro servicio, aceptas cumplir con estos términos. 
+            Por favor, léelos cuidadosamente antes de usar el bot.
+        </p>
+        <div class="kz-effective-date">
+            <span class="material-icons" style="font-size: 1rem;">event</span>
+            Vigente desde: Octubre 2025
+        </div>
     </header>
 
-    <main class="privacy-content">
-        <nav class="privacy-navigation">
-            <div class="nav-list">
-                <a href="#uso" class="nav-item active">Uso del Servicio</a>
-                <a href="#cuentas" class="nav-item">Cuentas</a>
-                <a href="#contenido" class="nav-item">Contenido</a>
-                <a href="#pagos" class="nav-item">Pagos</a>
-                <a href="#reembolsos" class="nav-item">Reembolsos</a>
-                <a href="#limitaciones" class="nav-item">Limitaciones</a>
-                <a href="#terminacion" class="nav-item">Terminación</a>
-            </div>
-            <div class="scroll-indicator">← Desliza →</div>
-        </nav>
+    <!-- Contenido -->
+    <div class="kz-terms-content">
+        <!-- Sidebar -->
+        <aside class="kz-terms-sidebar">
+            <nav class="kz-nav-card">
+                <h3 class="kz-nav-title">Secciones</h3>
+                <ul class="kz-nav-list">
+                    <li>
+                        <a href="#uso" class="kz-nav-link kz-active">
+                            <span class="material-icons">check_circle</span>
+                            <span>Uso</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cuentas" class="kz-nav-link">
+                            <span class="material-icons">account_circle</span>
+                            <span>Cuentas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contenido" class="kz-nav-link">
+                            <span class="material-icons">description</span>
+                            <span>Contenido</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#pagos" class="kz-nav-link">
+                            <span class="material-icons">payments</span>
+                            <span>Pagos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#reembolsos" class="kz-nav-link">
+                            <span class="material-icons">currency_exchange</span>
+                            <span>Reembolsos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#limitaciones" class="kz-nav-link">
+                            <span class="material-icons">warning</span>
+                            <span>Limitaciones</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#terminacion" class="kz-nav-link">
+                            <span class="material-icons">logout</span>
+                            <span>Terminación</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
 
-        <div class="privacy-sections">
-            <section id="uso" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <h2>Uso del Servicio</h2>
+        <!-- Secciones -->
+        <main class="kz-sections-container">
+            <!-- Uso del Servicio -->
+            <section id="uso" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">verified</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Uso del Servicio</h2>
+                        <p class="kz-section-description">Condiciones para utilizar el bot</p>
+                    </div>
                 </div>
-                <div class="section-content">
-                    <p>Al utilizar nuestro bot, aceptas las siguientes condiciones de uso:</p>
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-user-shield"></i>
-                                <div>
-                                    <strong>Uso Apropiado</strong>
-                                    <p>Te comprometes a utilizar el bot de manera ética y legal, respetando las políticas de Discord y nuestras directrices.</p>
+                <div class="kz-section-body">
+                    <p>Al utilizar Kazuto Bot, te comprometes a seguir estas condiciones:</p>
+                    
+                    <div class="kz-info-grid">
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">policy</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-shield-check"></i>
-                                <div>
-                                    <strong>Seguridad</strong>
-                                    <p>No intentarás acceder, deshabilitar o interferir con las características de seguridad del bot.</p>
+                                <h3 class="kz-info-title">Uso Apropiado</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Utilizar el bot de manera ética, legal y respetuosa, cumpliendo con las políticas de Discord y nuestras directrices comunitarias.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">security</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-share-nodes"></i>
-                                <div>
-                                    <strong>API y Recursos</strong>
-                                    <p>El uso de nuestra API y recursos debe ser razonable y no debe afectar negativamente a otros usuarios.</p>
+                                <h3 class="kz-info-title">Seguridad</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                No intentar acceder, modificar, deshabilitar o interferir con las características de seguridad del bot o sus sistemas.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">api</span>
                                 </div>
-                            </li>
-                        </ul>
+                                <h3 class="kz-info-title">API y Recursos</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                El uso de la API debe ser razonable y no afectar negativamente el rendimiento del servicio para otros usuarios.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section id="cuentas" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-user-gear"></i>
-                    <h2>Cuentas y Responsabilidades</h2>
+            <!-- Cuentas -->
+            <section id="cuentas" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">manage_accounts</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Cuentas y Responsabilidades</h2>
+                        <p class="kz-section-description">Tu responsabilidad como usuario</p>
+                    </div>
                 </div>
-                <div class="section-content">
-                    <p>Como usuario del bot, tienes ciertas responsabilidades:</p>
-                    <div class="highlight-box">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-key"></i>
-                                <div>
-                                    <strong>Seguridad de la Cuenta</strong>
-                                    <p>Eres responsable de mantener la seguridad de tu cuenta de Discord y cualquier actividad relacionada con el bot.</p>
+                <div class="kz-section-body">
+                    <p>Como usuario del bot, tienes las siguientes responsabilidades:</p>
+                    
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">vpn_key</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Seguridad de la Cuenta</div>
+                                <p class="kz-list-description">Eres responsable de mantener la seguridad de tu cuenta de Discord y cualquier actividad realizada a través del bot.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">verified_user</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Información Verdadera</div>
+                                <p class="kz-list-description">Toda la información proporcionada debe ser precisa, actualizada y no engañosa.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">notifications_active</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Notificaciones</div>
+                                <p class="kz-list-description">Mantener un método de contacto válido para recibir actualizaciones importantes sobre el servicio.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Contenido -->
+            <section id="contenido" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">article</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Contenido y Comportamiento</h2>
+                        <p class="kz-section-description">Reglas sobre el contenido permitido</p>
+                    </div>
+                </div>
+                <div class="kz-section-body">
+                    <p>Al usar el bot, te comprometes a no realizar las siguientes acciones:</p>
+                    
+                    <div class="kz-info-grid">
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">block</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-user-lock"></i>
-                                <div>
-                                    <strong>Información Verdadera</strong>
-                                    <p>Toda la información proporcionada debe ser precisa y mantenerse actualizada.</p>
+                                <h3 class="kz-info-title">Contenido Prohibido</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                No se permite contenido ilegal, ofensivo, difamatorio, discriminatorio o que viole los derechos de terceros.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">copyright</span>
                                 </div>
-                            </li>
-                        </ul>
+                                <h3 class="kz-info-title">Propiedad Intelectual</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Respetar los derechos de autor, marcas registradas y propiedad intelectual al utilizar el bot.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">report</span>
+                                </div>
+                                <h3 class="kz-info-title">Spam y Abuso</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                El spam, acoso, abuso o cualquier forma de comportamiento malicioso resultará en suspensión inmediata.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section id="contenido" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-file-shield"></i>
-                    <h2>Contenido y Comportamiento</h2>
+            <!-- Pagos -->
+            <section id="pagos" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">credit_card</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Pagos y Suscripciones</h2>
+                        <p class="kz-section-description">Políticas de facturación</p>
+                    </div>
                 </div>
-                <div class="section-content">
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-comment-slash"></i>
-                                <div>
-                                    <strong>Contenido Prohibido</strong>
-                                    <p>No se permite contenido ilegal, ofensivo, difamatorio o que viole derechos de terceros.</p>
+                <div class="kz-section-body">
+                    <p>Información importante sobre los pagos y suscripciones:</p>
+                    
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">account_balance_wallet</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Métodos de Pago</div>
+                                <p class="kz-list-description">Aceptamos diversos métodos de pago seguros. Toda la información financiera es procesada por proveedores certificados.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">calendar_today</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Suscripciones</div>
+                                <p class="kz-list-description">Las suscripciones se renuevan automáticamente. Puedes cancelar en cualquier momento antes de la renovación.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">all_inclusive</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Planes Permanentes</div>
+                                <p class="kz-list-description">Los planes permanentes requieren un pago único y proporcionan acceso de por vida a las funciones incluidas.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">trending_up</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Cambios de Precio</div>
+                                <p class="kz-list-description">Nos reservamos el derecho de modificar precios. Te notificaremos con 30 días de anticipación.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Reembolsos -->
+            <section id="reembolsos" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">sync_alt</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Política de Reembolsos</h2>
+                        <p class="kz-section-description">Condiciones para solicitar reembolsos</p>
+                    </div>
+                </div>
+                <div class="kz-section-body">
+                    <div class="kz-alert-box">
+                        <p><strong>Garantía de 14 días:</strong> Puedes solicitar un reembolso completo dentro de los primeros 14 días si no estás satisfecho con el servicio.</p>
+                    </div>
+                    
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">schedule</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Período de Reembolso</div>
+                                <p class="kz-list-description">Los reembolsos solo están disponibles dentro de los primeros 14 días. Después de este período, se evaluarán caso por caso.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">cancel</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Cancelaciones</div>
+                                <p class="kz-list-description">Puedes cancelar tu suscripción en cualquier momento. Mantendrás el acceso hasta el final del período pagado.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">do_not_disturb</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Exclusiones</div>
+                                <p class="kz-list-description">No se ofrecen reembolsos en caso de violación de términos o uso indebido del servicio.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">support_agent</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Proceso</div>
+                                <p class="kz-list-description">Contacta a soporte con tu información de compra. Las solicitudes se procesan en 7 días hábiles.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Limitaciones -->
+            <section id="limitaciones" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">info</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Limitaciones del Servicio</h2>
+                        <p class="kz-section-description">Alcance y disponibilidad</p>
+                    </div>
+                </div>
+                <div class="kz-section-body">
+                    <div class="kz-alert-box">
+                        <p>El servicio se proporciona "tal cual". No garantizamos disponibilidad 24/7 ni funcionamiento libre de errores.</p>
+                    </div>
+                    
+                    <div class="kz-info-grid">
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">cloud_off</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-copyright"></i>
-                                <div>
-                                    <strong>Propiedad Intelectual</strong>
-                                    <p>Respeta los derechos de autor y propiedad intelectual al usar el bot.</p>
+                                <h3 class="kz-info-title">Disponibilidad</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                El bot puede estar temporalmente no disponible por mantenimiento, actualizaciones o problemas técnicos.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">speed</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-bullhorn"></i>
-                                <div>
-                                    <strong>Spam y Abuso</strong>
-                                    <p>El spam, acoso o cualquier forma de abuso resultará en la suspensión del servicio.</p>
+                                <h3 class="kz-info-title">Límites de Uso</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Podemos implementar límites de velocidad y uso para garantizar un servicio equitativo para todos.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">update</span>
                                 </div>
-                            </li>
-                        </ul>
+                                <h3 class="kz-info-title">Actualizaciones</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Las funciones pueden cambiar, actualizarse o descontinuarse sin previo aviso.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section id="pagos" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-credit-card"></i>
-                    <h2>Pagos y Suscripciones</h2>
-                </div>
-                <div class="section-content">
-                    <p>A continuación se detallan nuestras políticas de pago:</p>
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-money-bill-wave"></i>
-                                <div>
-                                    <strong>Métodos de Pago</strong>
-                                    <p>Aceptamos pagos mediante tarjetas de crédito/débito, PayPal y otros métodos específicos indicados en nuestra página de pagos. Toda la información de pago es procesada de forma segura por nuestros proveedores de servicios de pago.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-calendar-check"></i>
-                                <div>
-                                    <strong>Suscripciones Anuales</strong>
-                                    <p>Las suscripciones anuales se cobran por adelantado para el período completo de 12 meses. Se renovarán automáticamente al final del período a menos que decidas cancelar la suscripción al menos 7 días antes de la fecha de renovación.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-infinity"></i>
-                                <div>
-                                    <strong>Planes Permanentes</strong>
-                                    <p>Los planes permanentes (de por vida) requieren un pago único y proporcionan acceso indefinido a las características incluidas en el momento de la compra. Las nuevas características agregadas posteriormente pueden requerir una actualización con costo adicional.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-chart-line"></i>
-                                <div>
-                                    <strong>Cambios en los Precios</strong>
-                                    <p>Nos reservamos el derecho de modificar nuestros precios en cualquier momento. Si hay un cambio en el precio de tu suscripción, te notificaremos con al menos 30 días de anticipación.</p>
-                                </div>
-                            </li>
-                        </ul>
+            <!-- Terminación -->
+            <section id="terminacion" class="kz-terms-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">exit_to_app</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Terminación del Servicio</h2>
+                        <p class="kz-section-description">Cómo termina el acceso al servicio</p>
                     </div>
                 </div>
-            </section>
-
-            <section id="reembolsos" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-rotate-left"></i>
-                    <h2>Política de Reembolsos</h2>
-                </div>
-                <div class="section-content">
-                    <div class="highlight-box">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                                <div>
-                                    <strong>Período de Reembolso</strong>
-                                    <p>Puedes solicitar un reembolso completo dentro de los primeros 14 días después de la compra si no estás satisfecho con nuestro servicio. Después de este período, los reembolsos serán evaluados caso por caso.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-calendar-xmark"></i>
-                                <div>
-                                    <strong>Cancelaciones</strong>
-                                    <p>Si cancelas tu suscripción anual antes de que finalice el período, no recibirás un reembolso proporcional por el tiempo restante, pero podrás seguir utilizando el servicio hasta el final del período pagado.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-ban"></i>
-                                <div>
-                                    <strong>Exclusiones</strong>
-                                    <p>No se ofrecen reembolsos para planes permanentes después del período inicial de 14 días. Tampoco se reembolsarán compras en caso de violación de estos términos de servicio o uso indebido del bot.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-message"></i>
-                                <div>
-                                    <strong>Proceso de Solicitud</strong>
-                                    <p>Para solicitar un reembolso, debes contactar a nuestro equipo de soporte con tu comprobante de compra e información de la cuenta. Las solicitudes serán procesadas en un plazo máximo de 7 días hábiles.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="limitaciones" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <h2>Limitaciones del Servicio</h2>
-                </div>
-                <div class="section-content">
-                    <div class="highlight-box">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-robot"></i>
-                                <div>
-                                    <strong>Disponibilidad</strong>
-                                    <p>No garantizamos un servicio ininterrumpido o libre de errores. El bot puede estar temporalmente no disponible por mantenimiento o actualizaciones.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-clock"></i>
-                                <div>
-                                    <strong>Límites de Uso</strong>
-                                    <p>Podemos implementar límites de uso para garantizar un servicio justo para todos los usuarios.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="kz-section-body">
+                    <p>El acceso al servicio puede terminar en las siguientes circunstancias:</p>
+                    
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">gavel</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Violación de Términos</div>
+                                <p class="kz-list-description">Nos reservamos el derecho de suspender o terminar el acceso por violación de estos términos.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">person_off</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Suspensión de Cuenta</div>
+                                <p class="kz-list-description">Las suspensiones pueden ser temporales o permanentes dependiendo de la gravedad de la infracción.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">how_to_reg</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Cancelación Voluntaria</div>
+                                <p class="kz-list-description">Puedes dejar de usar el servicio en cualquier momento eliminando el bot de tu servidor.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">cloud_done</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Conservación de Datos</div>
+                                <p class="kz-list-description">Tras la terminación, tus datos se conservarán según nuestra política de privacidad.</p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
             </section>
-
-            <section id="terminacion" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-door-closed"></i>
-                    <h2>Terminación del Servicio</h2>
-                </div>
-                <div class="section-content">
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-ban"></i>
-                                <div>
-                                    <strong>Suspensión de Servicio</strong>
-                                    <p>Nos reservamos el derecho de suspender o terminar el acceso al bot por violación de estos términos.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                                <div>
-                                    <strong>Cancelación</strong>
-                                    <p>Puedes dejar de usar nuestro servicio en cualquier momento, eliminando el bot de tu servidor.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
+        </main>
+    </div>
 </div>
 
 <script>
-// Optimized JavaScript
-document.addEventListener('DOMContentLoaded', function() {
-    // Scroll suave para enlaces internos
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            // Actualizar clases activas
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            this.classList.add('active');
-
-            // Scroll suave
-            window.scrollTo({
-                top: targetSection.offsetTop - 100,
-                behavior: 'smooth'
-            });
-        });
-    });
-
-    // Intersection Observer para secciones
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                const id = entry.target.getAttribute('id');
-                
-                // Actualizar navegación
-                document.querySelectorAll('.nav-item').forEach(item => {
-                    item.classList.remove('active');
-                    if (item.getAttribute('href') === `#${id}`) {
-                        item.classList.add('active');
-                    }
-                });
-            }
-        });
-    }, {
-        rootMargin: '-10% 0px -20% 0px',
-        threshold: 0.1
-    });
-
-    // Observar todas las secciones
-    document.querySelectorAll('.privacy-section').forEach((section) => {
-        sectionObserver.observe(section);
-    });
-
-    // Navegación sticky
-    let lastScroll = 0;
-    const nav = document.querySelector('.privacy-navigation');
-    
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
+// Navegación suave
+document.querySelectorAll('.kz-nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
         
-        // Solo aplicar efecto después de 100px de scroll
-        if (currentScroll > 100) {
-            if (currentScroll > lastScroll) {
-                nav.style.transform = 'translateY(-100%)';
-            } else {
-                nav.style.transform = 'translateY(0)';
-            }
+        document.querySelectorAll('.kz-nav-link').forEach(l => l.classList.remove('kz-active'));
+        this.classList.add('kz-active');
+        
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        
-        lastScroll = currentScroll;
     });
-
-    // Efecto Ripple para botones
-    document.querySelectorAll('.nav-item').forEach(button => {
-        button.addEventListener('click', function(e) {
-            const rect = button.getBoundingClientRect();
-            const ripple = document.createElement('span');
-            
-            const size = Math.max(rect.width, rect.height);
-            ripple.style.width = ripple.style.height = `${size}px`;
-            
-            ripple.classList.add('ripple');
-            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
-            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
-            
-            button.appendChild(ripple);
-            
-            setTimeout(() => ripple.remove(), 600);
-        });
-    });
-
-    // Inicialmente hacer visible la primera sección
-    document.querySelector('#uso.privacy-section').classList.add('visible');
 });
+
+// Actualizar navegación en scroll
+const sections = document.querySelectorAll('.kz-terms-section');
+const navLinks = document.querySelectorAll('.kz-nav-link');
+
+const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                link.classList.remove('kz-active');
+                if (link.getAttribute('href') === `#${id}`) {
+                    link.classList.add('kz-active');
+                }
+            });
+        }
+    });
+}, observerOptions);
+
+sections.forEach(section => observer.observe(section));
+
+// Inicializar Material Icons
+if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+}
 </script>
 
 <%- include("partials/footer") %>

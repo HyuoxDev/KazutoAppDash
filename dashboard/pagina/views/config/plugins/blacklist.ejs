@@ -1,0 +1,795 @@
+<%- include("../../partials/header", { title: "Blacklist" }) %>
+
+<style>
+:root {
+  --kzbl-primary: #5865F2;
+  --kzbl-accent: #EB459E;
+  --kzbl-bg: #0a0a0f;
+  --kzbl-surface: #1a1b26;
+  --kzbl-surface-2: #1f2030;
+  --kzbl-text: #ffffff;
+  --kzbl-text-muted: #a0a0b0;
+  --kzbl-success: #43b581;
+  --kzbl-warning: #f39c12;
+  --kzbl-danger: #e74c3c;
+  --kzbl-gradient: linear-gradient(135deg, #5865F2 0%, #7289da 100%);
+}
+[data-theme="light"] {
+  --kzbl-bg: #f5f5f7;
+  --kzbl-surface: #ffffff;
+  --kzbl-surface-2: #f0f1f7;
+  --kzbl-text: #1a1a1a;
+  --kzbl-text-muted: #666;
+}
+body {
+  background: var(--kzbl-bg) !important;
+  color: var(--kzbl-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif !important;
+}
+.kzbl-page { min-height: 100vh; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+.kzbl-background { 
+  position: fixed; 
+  inset: 0; 
+  background:
+    radial-gradient(circle at 20% 30%, rgba(88,101,242,.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(235,69,158,.08) 0%, transparent 50%);
+  animation: kzbl-bgpulse 15s ease-in-out infinite; 
+  pointer-events: none; 
+  z-index: 0; 
+}
+@keyframes kzbl-bgpulse { 0%,100%{opacity:.6}50%{opacity:1} }
+.kzbl-container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+
+.kzbl-header { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center; margin-bottom: 1.8rem; }
+.kzbl-guild-icon { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; border: 3px solid var(--kzbl-primary); box-shadow: 0 12px 30px rgba(88,101,242,.4); }
+.kzbl-guild-info h1 { 
+  margin:0; 
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem); 
+  font-weight: 900;
+  background: var(--kzbl-gradient); 
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+  background-clip: text; 
+}
+.kzbl-guild-info p { margin:.2rem 0 0; color: var(--kzbl-text-muted); }
+
+.kzbl-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin: 1.5rem 0 1rem; }
+.kzbl-card { background: var(--kzbl-surface); border: 2px solid rgba(255,255,255,.06); border-radius: 16px; padding: 1rem; position: relative; overflow: hidden; }
+.kzbl-card h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.kzbl-form { display: grid; grid-template-columns: 1fr 2fr auto; gap: .6rem; align-items: center; }
+.kzbl-input { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 2px solid rgba(255,255,255,.08); background: var(--kzbl-surface-2); color: var(--kzbl-text); }
+.kzbl-input.invalid { border-color: var(--kzbl-danger); animation: shake .3s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)} }
+
+.kzbl-btn { display: inline-flex; align-items: center; justify-content: center; gap:.5rem; padding:.9rem 1.2rem; border-radius:12px; font-weight:700; border:none; cursor:pointer; transition:all .25s; }
+.kzbl-btn-primary { background: var(--kzbl-gradient); color:#fff; box-shadow:0 8px 18px rgba(88,101,242,.35); }
+.kzbl-btn-danger { background: rgba(231,76,60,.15); color:#ffb0aa; border: 2px solid rgba(231,76,60,.35); }
+.kzbl-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.kzbl-btn:disabled { opacity:.5; cursor:not-allowed; }
+.kzbl-note { color: var(--kzbl-text-muted); font-size: .9rem; margin-top: .4rem; }
+
+.kzbl-tools { display:grid; grid-template-columns: 1fr auto; gap:1rem; margin:1rem 0 1.2rem; }
+.kzbl-search { position: relative; }
+.kzbl-search input { width:100%; padding:.9rem 1rem .9rem 3rem; border-radius:12px; border:2px solid rgba(255,255,255,.08); background: var(--kzbl-surface); color: var(--kzbl-text); }
+.kzbl-search i { position:absolute; left:.9rem; top:50%; transform:translateY(-50%); color: var(--kzbl-primary); }
+.kzbl-stats { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; color: var(--kzbl-text-muted); }
+
+.kzbl-list { display:grid; gap:.8rem; }
+.kzbl-row { display:grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.2fr auto; gap:.6rem; align-items:center; padding:.9rem; border-radius:12px; background: var(--kzbl-surface); border: 2px solid rgba(255,255,255,.06); }
+.kzbl-head { font-weight:800; color: var(--kzbl-text-muted); background:transparent; border-color:transparent; }
+.kzbl-user, .kzbl-reason, .kzbl-mod, .kzbl-date { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kzbl-date code { color: var(--kzbl-text-muted); }
+
+.kzbl-empty { text-align: center; padding: 3rem 2rem; background: var(--kzbl-surface); border: 2px solid rgba(255,255,255,.06); border-radius: 16px; }
+.kzbl-empty h3 { margin: .6rem 0; font-size: 1.3rem; }
+.kzbl-empty p { color: var(--kzbl-text-muted); }
+
+.kzbl-pagination { margin-top:1.5rem; display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center; align-items:center; }
+.kzbl-pagebtn { 
+  min-width: 42px; 
+  padding:.7rem .9rem; 
+  border-radius:10px; 
+  border:2px solid rgba(255,255,255,.08); 
+  background: var(--kzbl-surface); 
+  color: var(--kzbl-text); 
+  cursor:pointer; 
+  font-weight:700; 
+  transition: all .2s;
+}
+.kzbl-pagebtn.active { 
+  border-color: var(--kzbl-primary); 
+  background: rgba(88,101,242,.15);
+  color: var(--kzbl-primary);
+}
+.kzbl-pagebtn:hover:not(:disabled) { 
+  border-color: var(--kzbl-primary); 
+  transform: translateY(-2px);
+}
+.kzbl-pagebtn:disabled { 
+  opacity:.4; 
+  cursor:not-allowed; 
+}
+.kzbl-pagebtn i { 
+  font-size: .9rem; 
+}
+.kzbl-page-dots {
+  padding: .7rem .5rem;
+  color: var(--kzbl-text-muted);
+  font-weight: 700;
+}
+.kzbl-page-jumper {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: .6rem;
+}
+.kzbl-page-jumper span {
+  color: var(--kzbl-text-muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.kzbl-page-jumper input {
+  width: 60px;
+  padding: .6rem .7rem;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,.08);
+  background: var(--kzbl-surface-2);
+  color: var(--kzbl-text);
+  text-align: center;
+  font-weight: 700;
+  transition: border-color .2s;
+}
+.kzbl-page-jumper input:focus {
+  outline: none;
+  border-color: var(--kzbl-primary);
+}
+.kzbl-page-jumper button {
+  min-width: auto;
+  padding: .6rem .8rem;
+  font-size: .85rem;
+}
+
+.kzbl-toasts { position: fixed; top: 20px; right: 20px; display: grid; gap: .6rem; z-index: 9999; pointer-events:none; }
+.kzbl-toast { 
+  min-width: 260px; 
+  padding: .9rem 1rem; 
+  border-radius: 12px; 
+  border: 2px solid rgba(255,255,255,.08); 
+  background: rgba(26,27,38,.98); 
+  color: var(--kzbl-text); 
+  box-shadow: 0 12px 30px rgba(0,0,0,.4); 
+  display: flex; 
+  align-items: flex-start; 
+  gap: .6rem; 
+  animation: toastIn .3s ease; 
+  pointer-events:auto;
+  backdrop-filter:blur(12px);
+}
+.kzbl-toast.success { border-color: rgba(67,181,129,.6); }
+.kzbl-toast.error { border-color: rgba(231,76,60,.6); }
+@keyframes toastIn { from { opacity: 0; transform: translateX(100%);} to { opacity: 1; transform: translateX(0);} }
+
+.kzbl-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; z-index: 9998; backdrop-filter:blur(4px); }
+.kzbl-modal { width: min(520px, 92vw); background: var(--kzbl-surface); border: 2px solid rgba(255,255,255,.06); border-radius: 16px; padding: 1.2rem; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: modalIn .2s ease; }
+.kzbl-modal h3 { margin: 0 0 .6rem; font-size:1.3rem; }
+.kzbl-modal p { color: var(--kzbl-text-muted); margin: 0 0 1rem; }
+.kzbl-modal-actions { display: flex; gap: .6rem; justify-content: flex-end; }
+@keyframes modalIn { from { opacity: 0; transform: scale(.95);} to { opacity: 1; transform: scale(1);} }
+
+@media (max-width: 1024px) {
+  .kzbl-actions { grid-template-columns: 1fr; }
+  .kzbl-form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .kzbl-page { padding: 5rem 1rem 3rem; }
+  .kzbl-header { grid-template-columns: 1fr; text-align: center; }
+  .kzbl-guild-icon { margin: 0 auto; }
+  .kzbl-row { grid-template-columns: 1.6fr 1.4fr 1fr auto; }
+  .kzbl-date { display: none; }
+  .kzbl-toasts { right:10px; left:10px; }
+  .kzbl-pagination { gap: .4rem; }
+  .kzbl-page-jumper { margin-left: 0; margin-top: .4rem; }
+}
+</style>
+
+<div class="kzbl-background"></div>
+<div class="kzbl-toasts" id="toasts"></div>
+
+<div class="kzbl-modal-backdrop" id="confirmModal">
+  <div class="kzbl-modal">
+    <h3 id="modalTitle">Confirmar acción</h3>
+    <p id="modalMessage">¿Seguro que deseas continuar?</p>
+    <div class="kzbl-modal-actions">
+      <button class="kzbl-btn" id="modalCancel"><i class="fas fa-times"></i><span>Cancelar</span></button>
+      <button class="kzbl-btn kzbl-btn-danger" id="modalOk"><i class="fas fa-trash"></i><span>Confirmar</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="kzbl-page">
+  <div class="kzbl-container">
+    <div class="kzbl-header">
+      <img src="<%= guild.iconURL || 'https://cdn.discordapp.com/embed/avatars/0.png' %>" class="kzbl-guild-icon" alt="Guild Icon" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+      <div class="kzbl-guild-info">
+        <h1>Blacklist · <%= guild.name %></h1>
+        <p>ID: <code><%= guild.id %></code></p>
+      </div>
+    </div>
+
+    <div class="kzbl-actions">
+      <div class="kzbl-card">
+        <h3>🚫 Banear usuario</h3>
+        <div class="kzbl-form">
+          <input class="kzbl-input" id="banUserId" type="text" placeholder="ID del usuario" autocomplete="off">
+          <input class="kzbl-input" id="banReason" type="text" placeholder="Razón del baneo" autocomplete="off">
+          <button type="button" id="banBtn" class="kzbl-btn kzbl-btn-primary"><i class="fas fa-plus"></i><span>Agregar</span></button>
+        </div>
+        <div class="kzbl-note">Puedes agregar usuarios aunque no estén presentes en el servidor.</div>
+      </div>
+
+      <div class="kzbl-card">
+        <h3>✅ Desbanear usuario</h3>
+        <div class="kzbl-form">
+          <input class="kzbl-input" id="unbanUserId" type="text" placeholder="ID del usuario" autocomplete="off">
+          <div></div>
+          <button type="button" id="unbanBtn" class="kzbl-btn kzbl-btn-danger"><i class="fas fa-minus"></i><span>Remover</span></button>
+        </div>
+        <div class="kzbl-note">Remueve a un usuario de la lista negra por su ID.</div>
+      </div>
+    </div>
+
+    <div class="kzbl-tools">
+      <div class="kzbl-search">
+        <i class="fas fa-search"></i>
+        <input id="searchInput" type="text" placeholder="Buscar por usuario, moderador o razón...">
+      </div>
+      <div class="kzbl-stats">
+        <span>Total: <strong id="totalItems"><%= pagination.totalItems %></strong></span>
+        <span>· Página <strong id="currentPage"><%= pagination.currentPage %></strong>/<strong id="totalPages"><%= pagination.totalPages %></strong></span>
+      </div>
+    </div>
+
+    <div class="kzbl-row kzbl-head">
+      <div>Usuario</div>
+      <div>Razón</div>
+      <div>Moderador</div>
+      <div class="kzbl-date">Fecha</div>
+      <div>Acciones</div>
+    </div>
+
+    <div id="listContainer" class="kzbl-list">
+      <% if (blacklist && blacklist.length) { %>
+        <% blacklist.forEach(function(item){ %>
+          <div class="kzbl-row" data-user="<%= String(item.username || item.userId || '').toLowerCase().replace(/['"]/g, '') %>" data-mod="<%= String(item.moderator || item.moderatorId || '').toLowerCase().replace(/['"]/g, '') %>" data-reason="<%= String(item.reason || '').toLowerCase().replace(/['"]/g, '') %>">
+            <div class="kzbl-user">
+              <strong><%= item.username || item.userId %></strong>
+              <div class="kzbl-note"><%= item.userId %></div>
+            </div>
+            <div class="kzbl-reason"><%= item.reason %></div>
+            <div class="kzbl-mod"><%= item.moderator || item.moderatorId %></div>
+            <div class="kzbl-date"><code><%= item.createdAt ? new Date(item.createdAt).toLocaleString('es') : '' %></code></div>
+            <div>
+              <button class="kzbl-btn kzbl-btn-danger kzbl-delete-btn" data-uid="<%= item.userId %>"><i class="fas fa-trash"></i><span>Eliminar</span></button>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="kzbl-empty">
+          <i class="fas fa-list-ul" style="font-size:2rem;color:var(--kzbl-primary)"></i>
+          <h3>Lista vacía</h3>
+          <p>No hay usuarios en la lista negra.</p>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (pagination.totalPages > 1) { %>
+    <div class="kzbl-pagination" id="paginationContainer">
+      <!-- Paginación generada dinámicamente -->
+    </div>
+    <% } %>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var CONFIG = {
+    lang: '<%= req.language || "es" %>',
+    guildId: '<%= guild.id %>',
+    initialPage: <%= pagination.currentPage %>,
+    initialTotal: <%= pagination.totalPages %>
+  };
+
+  var BL = {
+    modal: null,
+    pendingId: null,
+
+    init: function() {
+      this.modal = document.getElementById('confirmModal');
+      this.bindEvents();
+      this.renderPagination(CONFIG.initialPage, CONFIG.initialTotal);
+    },
+
+    bindEvents: function() {
+      var self = this;
+      
+      var banBtn = document.getElementById('banBtn');
+      if (banBtn) {
+        banBtn.addEventListener('click', function() { self.ban(); });
+      }
+
+      var unbanBtn = document.getElementById('unbanBtn');
+      if (unbanBtn) {
+        unbanBtn.addEventListener('click', function() { self.unban(); });
+      }
+
+      var searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) { self.search(e.target.value); });
+      }
+
+      var modalCancel = document.getElementById('modalCancel');
+      if (modalCancel) {
+        modalCancel.addEventListener('click', function() { self.closeModal(); });
+      }
+
+      var modalOk = document.getElementById('modalOk');
+      if (modalOk) {
+        modalOk.addEventListener('click', function() { self.confirmUnban(); });
+      }
+
+      if (this.modal) {
+        this.modal.addEventListener('click', function(e) {
+          if (e.target === self.modal) self.closeModal();
+        });
+      }
+
+      this.bindDeleteButtons();
+    },
+
+    bindDeleteButtons: function() {
+      var self = this;
+      var deleteButtons = document.querySelectorAll('.kzbl-delete-btn');
+      deleteButtons.forEach(function(btn) {
+        btn.removeEventListener('click', btn._deleteHandler);
+        btn._deleteHandler = function() {
+          self.openModal(this.getAttribute('data-uid'));
+        };
+        btn.addEventListener('click', btn._deleteHandler);
+      });
+    },
+
+    renderPagination: function(currentPage, totalPages) {
+      var self = this;
+      var container = document.getElementById('paginationContainer');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      // Botón primera página
+      var firstBtn = this.createPageButton('<i class="fas fa-angle-double-left"></i>', 1, currentPage === 1);
+      firstBtn.title = 'Primera página';
+      container.appendChild(firstBtn);
+
+      // Botón anterior
+      var prevBtn = this.createPageButton('<i class="fas fa-angle-left"></i>', currentPage - 1, currentPage === 1);
+      prevBtn.title = 'Página anterior';
+      container.appendChild(prevBtn);
+
+      // Rango de páginas a mostrar
+      var range = this.getPageRange(currentPage, totalPages);
+      
+      if (range.start > 1) {
+        container.appendChild(this.createPageButton('1', 1, false));
+        if (range.start > 2) {
+          container.appendChild(this.createDots());
+        }
+      }
+
+      for (var i = range.start; i <= range.end; i++) {
+        var btn = this.createPageButton(String(i), i, false);
+        if (i === currentPage) btn.classList.add('active');
+        container.appendChild(btn);
+      }
+
+      if (range.end < totalPages) {
+        if (range.end < totalPages - 1) {
+          container.appendChild(this.createDots());
+        }
+        container.appendChild(this.createPageButton(String(totalPages), totalPages, false));
+      }
+
+      // Botón siguiente
+      var nextBtn = this.createPageButton('<i class="fas fa-angle-right"></i>', currentPage + 1, currentPage === totalPages);
+      nextBtn.title = 'Página siguiente';
+      container.appendChild(nextBtn);
+
+      // Botón última página
+      var lastBtn = this.createPageButton('<i class="fas fa-angle-double-right"></i>', totalPages, currentPage === totalPages);
+      lastBtn.title = 'Última página';
+      container.appendChild(lastBtn);
+
+      // Input para ir a página específica
+      var jumper = document.createElement('div');
+      jumper.className = 'kzbl-page-jumper';
+      jumper.innerHTML = 
+        '<span>Ir a:</span>' +
+        '<input type="number" id="pageJumpInput" min="1" max="' + totalPages + '" placeholder="' + currentPage + '">' +
+        '<button class="kzbl-btn kzbl-btn-primary kzbl-pagebtn" id="pageJumpBtn"><i class="fas fa-arrow-right"></i></button>';
+      container.appendChild(jumper);
+
+      // Bind eventos
+      var jumpInput = document.getElementById('pageJumpInput');
+      var jumpBtn = document.getElementById('pageJumpBtn');
+      
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', function() {
+          var page = parseInt(jumpInput.value);
+          if (page >= 1 && page <= totalPages) {
+            self.loadPage(page);
+          } else {
+            self.toast('Página inválida (1-' + totalPages + ')', 'error');
+          }
+        });
+      }
+
+      if (jumpInput) {
+        jumpInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            jumpBtn.click();
+          }
+        });
+      }
+    },
+
+    createPageButton: function(html, page, disabled) {
+      var self = this;
+      var btn = document.createElement('button');
+      btn.className = 'kzbl-pagebtn';
+      btn.innerHTML = html;
+      btn.disabled = disabled;
+      btn.setAttribute('data-page', page);
+      
+      if (!disabled) {
+        btn.addEventListener('click', function() {
+          self.loadPage(page);
+        });
+      }
+      
+      return btn;
+    },
+
+    createDots: function() {
+      var dots = document.createElement('span');
+      dots.className = 'kzbl-page-dots';
+      dots.textContent = '...';
+      return dots;
+    },
+
+    getPageRange: function(current, total) {
+      var delta = 2;
+      var range = { start: 1, end: total };
+      
+      if (total <= 7) {
+        return range;
+      }
+
+      range.start = Math.max(2, current - delta);
+      range.end = Math.min(total - 1, current + delta);
+
+      if (current - delta <= 2) {
+        range.end = Math.min(total - 1, 5);
+      }
+      
+      if (current + delta >= total - 1) {
+        range.start = Math.max(2, total - 4);
+      }
+
+      return range;
+    },
+
+    toast: function(msg, type) {
+      var toasts = document.getElementById('toasts');
+      var el = document.createElement('div');
+      el.className = 'kzbl-toast ' + (type || 'success');
+      el.innerHTML = '<i class="fas fa-' + (type === 'error' ? 'times' : 'check') + '-circle"></i><div>' + this.esc(msg) + '</div>';
+      toasts.appendChild(el);
+      setTimeout(function() {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(100%)';
+        setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+      }, 3500);
+    },
+
+    esc: function(s) {
+      var div = document.createElement('div');
+      div.textContent = s || '';
+      return div.innerHTML;
+    },
+
+    validId: function(id) {
+      return /^\d{17,19}$/.test(id);
+    },
+
+    addRowToList: function(item) {
+      var listContainer = document.getElementById('listContainer');
+      var empty = listContainer.querySelector('.kzbl-empty');
+      if (empty) empty.parentNode.removeChild(empty);
+
+      var row = document.createElement('div');
+      row.className = 'kzbl-row';
+      row.setAttribute('data-user', String(item.username || item.userId || '').toLowerCase());
+      row.setAttribute('data-mod', String(item.moderator || item.moderatorId || '').toLowerCase());
+      row.setAttribute('data-reason', String(item.reason || '').toLowerCase());
+      row.innerHTML = 
+        '<div class="kzbl-user"><strong>' + this.esc(item.username || item.userId) + '</strong><div class="kzbl-note">' + this.esc(item.userId) + '</div></div>' +
+        '<div class="kzbl-reason">' + this.esc(item.reason) + '</div>' +
+        '<div class="kzbl-mod">' + this.esc(item.moderator || item.moderatorId) + '</div>' +
+        '<div class="kzbl-date"><code>' + (item.createdAt ? new Date(item.createdAt).toLocaleString('es') : '') + '</code></div>' +
+        '<div><button class="kzbl-btn kzbl-btn-danger kzbl-delete-btn" data-uid="' + this.esc(item.userId) + '"><i class="fas fa-trash"></i><span>Eliminar</span></button></div>';
+      
+      listContainer.insertBefore(row, listContainer.firstChild);
+      this.bindDeleteButtons();
+      this.updateStats(1);
+    },
+
+    removeRowFromList: function(userId) {
+      var self = this;
+      var rows = document.querySelectorAll('.kzbl-row:not(.kzbl-head)');
+      var removed = false;
+      rows.forEach(function(row) {
+        var btn = row.querySelector('[data-uid="' + userId + '"]');
+        if (btn) {
+          row.parentNode.removeChild(row);
+          removed = true;
+        }
+      });
+      
+      if (removed) {
+        this.updateStats(-1);
+        var listContainer = document.getElementById('listContainer');
+        var remainingRows = listContainer.querySelectorAll('.kzbl-row:not(.kzbl-head)');
+        
+        if (remainingRows.length === 0) {
+          var currentPageEl = document.getElementById('currentPage');
+          var currentPage = currentPageEl ? parseInt(currentPageEl.textContent) : 1;
+          
+          if (currentPage > 1) {
+            setTimeout(function() {
+              self.loadPage(currentPage - 1);
+            }, 800);
+          } else {
+            listContainer.innerHTML = 
+              '<div class="kzbl-empty">' +
+              '<i class="fas fa-list-ul" style="font-size:2rem;color:var(--kzbl-primary)"></i>' +
+              '<h3>Lista vacía</h3>' +
+              '<p>No hay usuarios en la lista negra.</p>' +
+              '</div>';
+          }
+        }
+      }
+    },
+
+    updateStats: function(delta) {
+      var totalEl = document.getElementById('totalItems');
+      if (totalEl) {
+        var current = parseInt(totalEl.textContent) || 0;
+        totalEl.textContent = Math.max(0, current + delta);
+      }
+    },
+
+    updatePagination: function(pagination) {
+      var currentPageEl = document.getElementById('currentPage');
+      var totalPagesEl = document.getElementById('totalPages');
+      var totalItemsEl = document.getElementById('totalItems');
+      
+      if (currentPageEl) currentPageEl.textContent = pagination.currentPage;
+      if (totalPagesEl) totalPagesEl.textContent = pagination.totalPages;
+      if (totalItemsEl) totalItemsEl.textContent = pagination.totalItems;
+
+      this.renderPagination(pagination.currentPage, pagination.totalPages);
+    },
+
+    loadPage: function(page) {
+      var self = this;
+      var listContainer = document.getElementById('listContainer');
+      listContainer.style.opacity = '0.5';
+
+      fetch('/' + CONFIG.lang + '/dashboard/' + CONFIG.guildId + '/blacklist/list?page=' + page + '&limit=10', {
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (!d.success) throw new Error('Error al cargar');
+
+        listContainer.innerHTML = '';
+
+        if (d.items.length > 0) {
+          d.items.forEach(function(item) {
+            var row = document.createElement('div');
+            row.className = 'kzbl-row';
+            row.setAttribute('data-user', String(item.username || item.userId || '').toLowerCase());
+            row.setAttribute('data-mod', String(item.moderator || item.moderatorId || '').toLowerCase());
+            row.setAttribute('data-reason', String(item.reason || '').toLowerCase());
+            row.innerHTML = 
+              '<div class="kzbl-user"><strong>' + self.esc(item.username || item.userId) + '</strong><div class="kzbl-note">' + self.esc(item.userId) + '</div></div>' +
+              '<div class="kzbl-reason">' + self.esc(item.reason) + '</div>' +
+              '<div class="kzbl-mod">' + self.esc(item.moderator || item.moderatorId) + '</div>' +
+              '<div class="kzbl-date"><code>' + (item.createdAt ? new Date(item.createdAt).toLocaleString('es') : '') + '</code></div>' +
+              '<div><button class="kzbl-btn kzbl-btn-danger kzbl-delete-btn" data-uid="' + self.esc(item.userId) + '"><i class="fas fa-trash"></i><span>Eliminar</span></button></div>';
+            listContainer.appendChild(row);
+          });
+          self.bindDeleteButtons();
+        } else {
+          listContainer.innerHTML = '<div class="kzbl-empty"><i class="fas fa-list-ul" style="font-size:2rem;color:var(--kzbl-primary)"></i><h3>Lista vacía</h3><p>No hay usuarios en la lista negra.</p></div>';
+        }
+
+        self.updatePagination(d.pagination);
+        listContainer.style.opacity = '1';
+      })
+      .catch(function(e) {
+        self.toast('Error al cargar página', 'error');
+        listContainer.style.opacity = '1';
+      });
+    },
+
+    ban: function() {
+      var self = this;
+      var uidInp = document.getElementById('banUserId');
+      var reaInp = document.getElementById('banReason');
+      var uid = uidInp.value.trim();
+      var rea = reaInp.value.trim();
+
+      if (!this.validId(uid)) {
+        uidInp.classList.add('invalid');
+        this.toast('ID inválido (17-19 dígitos)', 'error');
+        setTimeout(function() { uidInp.classList.remove('invalid'); }, 400);
+        return;
+      }
+      if (!rea || rea.length < 3) {
+        reaInp.classList.add('invalid');
+        this.toast('Razón muy corta (mín. 3 caracteres)', 'error');
+        setTimeout(function() { reaInp.classList.remove('invalid'); }, 400);
+        return;
+      }
+
+      var btn = document.getElementById('banBtn');
+      btn.disabled = true;
+      var orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Procesando...</span>';
+
+      fetch('/' + CONFIG.lang + '/dashboard/' + CONFIG.guildId + '/blacklist/ban', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({userId: uid, reason: rea})
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (!d.success) throw new Error(d.error || 'Error');
+        self.toast(d.message || 'Usuario añadido', 'success');
+        
+        self.addRowToList({
+          userId: uid,
+          username: 'Usuario ' + uid,
+          reason: rea,
+          moderator: 'Tú',
+          moderatorId: 'current',
+          createdAt: new Date().toISOString()
+        });
+        
+        uidInp.value = '';
+        reaInp.value = '';
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      })
+      .catch(function(e) {
+        self.toast(e.message || 'Error', 'error');
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      });
+    },
+
+    unban: function() {
+      var self = this;
+      var uidInp = document.getElementById('unbanUserId');
+      var uid = uidInp.value.trim();
+
+      if (!this.validId(uid)) {
+        uidInp.classList.add('invalid');
+        this.toast('ID inválido', 'error');
+        setTimeout(function() { uidInp.classList.remove('invalid'); }, 400);
+        return;
+      }
+
+      var btn = document.getElementById('unbanBtn');
+      btn.disabled = true;
+      var orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Procesando...</span>';
+
+      fetch('/' + CONFIG.lang + '/dashboard/' + CONFIG.guildId + '/blacklist/unban', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({userId: uid})
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (!d.success) throw new Error(d.error || 'Error');
+        self.toast(d.message || 'Usuario removido', 'success');
+        
+        self.removeRowFromList(uid);
+        
+        uidInp.value = '';
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      })
+      .catch(function(e) {
+        self.toast(e.message || 'Error', 'error');
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      });
+    },
+
+    openModal: function(userId) {
+      this.pendingId = String(userId);
+      document.getElementById('modalTitle').textContent = 'Confirmar eliminación';
+      document.getElementById('modalMessage').textContent = '¿Remover este usuario de la blacklist?';
+      this.modal.style.display = 'flex';
+    },
+
+    closeModal: function() {
+      this.modal.style.display = 'none';
+      this.pendingId = null;
+    },
+
+    confirmUnban: function() {
+      var self = this;
+      if (!this.pendingId) return;
+      var btn = document.getElementById('modalOk');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Procesando...</span>';
+
+      fetch('/' + CONFIG.lang + '/dashboard/' + CONFIG.guildId + '/blacklist/unban', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({userId: this.pendingId})
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (!d.success) throw new Error(d.error || 'Error');
+        self.toast(d.message || 'Usuario removido', 'success');
+        
+        self.removeRowFromList(self.pendingId);
+        
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-trash"></i><span>Confirmar</span>';
+        self.closeModal();
+      })
+      .catch(function(e) {
+        self.toast(e.message || 'Error', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-trash"></i><span>Confirmar</span>';
+        self.closeModal();
+      });
+    },
+
+    search: function(query) {
+      var q = query.trim().toLowerCase();
+      var rows = document.querySelectorAll('.kzbl-row:not(.kzbl-head)');
+      rows.forEach(function(r) {
+        var u = r.getAttribute('data-user') || '';
+        var m = r.getAttribute('data-mod') || '';
+        var re = r.getAttribute('data-reason') || '';
+        r.style.display = !q || u.indexOf(q) > -1 || m.indexOf(q) > -1 || re.indexOf(q) > -1 ? '' : 'none';
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { BL.init(); });
+  } else {
+    BL.init();
+  }
+})();
+</script>
+
+<%- include("../../partials/footer") %>

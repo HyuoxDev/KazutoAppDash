@@ -1,506 +1,769 @@
-<%- include("partials/header", { bot, user, path, title: "Sistema de Soporte" }) %>
+<%- include("partials/header", { title: "Soporte" }) %>
 
 <style>
 :root {
-    --primary: #5865F2;
-    --secondary: #57F287;
-    --dark: #110f0f;
-    --card-bg: #1a1919;
-    --surface: #1e1e1e;
-    --text: #FFFFFF;
-    --text-muted: #B9BBBE;
-    --hover: rgba(88, 101, 242, 0.1);
-    --danger: #ED4245;
-    --success: #57F287;
-    --warning: #FEE75C;
+  --ticket-primary: #6366f1;
+  --ticket-primary-light: #818cf8;
+  --ticket-bg: #0f0f14;
+  --ticket-surface: #1a1a22;
+  --ticket-surface-elevated: #222230;
+  --ticket-border: rgba(255,255,255,.06);
+  --ticket-text: #e4e4e7;
+  --ticket-text-muted: #a1a1aa;
+  --ticket-success: #10b981;
+  --ticket-danger: #ef4444;
 }
 
-.support-container {
-    background-color: var(--dark);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    padding: 2rem;
-    margin-top: 80px;
+* { box-sizing: border-box; }
+body { background: var(--ticket-bg)!important; color: var(--ticket-text)!important; margin: 0; padding: 0; }
+
+.ticket-page { 
+  min-height: 100vh; 
+  padding: 5rem 2rem 3rem; 
+  max-width: 1400px; 
+  margin: 0 auto; 
 }
 
-.support-header {
-    text-align: center;
-    margin-bottom: 3rem;
+/* Header */
+.ticket-header { 
+  text-align: center; 
+  margin-bottom: 2.5rem; 
+  animation: fadeIn .8s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ticket-badge {
+  display: inline-block;
+  padding: .5rem 1.2rem;
+  background: rgba(99,102,241,.08);
+  color: var(--ticket-primary);
+  border-radius: 50px;
+  font-size: .85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(99,102,241,.15);
+}
+.ticket-title { 
+  font-size: clamp(1.8rem, 5vw, 2.8rem); 
+  font-weight: 800; 
+  margin-bottom: .6rem; 
+  color: var(--ticket-text);
+  letter-spacing: -.02em;
+}
+.ticket-subtitle { 
+  color: var(--ticket-text-muted); 
+  font-size: clamp(.95rem, 2vw, 1.05rem);
+  line-height: 1.6;
+  padding: 0 1rem;
 }
 
-.support-header h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
+/* Toolbar */
+.ticket-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  align-items: center;
 }
 
-.support-header p {
-    color: var(--text-muted);
-    font-size: 1.1rem;
+.ticket-search {
+  position: relative;
+}
+.ticket-search input {
+  width: 100%;
+  padding: 1rem 3.5rem 1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--ticket-border);
+  background: var(--ticket-surface);
+  color: var(--ticket-text);
+  outline: none;
+  transition: all .3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  font-size: .95rem;
+}
+.ticket-search input:focus {
+  border-color: var(--ticket-primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08);
+}
+.ticket-search input::placeholder { color: var(--ticket-text-muted); }
+.ticket-search i {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ticket-text-muted);
+  font-size: 1rem;
 }
 
-.support-grid {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 2rem;
+.ticket-filter {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.ticket-filter-btn {
+  padding: .7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--ticket-surface);
+  border: 1px solid var(--ticket-border);
+  color: var(--ticket-text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .85rem;
+  transition: all .3s ease;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.ticket-filter-btn:hover {
+  border-color: var(--ticket-primary);
+  color: var(--ticket-text);
+  transform: translateY(-1px);
+}
+.ticket-filter-btn.active {
+  background: var(--ticket-primary);
+  color: #fff;
+  border-color: var(--ticket-primary);
+  box-shadow: 0 4px 12px rgba(99,102,241,.25);
 }
 
-.ticket-form-container {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 2rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+.ticket-create-btn {
+  display: inline-flex; 
+  align-items: center; 
+  gap: .6rem; 
+  padding: .8rem 1.4rem;
+  border-radius: 12px; 
+  background: var(--ticket-primary); 
+  color: #fff; 
+  font-weight: 700;
+  font-size: .9rem;
+  border: none; 
+  cursor: pointer; 
+  transition: all .35s ease; 
+  box-shadow: 0 4px 12px rgba(99,102,241,.25);
+}
+.ticket-create-btn:hover { 
+  background: var(--ticket-primary-light);
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 20px rgba(99,102,241,.35); 
 }
 
-.ticket-form-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* Admin banner */
+.ticket-admin-banner {
+  margin-bottom: 2rem; 
+  padding: 1rem 1.2rem; 
+  background: rgba(99,102,241,.08); 
+  border-radius: 12px; 
+  border: 1px solid rgba(99,102,241,.2);
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: .9rem;
+}
+.ticket-admin-banner i {
+  font-size: 1.1rem;
+  color: var(--ticket-primary);
 }
 
-.ticket-form-header i {
-    font-size: 1.5rem;
-    margin-right: 1rem;
-    color: var(--primary);
+/* Grid */
+.ticket-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2rem;
 }
 
-.ticket-form-header h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
+.ticket-card {
+  background: var(--ticket-surface); 
+  border: 1px solid var(--ticket-border); 
+  border-radius: 14px;
+  padding: 1.3rem; 
+  transition: all .4s ease; 
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ticket-primary), #ec4899);
+  opacity: 0;
+  transition: opacity .4s ease;
+  border-radius: 14px 14px 0 0;
+}
+.ticket-card:hover::before { opacity: 1; }
+.ticket-card:hover { 
+  border-color: rgba(99,102,241,.2); 
+  transform: translateY(-4px); 
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
 }
 
-.ticket-form textarea {
-    width: 100%;
-    min-height: 200px;
-    padding: 1.25rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: var(--text);
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    resize: vertical;
-    margin-bottom: 1.5rem;
+.ticket-card-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  gap: .8rem;
 }
 
-.ticket-form textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
-}
-
-.submit-button {
-    width: 100%;
-    padding: 1rem;
-    background: var(--primary);
-    color: var(--text);
-    border: none;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-}
-
-.submit-button:hover {
-    background: var(--secondary);
-    transform: translateY(-2px);
-}
-
-.tickets-container {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 2rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.tickets-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.ticket-list {
-    max-height: 600px;
-    overflow-y: auto;
-    padding-right: 1rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary) var(--surface);
-}
-
-.ticket-list::-webkit-scrollbar {
-    width: var(--scrollbar-width);
-}
-
-.ticket-list::-webkit-scrollbar-track {
-    background: var(--surface);
-    border-radius: calc(var(--scrollbar-width) / 2);
-}
-
-.ticket-list::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border-radius: calc(var(--scrollbar-width) / 2);
-}
-
-.ticket-list::-webkit-scrollbar-thumb:hover {
-    background: var(--secondary);
-}
-
-.ticket-item {
-    background: var(--surface);
-    padding: 1.5rem;
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.3s ease;
-}
-
-.ticket-item:hover {
-    transform: translateX(5px);
-    border-color: var(--primary);
-}
-
-.ticket-item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-}
+.ticket-card-content { flex: 1; min-width: 0; }
 
 .ticket-id {
-    color: var(--primary);
-    font-weight: 600;
-    text-decoration: none;
+  font-size: .75rem;
+  color: var(--ticket-text-muted);
+  margin-bottom: .4rem;
+  font-weight: 600;
 }
 
-.ticket-status {
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 500;
+.ticket-subject { 
+  font-size: 1.05rem; 
+  font-weight: 700; 
+  margin-bottom: .6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.status-open {
-    background: rgba(87, 242, 135, 0.1);
-    color: var(--success);
+.ticket-meta { 
+  display: flex; 
+  gap: .6rem; 
+  color: var(--ticket-text-muted); 
+  font-size: .8rem;
+  flex-wrap: wrap;
+}
+.ticket-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
 }
 
-.status-closed {
-    background: rgba(237, 66, 69, 0.1);
-    color: var(--danger);
+.ticket-status { 
+  padding: .35rem .75rem; 
+  border-radius: 8px; 
+  font-size: .75rem; 
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.ticket-status.open { 
+  background: rgba(16,185,129,.08); 
+  color: var(--ticket-success); 
+  border: 1px solid rgba(16,185,129,.2);
+}
+.ticket-status.closed { 
+  background: rgba(239,68,68,.08); 
+  color: var(--ticket-danger); 
+  border: 1px solid rgba(239,68,68,.2);
 }
 
-.ticket-content {
-    color: var(--text-muted);
-    margin-bottom: 1rem;
+/* Pagination */
+.ticket-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  margin: 2rem 0 1rem;
+  flex-wrap: wrap;
+}
+.ticket-page-btn {
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  background: var(--ticket-surface);
+  border: 1px solid var(--ticket-border);
+  color: var(--ticket-text);
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: all .3s ease;
+  user-select: none;
+  min-width: 40px;
+  text-align: center;
+}
+.ticket-page-btn:hover:not(:disabled) {
+  background: var(--ticket-primary);
+  border-color: var(--ticket-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.ticket-page-btn.active {
+  background: var(--ticket-primary);
+  border-color: var(--ticket-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99,102,241,.25);
+}
+.ticket-page-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.ticket-page-info {
+  color: var(--ticket-text-muted);
+  font-size: .85rem;
+  font-weight: 600;
 }
 
-.ticket-actions {
-    display: flex;
-    gap: 1rem;
+/* Empty */
+.ticket-empty {
+  text-align: center; 
+  padding: 3rem 2rem; 
+  background: var(--ticket-surface); 
+  border-radius: 14px;
+  border: 1px solid var(--ticket-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.ticket-empty i {
+  font-size: 3rem; 
+  color: var(--ticket-primary); 
+  opacity: .5;
+  margin-bottom: .8rem;
+}
+.ticket-empty h3 {
+  margin: .5rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.ticket-empty p { 
+  color: var(--ticket-text-muted); 
+  line-height: 1.6;
+  font-size: .95rem;
 }
 
-.ticket-button {
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
-    color: var(--text);
+/* Modal */
+.ticket-modal { 
+  display: none; 
+  position: fixed; 
+  inset: 0; 
+  background: rgba(0,0,0,.75); 
+  backdrop-filter: blur(4px);
+  z-index: 9999; 
+  align-items: center; 
+  justify-content: center; 
+  animation: modalFadeIn .3s ease;
+  padding: 1rem;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ticket-modal.active { display: flex; }
+.ticket-modal-content { 
+  background: var(--ticket-surface-elevated); 
+  border-radius: 16px; 
+  padding: 1.8rem; 
+  max-width: 500px; 
+  width: 100%; 
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  animation: modalSlideIn .3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@keyframes modalSlideIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.ticket-modal-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 1.5rem; 
+}
+.ticket-modal-title { 
+  font-size: 1.4rem; 
+  font-weight: 800; 
+}
+.ticket-close { 
+  background: none; 
+  border: none; 
+  color: var(--ticket-text-muted); 
+  font-size: 1.6rem; 
+  cursor: pointer; 
+  transition: all .3s ease;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.ticket-close:hover {
+  background: rgba(239,68,68,.1);
+  color: var(--ticket-danger);
+}
+.ticket-form-group { margin-bottom: 1.2rem; }
+.ticket-label { 
+  display: block; 
+  margin-bottom: .5rem; 
+  font-weight: 700;
+  font-size: .9rem;
+}
+.ticket-input, .ticket-textarea {
+  width: 100%; 
+  padding: .9rem 1rem; 
+  border-radius: 12px; 
+  border: 1px solid var(--ticket-border);
+  background: var(--ticket-surface); 
+  color: var(--ticket-text); 
+  outline: none; 
+  transition: all .3s ease;
+  font-family: inherit;
+  font-size: .95rem;
+}
+.ticket-input:focus, .ticket-textarea:focus { 
+  border-color: var(--ticket-primary); 
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08); 
+}
+.ticket-textarea { 
+  min-height: 120px; 
+  resize: vertical; 
+}
+.ticket-submit { 
+  width: 100%; 
+  padding: 1rem; 
+  border-radius: 12px; 
+  background: var(--ticket-primary); 
+  color: #fff; 
+  font-weight: 700; 
+  border: none; 
+  cursor: pointer; 
+  transition: all .3s ease; 
+  box-shadow: 0 4px 12px rgba(99,102,241,.25);
+  font-size: .95rem;
+}
+.ticket-submit:hover { 
+  background: var(--ticket-primary-light); 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99,102,241,.35);
+}
+.ticket-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.button-reopen {
-    background: var(--success);
-}
-
-.button-close {
-    background: var(--danger);
-}
-
-.chat-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.75rem 1.25rem;
-    background: var(--surface);
-    color: var(--text);
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    gap: 0.5rem;
-}
-
-.chat-link:hover {
-    background: var(--primary);
-    transform: translateY(-2px);
-}
-
+/* Responsive */
 @media (max-width: 1024px) {
-    .support-grid {
-        grid-template-columns: 1fr;
-    }
+  .ticket-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
-    .support-container {
-        padding: 1rem;
-    }
-    
-    .support-header h1 {
-        font-size: 2rem;
-    }
-}
-.icon {
-    display: inline-flex;
-    align-items: center;
+  .ticket-page { padding: 4rem 1rem 2rem; }
+  .ticket-header { margin-bottom: 2rem; }
+  .ticket-toolbar {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+  .ticket-filter {
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-}
-@media (max-width: 768px) {
-    .support-container {
-        padding: 0.75rem;
-        margin-top: 60px;
-    }
-    
-    .support-header h1 {
-        font-size: 1.75rem;
-    }
-    
-    .support-header p {
-        font-size: 1rem;
-    }
-    
-    .support-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .ticket-form-container,
-    .tickets-container {
-        padding: 1rem;
-        border-radius: 12px;
-    }
-    
-    .ticket-form-header h2,
-    .tickets-header h2 {
-        font-size: 1.25rem;
-    }
-    
-    .ticket-form textarea {
-        min-height: 150px;
-        padding: 1rem;
-        font-size: 0.875rem;
-    }
-    
-    .submit-button {
-        padding: 0.75rem;
-        font-size: 0.875rem;
-    }
-    
-    .ticket-item {
-        padding: 1rem;
-    }
-    
-    .ticket-item-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-    
-    .ticket-actions {
-        flex-wrap: wrap;
-    }
-    
-    .ticket-button {
-        width: 100%;
-        text-align: center;
-    }
-    
-    .chat-link {
-        width: 100%;
-        justify-content: center;
-    }
+  }
+  .ticket-create-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.4rem;
+  }
+  .ticket-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ticket-card {
+    padding: 1.2rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .support-header h1 {
-        font-size: 1.5rem;
-    }
-    
-    .ticket-list {
-        max-height: 400px;
-    }
-    
-    .icon {
-        width: 1.25rem;
-        height: 1.25rem;
-    }
+  .ticket-page { padding: 4rem .8rem 2rem; }
+  .ticket-title { font-size: 1.6rem; }
+  .ticket-subtitle { font-size: .9rem; }
+  .ticket-card {
+    padding: 1rem;
+  }
+  .ticket-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ticket-status {
+    align-self: flex-start;
+  }
+  .ticket-modal-content {
+    padding: 1.5rem;
+  }
+  .ticket-pagination {
+    gap: .4rem;
+  }
+  .ticket-page-btn {
+    padding: .6rem .8rem;
+    font-size: .85rem;
+    min-width: 36px;
+  }
 }
 </style>
 
-<div class="support-container">
-    <div class="support-header">
-        <h1>Centro de Soporte</h1>
-        <p>¿Cómo podemos ayudarte hoy?</p>
+<div class="ticket-page">
+  <br>
+  <br>
+
+  <!-- Header -->
+  <div class="ticket-header">
+    <div class="ticket-badge"><i class="fas fa-headset"></i> Soporte</div>
+    <h1 class="ticket-title">Centro de Ayuda</h1>
+    <p class="ticket-subtitle">Crea un ticket para contactar con nuestro equipo de soporte</p>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="ticket-toolbar">
+    <div class="ticket-search">
+      <input id="ticketSearch" type="text" placeholder="Buscar ticket por asunto o ID...">
+      <i class="fas fa-search"></i>
+    </div>
+    
+    <div class="ticket-filter">
+      <button class="ticket-filter-btn active" data-filter="all">Todos</button>
+      <button class="ticket-filter-btn" data-filter="open">Abiertos</button>
+      <button class="ticket-filter-btn" data-filter="closed">Cerrados</button>
     </div>
 
-    <div class="support-grid">
-        <div class="ticket-form-container">
-            <div class="ticket-form-header">
-                <i class="fa-solid fa-ticket"></i>
-                <h2>Nuevo Ticket</h2>
-            </div>
-            <form action="/<%= req.language %>/create-ticket" method="POST" class="ticket-form">
-                <textarea 
-                    name="message" 
-                    required 
-                    placeholder="Describe tu problema detalladamente..."></textarea>
-                <button type="submit" class="submit-button">
-                   Crear Ticket
-                   <i class="fa-solid fa-circle-right"></i>
-                </button>
-            </form>
-        </div>
+    <button class="ticket-create-btn" onclick="openCreateModal()">
+      <i class="fas fa-plus-circle"></i><span>Nuevo Ticket</span>
+    </button>
+  </div>
 
-        <div class="tickets-container">
-            <div class="tickets-header">
-                <h2>Mis Tickets</h2>
-            </div>
-            <div class="ticket-list">
-                <% tickets.forEach(ticket => { %>
-                    <div class="ticket-item">
-                        <div class="ticket-item-header">
-                            <a href="/<%= req.language%>/ticket/<%= ticket._id %>" class="ticket-id">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                <%= ticket._id %>
-                            </a>
-                            <span class="ticket-status <%= ticket.closed ? 'status-closed' : 'status-open' %>">
-                                <i class="<%= ticket.closed ? 'fa-solid fa-lock' : 'fa-solid fa-unlock' %>"></i>
-                                <%= ticket.closed ? "Cerrado" : "Abierto" %>
-                            </span>
-                        </div>
-                        <div class="ticket-content">
-                            <%= ticket.message %>
-                        </div>
-                        <div class="ticket-actions">
-                            <form action="/<%= req.language%>/<%= ticket.closed ? 'reopen-ticket' : 'close-ticket' %>/<%= ticket._id %>" method="POST">
-                                <button type="submit" class="ticket-button <%= ticket.closed ? 'button-reopen' : 'button-close' %>">
-                                    <i class="<%= ticket.closed ? 'fa-solid fa-rotate' : 'fa-regular fa-circle-xmark' %>"></i>
-                                    <%= ticket.closed ? 'Reabrir Ticket' : 'Cerrar Ticket' %>
-                                </button>
-                            </form>
-                           <!-- <a href="/<%= req.language %>/ticket/<%= ticket._id %>" class="chat-link">
-                                <i class="fa-solid fa-message"></i>
-                                Ver Conversación
-                            </a> -->
-                        </div>
-                    </div>
-                <% }) %>
-            </div>
+  <!-- Admin banner -->
+  <% if (isAdmin) { %>
+    <div class="ticket-admin-banner">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <strong>Vista de Administrador</strong>
+        <div style="color: var(--ticket-text-muted); font-size: .85rem; margin-top: .2rem;">
+          Viendo todos los tickets del sistema
         </div>
+      </div>
     </div>
+  <% } %>
 
-    <% const supportIds = ["631510830332248095", "894309600029999104"]; %>
-    <% if (supportIds.includes(user.id)) { %>
-        <div class="support-grid" style="margin-top: 3rem;">
-            <div class="tickets-container">
-                <div class="tickets-header">
-                    <h2>Tickets Abiertos</h2>
-                </div>
-                <div class="ticket-list">
-                    <% allTickets.forEach(ticket => { %>
-                        <% if (!ticket.closed) { %>
-                            <div class="ticket-item">
-                                <div class="ticket-item-header">
-                                    <span class="ticket-id">
-                                        <i class="icon" data-lucide="hash"></i>
-                                        <%= ticket._id %>
-                                    </span>
-                                    <span class="ticket-status status-open">
-                                        <i class="fa-solid fa-unlock"></i>
-                                        Abierto
-                                    </span>
-                                </div>
-                                <div class="ticket-content">
-                                    <%= ticket.message %>
-                                </div>
-                                <div class="ticket-actions">
-                                    <a href="/<%= req.language %>/ticket/<%= ticket._id %>" class="chat-link">
-                                       <i class="fa-solid fa-message"></i>
-                                        Ver Conversación
-                                    </a>
-                                </div>
-                            </div>
-                        <% } %>
-                    <% }) %>
-                </div>
+  <!-- Grid -->
+  <div id="ticketGrid" class="ticket-grid">
+    <% if (tickets && tickets.length) { %>
+      <% tickets.forEach(t => { %>
+        <div class="ticket-card" 
+             data-subject="<%= (t.subject || '').toLowerCase() %>" 
+             data-id="<%= (t._id ? t._id.toString().slice(-6) : '').toLowerCase() %>"
+             data-status="<%= t.closed ? 'closed' : 'open' %>"
+             onclick="window.location.href='/<%= req.language || 'es' %>/ticket/<%= t._id %>'">
+          
+          <div class="ticket-card-header">
+            <div class="ticket-card-content">
+              <div class="ticket-id">
+                <i class="fas fa-hashtag"></i><%= (t._id ? t._id.toString().slice(-6).toUpperCase() : 'N/A') %>
+              </div>
+              <div class="ticket-subject" title="<%= t.subject || 'Sin asunto' %>">
+                <%= t.subject || 'Sin asunto' %>
+              </div>
+              <div class="ticket-meta">
+                <span><i class="fas fa-user"></i> <%= t.username || 'Desconocido' %></span>
+                <span><i class="fas fa-calendar-alt"></i> <%= new Date(t.createdAt).toLocaleDateString() %></span>
+                <span><i class="fas fa-comment-dots"></i> <%= (t.messages && t.messages.length) || 0 %></span>
+              </div>
             </div>
-
-            <div class="tickets-container">
-                <div class="tickets-header">
-                    <h2>Tickets Cerrados</h2>
-                </div>
-                <div class="ticket-list">
-                    <% allTickets.forEach(ticket => { %>
-                        <% if (ticket.closed) { %>
-                            <div class="ticket-item">
-                                <div class="ticket-item-header">
-                                    <span class="ticket-id">
-                                        <i class="icon" data-lucide="hash"></i>
-                                        <%= ticket._id %>
-                                    </span>
-                                    <span class="ticket-status status-closed">
-                                        <i class="fa-solid fa-lock"></i>
-                                        Cerrado
-                                    </span>
-                                </div>
-                                <div class="ticket-content">
-                                    <%= ticket.message %>
-                                </div>
-                                <p class="ticket-user-id">
-                                    <i class="icon" data-lucide="user"></i>
-                                    Usuario: <%= ticket.userId %>
-                                </p>
-                                <div class="ticket-actions">
-                                    <a href="/<%= req.language%>/ticket/<%= ticket._id %>" class="chat-link">
-                                       <i class="fa-solid fa-message"></i>
-                                        Ver Conversación
-                                    </a>
-                                </div>
-                            </div>
-                        <% } %>
-                    <% }) %>
-                </div>
-            </div>
+            
+            <span class="ticket-status <%= t.closed ? 'closed' : 'open' %>">
+              <i class="fas <%= t.closed ? 'fa-lock' : 'fa-lock-open' %>"></i>
+              <%= t.closed ? 'Cerrado' : 'Abierto' %>
+            </span>
+          </div>
         </div>
+      <% }) %>
     <% } %>
+  </div>
+
+  <!-- Pagination -->
+  <div id="ticketPagination" class="ticket-pagination"></div>
+
+  <!-- Empty state -->
+  <div id="ticketEmpty" class="ticket-empty" style="<%= tickets && tickets.length ? 'display: none;' : '' %>">
+    <i class="fas fa-inbox"></i>
+    <h3>No hay tickets</h3>
+    <p>Crea tu primer ticket para contactar con el equipo de soporte</p>
+  </div>
+
+</div>
+
+<!-- Modal crear ticket -->
+<div id="createModal" class="ticket-modal" onclick="closeModalOnBackdrop(event)">
+  <div class="ticket-modal-content" onclick="event.stopPropagation()">
+    <div class="ticket-modal-header">
+      <h3 class="ticket-modal-title">Crear Nuevo Ticket</h3>
+      <button class="ticket-close" onclick="closeCreateModal()">&times;</button>
+    </div>
+    <form id="createForm" onsubmit="handleCreateTicket(event)">
+      <div class="ticket-form-group">
+        <label class="ticket-label"><i class="fas fa-tag"></i> Asunto</label>
+        <input type="text" name="subject" class="ticket-input" placeholder="Ej: Problema con el reproductor de música" required maxlength="100">
+      </div>
+      <div class="ticket-form-group">
+        <label class="ticket-label"><i class="fas fa-comment-alt"></i> Mensaje</label>
+        <textarea name="message" class="ticket-textarea" placeholder="Describe tu problema o consulta en detalle..." required maxlength="2000"></textarea>
+      </div>
+      <button type="submit" id="submitBtn" class="ticket-submit">
+        <i class="fas fa-paper-plane"></i> Crear Ticket
+      </button>
+    </form>
+  </div>
 </div>
 
 <script>
-    // Initialize Lucide icons
-    lucide.createIcons();
+const ticketGrid = document.getElementById('ticketGrid');
+const ticketEmpty = document.getElementById('ticketEmpty');
+const ticketPagination = document.getElementById('ticketPagination');
+const searchInput = document.getElementById('ticketSearch');
+const filterBtns = document.querySelectorAll('.ticket-filter-btn');
+
+const ITEMS_PER_PAGE = 10;
+let currentFilter = 'all';
+let currentSearch = '';
+let currentPage = 1;
+let filteredCards = [];
+
+function getCards() {
+  return Array.from(ticketGrid.querySelectorAll('.ticket-card'));
+}
+
+function filterTickets() {
+  const allCards = getCards();
+  filteredCards = allCards.filter(card => {
+    const subject = card.dataset.subject || '';
+    const id = card.dataset.id || '';
+    const status = card.dataset.status || '';
+    const matchesSearch = subject.includes(currentSearch) || id.includes(currentSearch);
+    const matchesFilter = currentFilter === 'all' || status === currentFilter;
+    return matchesSearch && matchesFilter;
+  });
+  
+  currentPage = 1;
+  renderPage();
+  renderPagination();
+}
+
+function renderPage() {
+  const allCards = getCards();
+  allCards.forEach(c => c.style.display = 'none');
+  
+  const start = (currentPage - 1) * ITEMS_PER_PAGE;
+  const end = start + ITEMS_PER_PAGE;
+  const pageCards = filteredCards.slice(start, end);
+  
+  pageCards.forEach(c => c.style.display = '');
+  
+  if (ticketEmpty) {
+    ticketEmpty.style.display = filteredCards.length === 0 ? '' : 'none';
+  }
+}
+
+function renderPagination() {
+  if (!ticketPagination) return;
+  const totalPages = Math.ceil(filteredCards.length / ITEMS_PER_PAGE);
+  
+  if (totalPages <= 1) {
+    ticketPagination.innerHTML = '';
+    return;
+  }
+  
+  let html = '';
+  html += `<button class="ticket-page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})"><i class="fas fa-chevron-left"></i></button>`;
+  
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+      html += `<button class="ticket-page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+    } else if (i === currentPage - 2 || i === currentPage + 2) {
+      html += `<span class="ticket-page-info">...</span>`;
+    }
+  }
+  
+  html += `<button class="ticket-page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})"><i class="fas fa-chevron-right"></i></button>`;
+  ticketPagination.innerHTML = html;
+}
+
+function changePage(page) {
+  const totalPages = Math.ceil(filteredCards.length / ITEMS_PER_PAGE);
+  if (page < 1 || page > totalPages) return;
+  currentPage = page;
+  renderPage();
+  renderPagination();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+searchInput?.addEventListener('input', function() {
+  currentSearch = this.value.trim().toLowerCase();
+  filterTickets();
+});
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter = this.dataset.filter;
+    filterTickets();
+  });
+});
+
+function openCreateModal() {
+  document.getElementById('createModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCreateModal() {
+  document.getElementById('createModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === 'createModal') closeCreateModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeCreateModal();
+});
+
+async function handleCreateTicket(e) {
+  e.preventDefault();
+  const form = e.target;
+  const submitBtn = document.getElementById('submitBtn');
+  const data = new FormData(form);
+  
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creando...';
+  
+  try {
+    const res = await fetch('/<%= req.language || "es" %>/create-ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        subject: data.get('subject'), 
+        message: data.get('message') 
+      })
+    });
+    const result = await res.json();
+    if (result.success) {
+      window.location.href = '/<%= req.language || "es" %>/ticket/' + result.ticketId;
+    } else {
+      alert('Error al crear ticket: ' + (result.error || 'Desconocido'));
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Crear Ticket';
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Error al crear ticket');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Crear Ticket';
+  }
+}
+
+filterTickets();
 </script>
 
 <%- include("partials/footer") %>

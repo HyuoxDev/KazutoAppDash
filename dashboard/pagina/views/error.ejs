@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="<%= req.language || 'es' %>" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kazuto ↾ Error</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    --kzerror-primary: #6366f1;
+    --kzerror-primary-light: #818cf8;
+    --kzerror-accent: #a78bfa;
+    --kzerror-bg: #0f172a;
+    --kzerror-surface: #1e293b;
+    --kzerror-surface-2: #334155;
+    --kzerror-text: #f1f5f9;
+    --kzerror-text-secondary: #cbd5e1;
+    --kzerror-text-muted: #94a3b8;
+    --kzerror-border: rgba(148, 163, 184, 0.1);
+    --kzerror-shadow: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] {
+    --kzerror-bg: #f8fafc;
+    --kzerror-surface: #ffffff;
+    --kzerror-surface-2: #f1f5f9;
+    --kzerror-text: #0f172a;
+    --kzerror-text-secondary: #334155;
+    --kzerror-text-muted: #64748b;
+    --kzerror-border: rgba(15, 23, 42, 0.08);
+    --kzerror-shadow: rgba(15, 23, 42, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--kzerror-bg);
+    color: var(--kzerror-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.kzerror-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="light"] .kzerror-background {
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.03) 0%, transparent 50%);
+}
+
+.kzerror-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.kzerror-container {
+    background: var(--kzerror-surface);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 
+        0 4px 6px -1px var(--kzerror-shadow),
+        0 2px 4px -1px var(--kzerror-shadow);
+    border: 1px solid var(--kzerror-border);
+    animation: kzerror-slideup 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes kzerror-slideup {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kzerror-content {
+    position: relative;
+    z-index: 1;
+}
+
+.kzerror-iconwrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--kzerror-primary), var(--kzerror-accent));
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+}
+
+.kzerror-mainicon {
+    font-size: 3.5rem;
+    color: white;
+    display: block;
+}
+
+.kzerror-statuscode {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--kzerror-primary);
+    background: rgba(99, 102, 241, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.kzerror-pagetitle {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--kzerror-text);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.kzerror-pagemessage {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--kzerror-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kzerror-detailsbox {
+    font-size: 0.9375rem;
+    color: var(--kzerror-text-muted);
+    background: var(--kzerror-surface-2);
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    border-left: 3px solid var(--kzerror-primary);
+    text-align: left;
+    line-height: 1.7;
+}
+
+.kzerror-detailsbox strong {
+    color: var(--kzerror-text);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.kzerror-actionbuttons {
+    display: flex;
+    gap: 0.875rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.kzerror-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.kzerror-btnprimary {
+    background: var(--kzerror-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.kzerror-btnprimary:hover {
+    background: var(--kzerror-primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+.kzerror-btnsecondary {
+    background: var(--kzerror-surface-2);
+    color: var(--kzerror-text);
+    border: 1px solid var(--kzerror-border);
+}
+
+.kzerror-btnsecondary:hover {
+    background: var(--kzerror-surface);
+    border-color: var(--kzerror-primary);
+    transform: translateY(-2px);
+}
+
+.kzerror-suggestionssection {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--kzerror-border);
+}
+
+.kzerror-suggestionstitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--kzerror-text);
+}
+
+.kzerror-suggestionslist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.875rem;
+    text-align: left;
+    padding: 0;
+    margin: 0;
+}
+
+.kzerror-suggestionitem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--kzerror-surface-2);
+    border-radius: 12px;
+    border: 1px solid var(--kzerror-border);
+    transition: all 0.2s ease;
+}
+
+.kzerror-suggestionitem:hover {
+    background: var(--kzerror-surface);
+    border-color: var(--kzerror-primary);
+    transform: translateX(4px);
+}
+
+.kzerror-suggestionitem i {
+    color: var(--kzerror-primary);
+    font-size: 1.125rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+.kzerror-suggestiontext {
+    font-size: 0.875rem;
+    color: var(--kzerror-text-secondary);
+    line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    .kzerror-container {
+        padding: 2.5rem 1.5rem;
+        border-radius: 16px;
+    }
+
+    .kzerror-iconwrapper {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 1.5rem;
+    }
+
+    .kzerror-mainicon {
+        font-size: 3rem;
+    }
+
+    .kzerror-statuscode {
+        font-size: 0.8125rem;
+        padding: 0.4rem 0.875rem;
+    }
+
+    .kzerror-detailsbox {
+        padding: 1rem;
+        font-size: 0.875rem;
+    }
+
+    .kzerror-actionbuttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .kzerror-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.875rem 1.5rem;
+    }
+
+    .kzerror-suggestionslist {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .kzerror-suggestionitem {
+        padding: 0.875rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .kzerror-container {
+        padding: 3rem 2rem;
+    }
+
+    .kzerror-suggestionslist {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .kzerror-wrapper {
+        max-width: 100%;
+    }
+
+    .kzerror-container {
+        padding: 2rem 1.25rem;
+    }
+
+    .kzerror-iconwrapper {
+        width: 90px;
+        height: 90px;
+    }
+
+    .kzerror-mainicon {
+        font-size: 2.5rem;
+    }
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .kzerror-background,
+    .kzerror-actionbuttons,
+    .kzerror-suggestionssection {
+        display: none;
+    }
+
+    .kzerror-container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="kzerror-background"></div>
+
+    <div class="kzerror-wrapper">
+        <div class="kzerror-container">
+            <div class="kzerror-content">
+                <div class="kzerror-iconwrapper">
+                    <i class="fas fa-exclamation-triangle kzerror-mainicon"></i>
+                </div>
+
+                <div class="kzerror-statuscode">Error <%= new Date().getFullYear() %></div>
+
+                <h1 class="kzerror-pagetitle">¡Oops! Algo salió mal</h1>
+
+                <p class="kzerror-pagemessage">
+                    <%= error || 'Ha ocurrido un error inesperado. No te preocupes, nuestro equipo ha sido notificado.' %>
+                </p>
+
+                <div class="kzerror-detailsbox">
+                    <strong>¿Qué pasó?</strong>
+                    Parece que encontramos un problema al procesar tu solicitud. Esto puede deberse a varias razones como un enlace incorrecto, un recurso que ya no existe, o un problema temporal en nuestros servidores.
+                </div>
+
+                <div class="kzerror-actionbuttons">
+                    <a href="/<%= req.language || 'es' %>" class="kzerror-btn kzerror-btnprimary">
+                        <i class="fas fa-home"></i>
+                        <span>Volver al inicio</span>
+                    </a>
+                    <button onclick="history.back()" class="kzerror-btn kzerror-btnsecondary">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Página anterior</span>
+                    </button>
+                </div>
+
+                <div class="kzerror-suggestionssection">
+                    <h3 class="kzerror-suggestionstitle">¿Qué puedes hacer?</h3>
+                    <ul class="kzerror-suggestionslist">
+                        <li class="kzerror-suggestionitem">
+                            <i class="fas fa-rotate"></i>
+                            <span class="kzerror-suggestiontext">Intenta recargar la página</span>
+                        </li>
+                        <li class="kzerror-suggestionitem">
+                            <i class="fas fa-house"></i>
+                            <span class="kzerror-suggestiontext">Regresa a la página principal</span>
+                        </li>
+                        <li class="kzerror-suggestionitem">
+                            <i class="fas fa-headset"></i>
+                            <span class="kzerror-suggestiontext">Contacta con soporte si persiste</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

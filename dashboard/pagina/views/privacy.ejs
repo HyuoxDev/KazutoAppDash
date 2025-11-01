@@ -1,826 +1,1084 @@
 <%- include("partials/header", { title: "Política de Privacidad" }) %>
 
 <style>
+/* ========================================
+   VARIABLES KAZUTO PRIVACY
+   ======================================== */
 :root {
-    /* Variables del tema oscuro (default) */
-    --primary: #5865F2;
-    --primary-dark: #4752C4;
-    --secondary: #57F287;
-    --accent: #EB459E;
-    --accent-dark: #C73984; 
-    --success: #57F287;
-    --background: #1a1b1e;
-    --surface: #2a2b30;
-    --card-bg: #1a1b1e;
-    --text: #FFFFFF;
-    --text-muted: #B9BBBE;
-    --hover: rgba(88, 101, 242, 0.1);
-    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
-    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
-    --card-border: rgba(88, 101, 242, 0.1);
-    --card-hover-shadow: rgba(88, 101, 242, 0.2);
-    --divider: rgba(255, 255, 255, 0.08);
+    --kz-primary: #5865F2;
+    --kz-primary-dark: #4752C4;
+    --kz-secondary: #57F287;
+    --kz-accent: #EB459E;
+    --kz-warning: #FEE75C;
+    
+    --kz-bg: #0a0a0f;
+    --kz-bg-alt: #12121a;
+    --kz-surface: #1a1b26;
+    --kz-surface-elevated: #24253a;
+    
+    --kz-text: #ffffff;
+    --kz-text-muted: #a0a0b0;
+    --kz-text-disabled: #6b6b7b;
+    
+    --kz-border: rgba(88, 101, 242, 0.15);
+    --kz-divider: rgba(255, 255, 255, 0.08);
+    
+    --kz-gradient: linear-gradient(135deg, #5865F2 0%, #7289da 100%);
+    --kz-gradient-accent: linear-gradient(135deg, #EB459E 0%, #ff6b9d 100%);
+    
+    --kz-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --kz-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --kz-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --kz-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.3);
+    
+    --kz-radius-sm: 8px;
+    --kz-radius-md: 12px;
+    --kz-radius-lg: 16px;
+    --kz-radius-xl: 24px;
+    
+    --kz-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --kz-transition-smooth: 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
-/* Ajustes para el tema claro */
 [data-theme="light"] {
-    --primary: #5865F2;
-    --primary-dark: #4752C4;
-    --secondary: #57F287;
-    --accent: #EB459E;
-    --accent-dark: #C73984;
-    --success: #57F287;
-    --background: #ffffff;
-    --surface: #f5f5f7;
-    --card-bg: #ffffff;
-    --text: #2c2c2c;
-    --text-muted: #666666;
-    --hover: rgba(88, 101, 242, 0.1);
-    --gradient-primary: linear-gradient(45deg, #5865F2, #EB459E);
-    --gradient-secondary: linear-gradient(45deg, #57F287, #5865F2);
-    --card-border: rgba(88, 101, 242, 0.2);
-    --card-hover-shadow: rgba(88, 101, 242, 0.15);
-    --divider: rgba(0, 0, 0, 0.08);
+    --kz-bg: #ffffff;
+    --kz-bg-alt: #f8f9fa;
+    --kz-surface: #ffffff;
+    --kz-surface-elevated: #f5f5f7;
+    --kz-text: #1a1a1a;
+    --kz-text-muted: #666666;
+    --kz-text-disabled: #999999;
+    --kz-border: rgba(88, 101, 242, 0.2);
+    --kz-divider: rgba(0, 0, 0, 0.08);
+    --kz-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --kz-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --kz-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --kz-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
 }
 
-/* Estilos base */
-.privacy-container {
-    background-color: var(--background);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
+/* ========================================
+   BASE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+    background: var(--kz-bg);
+    color: var(--kz-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.kz-privacy-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 2rem;
-    overflow-x: hidden;
-    position: relative;
+    padding-top: 120px;
+    min-height: 100vh;
 }
 
-/* Efecto de partículas en el fondo */
-.privacy-container::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 20% 30%, var(--primary) 0%, transparent 8%),
-                radial-gradient(circle at 80% 80%, var(--secondary) 0%, transparent 8%);
-    opacity: 0.05;
-    z-index: 0;
-    pointer-events: none;
-    animation: backgroundShift 25s ease-in-out infinite;
-}
-
-.privacy-header {
-    max-width: 1000px;
-    margin: 0 auto 3rem;
+/* ========================================
+   HERO HEADER
+   ======================================== */
+.kz-privacy-hero {
     text-align: center;
+    margin-bottom: 4rem;
     position: relative;
-    z-index: 1;
 }
 
-.privacy-header h1 {
-    font-size: 3.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
-    background: var(--gradient-primary);
+.kz-privacy-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: var(--kz-gradient);
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.kz-hero-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    background: var(--kz-gradient);
+    border-radius: var(--kz-radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: var(--kz-shadow-lg);
+    animation: kzFloatIcon 3s ease-in-out infinite;
+}
+
+@keyframes kzFloatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.kz-privacy-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    background: var(--kz-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: titlePulse 3s ease-in-out infinite;
-}
-
-.privacy-header p {
-    color: var(--text-muted);
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.8s ease forwards 0.5s;
-}
-
-.privacy-content {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: var(--card-bg);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--card-border);
-    overflow: hidden;
-    transform: translateY(20px);
-    opacity: 0;
-    animation: fadeInUp 0.8s ease forwards 0.8s;
     position: relative;
-    z-index: 1;
 }
 
-.privacy-navigation {
-    background: rgba(35, 39, 42, 0.95);
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--divider);
+.kz-privacy-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--kz-text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.kz-last-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-md);
+    color: var(--kz-text-muted);
+    font-size: 0.9rem;
+    border: 1px solid var(--kz-border);
+}
+
+/* ========================================
+   CONTENIDO
+   ======================================== */
+.kz-privacy-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* ========================================
+   SIDEBAR NAVEGACIÓN
+   ======================================== */
+.kz-privacy-sidebar {
     position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    top: 100px;
 }
 
-[data-theme="light"] .privacy-navigation {
-    background: rgba(255, 255, 255, 0.95);
+.kz-nav-card {
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-xl);
+    padding: 1.5rem;
+    border: 1px solid var(--kz-border);
+    box-shadow: var(--kz-shadow-md);
 }
 
-.nav-list {
+.kz-nav-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--kz-text-muted);
+    margin-bottom: 1rem;
+}
+
+.kz-nav-list {
+    list-style: none;
     display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-.nav-list::-webkit-scrollbar {
-    display: none;
-}
-
-.nav-item {
-    padding: 0.75rem 1.25rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    white-space: nowrap;
-    position: relative;
-    overflow: hidden;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-[data-theme="light"] .nav-item {
-    background: rgba(0, 0, 0, 0.05);
-}
-
-.nav-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: -1;
-}
-
-.nav-item:hover {
-    transform: translateY(-2px);
-    color: var(--text);
-    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.2);
-}
-
-.nav-item.active {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
-}
-
-.privacy-sections {
-    padding: 2rem;
-}
-
-.privacy-section {
-    margin-bottom: 4rem;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    scroll-margin-top: 100px;
-}
-
-.privacy-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.section-header {
+.kz-nav-link {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: var(--kz-text-muted);
+    text-decoration: none;
+    border-radius: var(--kz-radius-md);
+    transition: all var(--kz-transition);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    word-break: keep-all; /* Evita que se rompa el texto */
+    white-space: nowrap; /* Mantiene el texto en una línea */
+    overflow: hidden; /* Oculta el desbordamiento */
+    text-overflow: ellipsis; /* Agrega puntos suspensivos si es muy largo */
+}
+
+.kz-nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--kz-primary);
+    border-radius: 2px;
+    transition: height var(--kz-transition);
+}
+
+.kz-nav-link span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kz-nav-link:hover {
+    background: var(--kz-surface-elevated);
+    color: var(--kz-text);
+    padding-left: 1.25rem;
+}
+
+.kz-nav-link.kz-active {
+    background: var(--kz-surface-elevated);
+    color: var(--kz-primary);
+    padding-left: 1.25rem;
+}
+
+.kz-nav-link.kz-active::before {
+    height: 60%;
+}
+
+.kz-nav-link i,
+.kz-nav-link .material-icons {
+    font-size: 1.1rem;
+    flex-shrink: 0; /* El icono no se encogerá */
+}
+
+/* ========================================
+   SECCIONES
+   ======================================== */
+.kz-sections-container {
+    background: var(--kz-surface);
+    border-radius: var(--kz-radius-xl);
+    padding: 3rem;
+    border: 1px solid var(--kz-border);
+    box-shadow: var(--kz-shadow-lg);
+}
+
+.kz-privacy-section {
+    padding: 2rem 0;
+    scroll-margin-top: 120px;
+}
+
+.kz-privacy-section:not(:last-child) {
+    border-bottom: 1px solid var(--kz-divider);
+    margin-bottom: 2rem;
+}
+
+.kz-section-header {
+    display: flex;
+    align-items: flex-start;
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
 
-.section-header i {
-    color: var(--primary);
-    background: rgba(88, 101, 242, 0.1);
-    padding: 1rem;
-    border-radius: 16px;
+.kz-section-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--kz-gradient);
+    border-radius: var(--kz-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
     font-size: 1.5rem;
-    transition: all 0.3s ease;
+    box-shadow: var(--kz-shadow-md);
+    transition: transform var(--kz-transition-smooth);
 }
 
-.section-header:hover i {
-    transform: scale(1.1) rotate(5deg);
-    background: rgba(88, 101, 242, 0.2);
+.kz-privacy-section:hover .kz-section-icon {
+    transform: scale(1.05) rotate(5deg);
 }
 
-.section-header h2 {
+.kz-section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--kz-text);
+    margin-bottom: 0.5rem;
+}
+
+.kz-section-description {
+    color: var(--kz-text-muted);
+    font-size: 1rem;
+}
+
+.kz-section-body {
+    padding-left: 75px;
+}
+
+.kz-section-body p {
+    color: var(--kz-text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   CARDS DE INFORMACIÓN
+   ======================================== */
+.kz-info-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.kz-info-card {
+    background: var(--kz-bg);
+    border-radius: var(--kz-radius-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.kz-info-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--kz-gradient);
+    opacity: 0;
+    transition: opacity var(--kz-transition);
+}
+
+.kz-info-card:hover {
+    transform: translateX(4px);
+    border-color: var(--kz-primary);
+    box-shadow: var(--kz-shadow-md);
+}
+
+.kz-info-card:hover::before {
+    opacity: 1;
+}
+
+.kz-info-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.kz-info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--kz-surface-elevated);
+    border-radius: var(--kz-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-primary);
+    font-size: 1.1rem;
+}
+
+.kz-info-title {
+    font-size: 1.1rem;
     font-weight: 700;
-    font-size: 1.8rem;
-    color: var(--text);
+    color: var(--kz-text);
+}
+
+.kz-info-text {
+    color: var(--kz-text-muted);
+    line-height: 1.6;
     margin: 0;
 }
 
-.section-content p {
-    color: var(--text-muted);
+/* ========================================
+   HIGHLIGHT BOX
+   ======================================== */
+.kz-highlight-box {
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.1), rgba(87, 242, 135, 0.1));
+    border-left: 4px solid var(--kz-primary);
+    border-radius: 0 var(--kz-radius-lg) var(--kz-radius-lg) 0;
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.kz-highlight-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--kz-gradient);
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.15;
+}
+
+.kz-highlight-box p {
+    color: var(--kz-text);
+    font-weight: 500;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   LISTA DE ITEMS
+   ======================================== */
+.kz-items-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.kz-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--kz-bg);
+    border-radius: var(--kz-radius-md);
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition);
+}
+
+.kz-list-item:hover {
+    transform: translateX(4px);
+    border-color: var(--kz-primary);
+}
+
+.kz-list-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--kz-surface-elevated);
+    border-radius: var(--kz-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-primary);
+    font-size: 1rem;
+}
+
+.kz-list-content {
+    flex: 1;
+}
+
+.kz-list-title {
+    font-weight: 700;
+    color: var(--kz-text);
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.kz-list-description {
+    color: var(--kz-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ========================================
+   CONTACTO CARDS
+   ======================================== */
+.kz-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.kz-contact-card {
+    background: var(--kz-bg);
+    border-radius: var(--kz-radius-lg);
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition-smooth);
+}
+
+.kz-contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--kz-primary);
+    box-shadow: var(--kz-shadow-lg);
+}
+
+.kz-contact-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+    background: var(--kz-gradient);
+    border-radius: var(--kz-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: var(--kz-shadow-md);
+}
+
+.kz-contact-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--kz-text);
+    margin-bottom: 0.75rem;
+}
+
+.kz-contact-text {
+    color: var(--kz-text-muted);
     line-height: 1.6;
     margin-bottom: 1rem;
 }
 
-.info-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 2rem;
-    margin: 2rem 0;
-    border: 1px solid var(--divider);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.info-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: var(--primary);
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
-}
-
-.info-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-    border-color: var(--primary);
-}
-
-.info-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.info-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-[data-theme="light"] .info-list li {
-    background: rgba(0, 0, 0, 0.03);
-}
-
-.info-list li:last-child {
-    margin-bottom: 0;
-}
-
-.info-list li:hover {
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateX(8px);
-}
-
-[data-theme="light"] .info-list li:hover {
-    background: rgba(0, 0, 0, 0.05);
-}
-
-.info-list i {
-    color: var(--accent);
-    font-size: 1.25rem;
-    transition: all 0.3s ease;
-}
-
-.info-list li:hover i {
-    transform: scale(1.2) rotate(10deg);
-    color: var(--primary);
-}
-
-.info-list li div {
-    flex: 1;
-}
-
-.info-list li div strong {
-    display: block;
-    margin-bottom: 0.5rem;
+.kz-contact-link {
+    color: var(--kz-primary);
+    text-decoration: none;
     font-weight: 600;
-    color: var(--text);
+    transition: color var(--kz-transition);
 }
 
-.info-list li div p {
-    margin: 0;
-    color: var(--text-muted);
+.kz-contact-link:hover {
+    color: var(--kz-secondary);
 }
 
-.highlight-box {
-    background: linear-gradient(135deg, rgba(88, 101, 242, 0.15), rgba(87, 242, 135, 0.15));
-    border-left: 4px solid var(--primary);
-    padding: 2rem;
-    border-radius: 0 16px 16px 0;
-    margin: 2rem 0;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.highlight-box:hover {
-    transform: translateX(8px);
-    background: linear-gradient(135deg, rgba(88, 101, 242, 0.2), rgba(87, 242, 135, 0.2));
-}
-
-.highlight-box p {
-    font-weight: 500;
-    color: var(--text);
-    margin-top: 0;
-}
-
-/* Nuevas animaciones */
-@keyframes titlePulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+    .kz-privacy-content {
+        grid-template-columns: 1fr;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .kz-privacy-sidebar {
+        position: static;
     }
-}
 
-@keyframes backgroundShift {
-    0% { background-position: 0% 0%; }
-    50% { background-position: 100% 100%; }
-    100% { background-position: 0% 0%; }
-}
-
-/* Efecto Ripple para botones */
-.ripple {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.7);
-    border-radius: 50%;
-    transform: scale(0);
-    animation: ripple 0.6s linear;
-    pointer-events: none;
-}
-
-@keyframes ripple {
-    to {
-        transform: scale(4);
-        opacity: 0;
-    }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .privacy-container {
+    .kz-nav-card {
+        display: flex;
+        overflow-x: auto;
         padding: 1rem;
     }
 
-    .privacy-header h1 {
-        font-size: 2.5rem;
-    }
-
-    .section-header h2 {
-        font-size: 1.5rem;
-    }
-
-    .privacy-sections {
-        padding: 1.5rem;
-    }
-
-    .nav-list {
+    .kz-nav-list {
+        flex-direction: row;
         gap: 0.75rem;
     }
 
-    .nav-item {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
+    .kz-nav-link {
+        white-space: nowrap;
     }
-    
-    .info-list li {
+
+    .kz-nav-title {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .kz-privacy-wrapper {
         padding: 1rem;
+        padding-top: 100px;
     }
-    
-    .section-header i {
-        padding: 0.75rem;
+
+    .kz-privacy-hero {
+        margin-bottom: 3rem;
+    }
+
+    .kz-hero-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .kz-sections-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .kz-section-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .kz-section-body {
+        padding-left: 0;
+    }
+
+    .kz-section-icon {
+        width: 50px;
+        height: 50px;
         font-size: 1.25rem;
     }
-    
-    .scroll-indicator {
-        text-align: center;
-        color: var(--text-muted);
-        font-size: 0.8rem;
-        margin-top: 0.5rem;
-        animation: pulse 2s infinite;
+
+    .kz-section-title {
+        font-size: 1.5rem;
     }
-    
-    @keyframes pulse {
-        0%, 100% { opacity: 0.5; }
-        50% { opacity: 1; }
+
+    .kz-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kz-info-grid {
+        gap: 0.875rem;
+    }
+
+    .kz-info-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kz-privacy-wrapper {
+        padding: 0.75rem;
+        padding-top: 90px;
+    }
+
+    .kz-privacy-title {
+        font-size: 2rem;
+    }
+
+    .kz-sections-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .kz-section-header {
+        gap: 0.75rem;
+    }
+
+    .kz-section-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+
+    .kz-section-title {
+        font-size: 1.3rem;
+    }
+
+    .kz-highlight-box,
+    .kz-info-card {
+        padding: 1.25rem;
     }
 }
 </style>
 
-<div class="privacy-container">
-    <header class="privacy-header">
-        <h1>Política de Privacidad</h1>
-        <p>Nos comprometemos a proteger tu privacidad y garantizar la seguridad de tu información personal.</p>
+<div class="kz-privacy-wrapper">
+    <!-- Hero -->
+    <header class="kz-privacy-hero">
+        <div class="kz-hero-icon">
+            <span class="material-icons">shield</span>
+        </div>
+        <h1 class="kz-privacy-title">Política de Privacidad</h1>
+        <p class="kz-privacy-subtitle">
+            Nos comprometemos a proteger tu privacidad y garantizar la seguridad de tu información personal. 
+            Esta política explica cómo recopilamos, usamos y protegemos tus datos.
+        </p>
+        <div class="kz-last-updated">
+            <span class="material-icons" style="font-size: 1rem;">schedule</span>
+            Última actualización: Octubre 2025
+        </div>
     </header>
 
-    <main class="privacy-content">
-        <nav class="privacy-navigation">
-            <div class="nav-list">
-                <a href="#recopilacion" class="nav-item active">Recopilación de Datos</a>
-                <a href="#uso" class="nav-item">Uso de la Información</a>
-                <a href="#proteccion" class="nav-item">Protección de Datos</a>
-                <a href="#derechos" class="nav-item">Tus Derechos</a>
-                <a href="#contacto" class="nav-item">Contacto</a>
-            </div>
-        </nav>
+    <!-- Contenido -->
+    <div class="kz-privacy-content">
+        <!-- Sidebar -->
+<aside class="kz-privacy-sidebar">
+    <nav class="kz-nav-card">
+        <h3 class="kz-nav-title">Contenido</h3>
+        <ul class="kz-nav-list">
+            <li>
+                <a href="#recopilacion" class="kz-nav-link kz-active">
+                    <span class="material-icons">storage</span>
+                    <span>Datos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#uso" class="kz-nav-link">
+                    <span class="material-icons">tune</span>
+                    <span>Uso</span>
+                </a>
+            </li>
+            <li>
+                <a href="#proteccion" class="kz-nav-link">
+                    <span class="material-icons">lock</span>
+                    <span>Protección</span>
+                </a>
+            </li>
+            <li>
+                <a href="#derechos" class="kz-nav-link">
+                    <span class="material-icons">gavel</span>
+                    <span>Derechos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contacto" class="kz-nav-link">
+                    <span class="material-icons">contact_support</span>
+                    <span>Contacto</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
 
-        <div class="privacy-sections">
-            <section id="recopilacion" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-database"></i>
-                    <h2>Recopilación de Datos</h2>
-                </div>
-                <div class="section-content">
-                    <p>Recopilamos información para mejorar nuestros servicios y tu experiencia:</p>
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-circle-user"></i>
-                                <div>
-                                    <strong>Información de Perfil</strong>
-                                    <p>Nombre de usuario, avatar y configuraciones personales.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-message"></i>
-                                <div>
-                                    <strong>Comunicaciones</strong>
-                                    <p>Mensajes y contenido compartido en el bot.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-chart-line"></i>
-                                <div>
-                                    <strong>Datos de Uso</strong>
-                                    <p>Interacciones con el bot y preferencias.</p>
-                                </div>
-                            </li>
-                        </ul>
+        <!-- Secciones -->
+        <main class="kz-sections-container">
+            <!-- Recopilación -->
+            <section id="recopilacion" class="kz-privacy-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">storage</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Recopilación de Datos</h2>
+                        <p class="kz-section-description">Información que recopilamos para mejorar tu experiencia</p>
                     </div>
                 </div>
-            </section>
-            
-            <section id="uso" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-shield"></i>
-                    <h2>Uso de la Información</h2>
-                </div>
-                <div class="section-content">
-                    <p>Tu información se utiliza exclusivamente para:</p>
-                    <div class="highlight-box">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-circle-check"></i>
-                                <div>
-                                    <strong>Mejora de Servicios</strong>
-                                    <p>Proporcionar y mejorar nuestros servicios.</p>
+                <div class="kz-section-body">
+                    <p>Recopilamos únicamente la información necesaria para proporcionar y mejorar nuestros servicios:</p>
+                    
+                    <div class="kz-info-grid">
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">person</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check"></i>
-                                <div>
-                                    <strong>Personalización</strong>
-                                    <p>Personalizar tu experiencia según tus preferencias.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check"></i>
-                                <div>
-                                    <strong>Seguridad</strong>
-                                    <p>Garantizar la seguridad de la plataforma.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+                                <h3 class="kz-info-title">Información de Perfil</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Nombre de usuario, ID de Discord, avatar y configuraciones básicas de tu cuenta.
+                            </p>
+                        </div>
 
-            <section id="proteccion" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-user-lock"></i>
-                    <h2>Protección de Datos</h2>
-                </div>
-                <div class="section-content">
-                    <p>Implementamos medidas de seguridad robustas para proteger tu información:</p>
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <div>
-                                    <strong>Transmisión Segura</strong>
-                                    <p>Todos los datos se transmiten de forma segura utilizando protocolos de encriptación.</p>
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">chat</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-server"></i>
-                                <div>
-                                    <strong>Almacenamiento Seguro</strong>
-                                    <p>Servidores protegidos con sistemas de seguridad avanzados y respaldos regulares.</p>
+                                <h3 class="kz-info-title">Datos de Interacción</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Comandos utilizados, servidores donde está activo el bot y preferencias de uso.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">analytics</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-lock"></i>
-                                <div>
-                                    <strong>Acceso Restringido</strong>
-                                    <p>Solo personal autorizado tiene acceso a la información sensible.</p>
-                                </div>
-                            </li>
-                        </ul>
+                                <h3 class="kz-info-title">Datos Técnicos</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Información técnica como logs de errores para mejorar el rendimiento del bot.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section id="derechos" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-file-shield"></i>
-                    <h2>Tus Derechos</h2>
+            <!-- Uso -->
+            <section id="uso" class="kz-privacy-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">tune</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Uso de la Información</h2>
+                        <p class="kz-section-description">Cómo utilizamos tus datos</p>
+                    </div>
                 </div>
-                <div class="section-content">
-                    <div class="highlight-box">
-                        <p>Como usuario, tienes derecho a:</p>
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-eye"></i>
-                                <div>
-                                    <strong>Acceso</strong>
-                                    <p>Acceder a tus datos personales almacenados.</p>
+                <div class="kz-section-body">
+                    <p>Tu información se utiliza exclusivamente para los siguientes propósitos:</p>
+                    
+                    <div class="kz-highlight-box">
+                        <p><strong>Nunca vendemos ni compartimos tu información personal con terceros sin tu consentimiento explícito.</strong></p>
+                    </div>
+
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">star</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Mejora de Servicios</div>
+                                <p class="kz-list-description">Proporcionar, mantener y mejorar las funcionalidades del bot.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">palette</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Personalización</div>
+                                <p class="kz-list-description">Adaptar la experiencia según tus preferencias y configuraciones.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">security</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Seguridad</div>
+                                <p class="kz-list-description">Detectar y prevenir actividades fraudulentas o abusivas.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">support_agent</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Soporte</div>
+                                <p class="kz-list-description">Responder a tus consultas y proporcionar asistencia técnica.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Protección -->
+            <section id="proteccion" class="kz-privacy-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">admin_panel_settings</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Protección de Datos</h2>
+                        <p class="kz-section-description">Medidas de seguridad implementadas</p>
+                    </div>
+                </div>
+                <div class="kz-section-body">
+                    <p>Implementamos múltiples capas de seguridad para proteger tu información:</p>
+                    
+                    <div class="kz-info-grid">
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">https</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-pen-to-square"></i>
-                                <div>
-                                    <strong>Rectificación</strong>
-                                    <p>Solicitar correcciones o actualizaciones de tu información.</p>
+                                <h3 class="kz-info-title">Encriptación SSL/TLS</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Toda la comunicación está protegida con protocolos de encriptación modernos.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">cloud_done</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-trash"></i>
-                                <div>
-                                    <strong>Eliminación</strong>
-                                    <p>Solicitar la eliminación de tu información de nuestros sistemas.</p>
+                                <h3 class="kz-info-title">Servidores Seguros</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Infraestructura protegida con firewalls y sistemas de monitoreo 24/7.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">backup</span>
                                 </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-download"></i>
-                                <div>
-                                    <strong>Portabilidad</strong>
-                                    <p>Obtener una copia de tus datos en un formato utilizable.</p>
+                                <h3 class="kz-info-title">Respaldos Regulares</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Copias de seguridad automáticas para garantizar la integridad de los datos.
+                            </p>
+                        </div>
+
+                        <div class="kz-info-card">
+                            <div class="kz-info-header">
+                                <div class="kz-info-icon">
+                                    <span class="material-icons">vpn_key</span>
                                 </div>
-                            </li>
-                        </ul>
+                                <h3 class="kz-info-title">Acceso Controlado</h3>
+                            </div>
+                            <p class="kz-info-text">
+                                Solo personal autorizado tiene acceso limitado a datos sensibles.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section id="contacto" class="privacy-section">
-                <div class="section-header">
-                    <i class="fa-solid fa-at"></i>
-                    <h2>Contacto</h2>
+            <!-- Derechos -->
+            <section id="derechos" class="kz-privacy-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">gavel</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Tus Derechos</h2>
+                        <p class="kz-section-description">Control total sobre tu información</p>
+                    </div>
                 </div>
-                <div class="section-content">
-                    <p>Si tienes preguntas sobre nuestra política de privacidad o deseas ejercer tus derechos:</p>
-                    <div class="info-card">
-                        <ul class="info-list">
-                            <li>
-                                <i class="fa-solid fa-envelope"></i>
-                                <div>
-                                    <strong>Email</strong>
-                                    <p>soporte@kazutobot.xyz</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-headset"></i>
-                                <div>
-                                    <strong>Centro de Ayuda</strong>
-                                    <p>Visita nuestra <a href="/es/contacto" style="color: var(--primary);">página de contacto</a>.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fa-brands fa-discord"></i>
-                                <div>
-                                    <strong>Discord</strong>
-                                    <p>Únete a nuestro servidor de Discord para soporte en tiempo real.</p>
-                                </div>
-                            </li>
-                        </ul>
+                <div class="kz-section-body">
+                    <p>Como usuario, tienes los siguientes derechos sobre tus datos personales:</p>
+                    
+                    <ul class="kz-items-list">
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">visibility</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Derecho de Acceso</div>
+                                <p class="kz-list-description">Solicitar una copia de todos los datos que tenemos sobre ti.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">edit</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Derecho de Rectificación</div>
+                                <p class="kz-list-description">Corregir información incorrecta o desactualizada.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">delete_forever</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Derecho de Eliminación</div>
+                                <p class="kz-list-description">Solicitar la eliminación permanente de tus datos.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">file_download</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Derecho de Portabilidad</div>
+                                <p class="kz-list-description">Obtener tus datos en formato legible y transferible.</p>
+                            </div>
+                        </li>
+                        <li class="kz-list-item">
+                            <div class="kz-list-icon">
+                                <span class="material-icons">block</span>
+                            </div>
+                            <div class="kz-list-content">
+                                <div class="kz-list-title">Derecho de Oposición</div>
+                                <p class="kz-list-description">Oponerte al procesamiento de tus datos en ciertos casos.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="kz-highlight-box" style="margin-top: 2rem;">
+                        <p>Para ejercer cualquiera de estos derechos, contáctanos a través de los canales indicados en la sección de contacto.</p>
                     </div>
                 </div>
             </section>
-        </div>
-    </main>
+
+            <!-- Contacto -->
+            <section id="contacto" class="kz-privacy-section">
+                <div class="kz-section-header">
+                    <div class="kz-section-icon">
+                        <span class="material-icons">contact_support</span>
+                    </div>
+                    <div>
+                        <h2 class="kz-section-title">Contacto</h2>
+                        <p class="kz-section-description">¿Preguntas sobre privacidad?</p>
+                    </div>
+                </div>
+                <div class="kz-section-body">
+                    <p>Si tienes preguntas sobre esta política o deseas ejercer tus derechos, puedes contactarnos:</p>
+                    
+                    <div class="kz-contact-grid">
+                        <div class="kz-contact-card">
+                            <div class="kz-contact-icon">
+                                <span class="material-icons">email</span>
+                            </div>
+                            <h3 class="kz-contact-title">Email</h3>
+                            <p class="kz-contact-text">Envíanos un correo y te responderemos en 24-48 horas</p>
+                            <a href="mailto:soporte@kazutobot.xyz" class="kz-contact-link">soporte@kazutobot.xyz</a>
+                        </div>
+
+                        <div class="kz-contact-card">
+                            <div class="kz-contact-icon">
+                                <i class="fab fa-discord" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <h3 class="kz-contact-title">Discord</h3>
+                            <p class="kz-contact-text">Únete a nuestro servidor para soporte en tiempo real</p>
+                            <a href="https://discord.gg/Wyq8sB8qfy" target="_blank" class="kz-contact-link">Únete al servidor</a>
+                        </div>
+
+                        <div class="kz-contact-card">
+                            <div class="kz-contact-icon">
+                                <span class="material-icons">help_center</span>
+                            </div>
+                            <h3 class="kz-contact-title">Centro de Ayuda</h3>
+                            <p class="kz-contact-text">Encuentra respuestas a preguntas frecuentes</p>
+                            <a href="/es/contacto" class="kz-contact-link">Ir al centro de ayuda</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
 </div>
 
 <script>
-// Animación de scroll suave
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+// Navegación suave
+document.querySelectorAll('.kz-nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
         e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
         
-        // Actualizar clases activas
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.classList.remove('active');
-        });
-        this.classList.add('active');
-
-        // Scroll suave con easing
-        targetSection.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
+        // Remover active de todos
+        document.querySelectorAll('.kz-nav-link').forEach(l => l.classList.remove('kz-active'));
+        
+        // Agregar active al clickeado
+        this.classList.add('kz-active');
+        
+        // Scroll suave
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     });
 });
 
-// Observador de intersección para animar las secciones
+// Actualizar navegación en scroll
+const sections = document.querySelectorAll('.kz-privacy-section');
+const navLinks = document.querySelectorAll('.kz-nav-link');
+
 const observerOptions = {
     root: null,
-    rootMargin: '-20% 0px -20% 0px',
-    threshold: 0.1
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
 };
 
-// Observador para las secciones
-const sectionObserver = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
             const id = entry.target.getAttribute('id');
-            // Actualizar navegación
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-                if (item.getAttribute('href') === `#${id}`) {
-                    item.classList.add('active');
+            navLinks.forEach(link => {
+                link.classList.remove('kz-active');
+                if (link.getAttribute('href') === `#${id}`) {
+                    link.classList.add('kz-active');
                 }
             });
         }
     });
 }, observerOptions);
 
-// Observar todas las secciones
-document.querySelectorAll('.privacy-section').forEach((section) => {
-    sectionObserver.observe(section);
-});
+sections.forEach(section => observer.observe(section));
 
-// Animación de la barra de navegación
-let lastScroll = 0;
-const nav = document.querySelector('.privacy-navigation');
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > lastScroll && currentScroll > 100) {
-        nav.style.transform = 'translateY(-100%)';
-    } else {
-        nav.style.transform = 'translateY(0)';
-    }
-    
-    lastScroll = currentScroll;
-});
-
-// Efecto parallax para cards
-const handleParallax = () => {
-    document.querySelectorAll('.info-card, .highlight-box').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        
-        if (isVisible) {
-            const scrollPercent = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-            const moveAmount = scrollPercent * 15; // Ajusta este valor para cambiar la intensidad
-            card.style.transform = `translateY(-${moveAmount}px)`;
-        }
-    });
-};
-
-// Animación de entrada para los elementos de la lista
-const animateListItems = () => {
-    document.querySelectorAll('.info-list li').forEach((item, index) => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateX(-20px)';
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        item.style.opacity = '1';
-                        item.style.transform = 'translateX(0)';
-                        item.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
-                    }, index * 100); // Efecto cascada
-                    observer.unobserve(item);
-                }
-            });
-        }, { threshold: 0.2 });
-        
-        observer.observe(item);
-    });
-};
-
-// Añadir efecto de ripple a los botones
-const addRippleEffect = () => {
-    document.querySelectorAll('.nav-item').forEach(button => {
-        button.addEventListener('click', function(e) {
-            const rect = button.getBoundingClientRect();
-            const ripple = document.createElement('span');
-            
-            ripple.classList.add('ripple');
-            ripple.style.width = ripple.style.height = Math.max(button.offsetWidth, button.offsetHeight) + 'px';
-            ripple.style.left = (e.clientX - rect.left - ripple.offsetWidth / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - ripple.offsetHeight / 2) + 'px';
-            
-            button.appendChild(ripple);
-            
-            setTimeout(() => ripple.remove(), 600);
-        });
-    });
-};
-
-// Mejorar experiencia en móviles
-const handleMobileExperience = () => {
-    const isMobile = window.innerWidth <= 768;
-    const navList = document.querySelector('.nav-list');
-    
-    if (isMobile) {
-        if (!document.querySelector('.scroll-indicator')) {
-            const indicator = document.createElement('div');
-            indicator.classList.add('scroll-indicator');
-            indicator.textContent = '← Desliza →';
-            navList.parentNode.appendChild(indicator);
-        }
-    } else {
-        const indicator = document.querySelector('.scroll-indicator');
-        if (indicator) {
-            indicator.remove();
-        }
-    }
-};
-
-// Inicializar todo cuando se carga la página
-window.addEventListener('DOMContentLoaded', () => {
-    animateListItems();
-    addRippleEffect();
-    handleMobileExperience();
-    
-    // Iniciar animación de parallax en scroll
-    window.addEventListener('scroll', handleParallax);
-});
-
-// Actualizar en cambio de tamaño
-window.addEventListener('resize', handleMobileExperience);
-
-// Detectar tema oscuro/claro del sistema
-const detectTheme = () => {
-    const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.setAttribute('data-theme', prefersDarkMode ? 'dark' : 'light');
-};
-
-// Detectar tema al cargar
-detectTheme();
-
-// Precargar todas las secciones cuando se completa el desplazamiento
-window.addEventListener('scroll', () => {
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-    
-    if (scrollPosition >= documentHeight - 200) {
-        document.querySelectorAll('.privacy-section').forEach(section => {
-            section.classList.add('visible');
-        });
-    }
-});
+// Inicializar Material Icons
+if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+}
 </script>
 
 <%- include("partials/footer") %>

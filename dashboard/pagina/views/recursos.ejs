@@ -5,61 +5,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+/* ========================================
+   VARIABLES
+   ======================================== */
 :root {
-    /* Color System */
-    --resources-color-primary: #5865F2;
-    --resources-color-primary-light: #7289da;
-    --resources-color-primary-dark: #4752C4;
-    --resources-color-secondary: #57F287;
-    --resources-color-accent: #EB459E;
-    --resources-color-warning: #faa61a;
+    --kz-primary: #5865F2;
+    --kz-secondary: #57F287;
+    --kz-accent: #EB459E;
     
-    /* Backgrounds */
-    --resources-bg-primary: #0a0b0d;
-    --resources-bg-secondary: #16181d;
-    --resources-bg-tertiary: #1e2124;
-    --resources-bg-elevated: #232428;
-    --resources-bg-card: #1a1b1e;
+    --kz-bg: #0a0a0f;
+    --kz-surface: #1a1b26;
+    --kz-card: #24253a;
     
-    /* Text Colors */
-    --resources-text-primary: #ffffff;
-    --resources-text-secondary: #b9bbbe;
-    --resources-text-muted: #72767d;
+    --kz-text: #ffffff;
+    --kz-text-muted: #a0a0b0;
     
-    /* Borders & Effects */
-    --resources-border-color: rgba(255, 255, 255, 0.05);
-    --resources-divider: rgba(255, 255, 255, 0.08);
-    --resources-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-    --resources-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
-    --resources-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
-    --resources-shadow-glow: 0 0 40px rgba(88, 101, 242, 0.3);
+    --kz-border: rgba(88, 101, 242, 0.15);
+    --kz-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     
-    /* Transitions */
-    --resources-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --resources-transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --resources-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --kz-gradient: linear-gradient(135deg, #5865F2, #7289da);
+    --kz-gradient-alt: linear-gradient(135deg, #57F287, #5865F2);
     
-    /* Gradients */
-    --resources-gradient-primary: linear-gradient(135deg, var(--resources-color-primary), var(--resources-color-accent));
-    --resources-gradient-secondary: linear-gradient(135deg, var(--resources-color-secondary), var(--resources-color-primary));
+    --kz-transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 [data-theme="light"] {
-    --resources-bg-primary: #ffffff;
-    --resources-bg-secondary: #f6f6f7;
-    --resources-bg-tertiary: #ebedef;
-    --resources-bg-elevated: #ffffff;
-    --resources-bg-card: #ffffff;
-    --resources-text-primary: #060607;
-    --resources-text-secondary: #4e5058;
-    --resources-text-muted: #80848e;
-    --resources-border-color: rgba(0, 0, 0, 0.08);
-    --resources-divider: rgba(0, 0, 0, 0.1);
-    --resources-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --resources-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-    --resources-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --kz-bg: #ffffff;
+    --kz-surface: #f8f9fa;
+    --kz-card: #ffffff;
+    --kz-text: #1a1a1a;
+    --kz-text-muted: #666666;
+    --kz-border: rgba(88, 101, 242, 0.2);
 }
 
 * {
@@ -68,753 +45,615 @@
     box-sizing: border-box;
 }
 
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--resources-bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--resources-color-primary);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--resources-color-primary-dark);
-}
-
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--resources-bg-primary);
-    color: var(--resources-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+    background: var(--kz-bg);
+    color: var(--kz-text);
     line-height: 1.6;
-    overflow-x: hidden;
-    padding-top: 80px;
 }
 
 /* ========================================
-   ANIMATED BACKGROUND
+   WRAPPER
    ======================================== */
-.resources-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.resources-background__particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--resources-color-primary);
-    border-radius: 50%;
-    animation: resources-particleFloat 20s infinite linear;
-}
-
-@keyframes resources-particleFloat {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: 0.5;
-    }
-    90% {
-        opacity: 0.5;
-    }
-    100% {
-        transform: translateY(-100vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.resources-background__icon {
-    position: absolute;
-    font-size: 2.5rem;
-    color: rgba(88, 101, 242, 0.08);
-    animation: resources-float 20s infinite ease-in-out;
-    transition: all var(--resources-transition-base);
-}
-
-.resources-background__icon:hover {
-    color: var(--resources-color-primary);
-    transform: scale(1.3);
-}
-
-@keyframes resources-float {
-    0%, 100% { 
-        transform: translate(0, 0) rotate(0deg); 
-    }
-    25% { 
-        transform: translate(30px, -30px) rotate(90deg); 
-    }
-    50% { 
-        transform: translate(0, -60px) rotate(180deg); 
-    }
-    75% { 
-        transform: translate(-30px, -30px) rotate(270deg); 
-    }
-}
-
-/* ========================================
-   MAIN CONTENT
-   ======================================== */
-.resources-wrapper {
-    position: relative;
-    z-index: 1;
-    min-height: calc(100vh - 80px);
-    padding: 2rem;
-}
-
-.resources-container {
+.kz-audio-wrapper {
     max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    padding-top: 120px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+.kz-audio-hero {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.kz-audio-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    background: var(--kz-gradient);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.5rem;
+    box-shadow: var(--kz-shadow);
+    animation: kzFloat 3s ease-in-out infinite;
+}
+
+@keyframes kzFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.kz-audio-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    background: var(--kz-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.kz-audio-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--kz-text-muted);
+    max-width: 700px;
     margin: 0 auto;
 }
 
 /* ========================================
-   HERO SECTION
+   GRID DE PLATAFORMAS
    ======================================== */
-.resources-hero {
-    text-align: center;
-    margin-bottom: 4rem;
-    padding: 3rem 2rem;
-    background: radial-gradient(circle at center, rgba(88, 101, 242, 0.1), transparent 70%);
-    border-radius: 24px;
-    animation: resources-fadeInUp 0.8s ease-out;
-}
-
-@keyframes resources-fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.resources-hero__title {
-    font-size: 3.5rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    background: var(--resources-gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -1px;
-}
-
-.resources-hero__subtitle {
-    font-size: 1.125rem;
-    color: var(--resources-text-secondary);
-    max-width: 700px;
-    margin: 0 auto 2rem;
-    line-height: 1.8;
-}
-
-.resources-hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: rgba(88, 101, 242, 0.1);
-    border: 1px solid rgba(88, 101, 242, 0.2);
-    border-radius: 24px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--resources-color-primary);
-}
-
-/* ========================================
-   FILTER SECTION
-   ======================================== */
-.resources-filter {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    flex-wrap: wrap;
-    animation: resources-fadeInUp 0.8s ease-out 0.2s backwards;
-}
-
-.resources-filter__button {
-    padding: 0.75rem 1.5rem;
-    background: var(--resources-bg-card);
-    border: 2px solid var(--resources-border-color);
-    border-radius: 24px;
-    color: var(--resources-text-secondary);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--resources-transition-base);
-    text-transform: capitalize;
-}
-
-.resources-filter__button:hover {
-    background: var(--resources-bg-tertiary);
-    color: var(--resources-text-primary);
-    border-color: var(--resources-color-primary);
-}
-
-.resources-filter__button--active {
-    background: var(--resources-color-primary);
-    color: white;
-    border-color: var(--resources-color-primary);
-}
-
-/* ========================================
-   RESOURCES GRID
-   ======================================== */
-.resources-grid {
+.kz-platforms-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2rem;
     margin-bottom: 4rem;
 }
 
-.resources-card {
-    background: var(--resources-bg-card);
+.kz-platform-card {
+    background: var(--kz-surface);
     border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--resources-border-color);
-    transition: all var(--resources-transition-slow);
-    animation: resources-fadeInUp 0.6s ease-out backwards;
+    padding: 2rem;
+    border: 1px solid var(--kz-border);
+    transition: all var(--kz-transition);
     cursor: pointer;
-}
-
-.resources-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--resources-shadow-lg);
-    border-color: var(--resources-color-primary);
-}
-
-/* Card Header */
-.resources-card__header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 2rem;
-    background: var(--resources-bg-tertiary);
-    border-bottom: 1px solid var(--resources-border-color);
-    transition: all var(--resources-transition-base);
-}
-
-.resources-card:hover .resources-card__header {
-    background: rgba(88, 101, 242, 0.05);
-}
-
-.resources-card__icon-wrapper {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: var(--resources-bg-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all var(--resources-transition-base);
-    border: 2px solid var(--resources-border-color);
-}
-
-.resources-card:hover .resources-card__icon-wrapper {
-    transform: rotate(360deg) scale(1.1);
-    border-color: var(--resources-color-primary);
-    box-shadow: var(--resources-shadow-glow);
-}
-
-.resources-card__icon {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
-
-.resources-card__title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--resources-text-primary);
-    flex: 1;
-}
-
-.resources-card__toggle {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(88, 101, 242, 0.1);
-    color: var(--resources-color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--resources-transition-base);
-    flex-shrink: 0;
-}
-
-.resources-card--expanded .resources-card__toggle {
-    transform: rotate(180deg);
-}
-
-/* Card Content */
-.resources-card__content {
-    max-height: 0;
-    opacity: 0;
+    position: relative;
     overflow: hidden;
-    transition: all var(--resources-transition-slow);
-    padding: 0 2rem;
 }
 
-.resources-card--expanded .resources-card__content {
-    max-height: 300px;
-    opacity: 1;
-    padding: 2rem;
+.kz-platform-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--kz-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--kz-transition);
 }
 
-.resources-card__description {
-    color: var(--resources-text-secondary);
-    font-size: 1rem;
-    line-height: 1.7;
+.kz-platform-card:hover::before {
+    transform: scaleX(1);
+}
+
+.kz-platform-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--kz-shadow);
+    border-color: var(--kz-primary);
+}
+
+.kz-platform-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
     margin-bottom: 1.5rem;
 }
 
-.resources-card__link {
-    display: inline-flex;
+.kz-platform-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--kz-card);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid var(--kz-border);
+    flex-shrink: 0;
+}
+
+.kz-platform-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kz-platform-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.kz-platform-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--kz-primary);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.kz-platform-desc {
+    color: var(--kz-text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.kz-platform-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.kz-feature-item {
+    display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.875rem 1.75rem;
-    background: var(--resources-gradient-primary);
+    color: var(--kz-text-muted);
+    font-size: 0.95rem;
+}
+
+.kz-feature-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--kz-card);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kz-primary);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.kz-platform-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.875rem;
+    background: var(--kz-gradient);
     color: white;
     text-decoration: none;
     border-radius: 12px;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: all var(--resources-transition-base);
+    transition: all var(--kz-transition);
+}
+
+.kz-platform-link:hover {
+    transform: scale(1.02);
     box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
 }
 
-.resources-card__link:hover {
-    transform: translateX(5px);
-    box-shadow: 0 6px 16px rgba(88, 101, 242, 0.4);
-}
-
 /* ========================================
-   ADDITIONAL PLATFORMS
+   SECCIÓN EXTRAS
    ======================================== */
-.resources-additional {
-    background: var(--resources-bg-card);
-    border-radius: 24px;
+.kz-extras-section {
+    background: var(--kz-surface);
+    border-radius: 20px;
     padding: 3rem;
+    border: 1px solid var(--kz-border);
     text-align: center;
-    border: 1px solid var(--resources-border-color);
-    animation: resources-fadeInUp 0.8s ease-out 0.4s backwards;
 }
 
-.resources-additional__title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: var(--resources-text-primary);
+.kz-extras-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
 }
 
-.resources-additional__description {
-    font-size: 1.125rem;
-    color: var(--resources-text-secondary);
-    line-height: 1.8;
+.kz-extras-desc {
+    color: var(--kz-text-muted);
     margin-bottom: 2rem;
+    font-size: 1.1rem;
 }
 
-.resources-additional__tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+.kz-extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 1rem;
 }
 
-.resources-additional__tag {
-    padding: 0.625rem 1.25rem;
-    background: var(--resources-gradient-secondary);
+.kz-extra-tag {
+    padding: 0.875rem 1rem;
+    background: var(--kz-gradient-alt);
     color: white;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    border-radius: 14px;
     font-weight: 600;
-    transition: all var(--resources-transition-base);
-    animation: resources-fadeInUp 0.5s ease-out backwards;
+    font-size: 0.95rem;
+    transition: all var(--kz-transition);
 }
 
-.resources-additional__tag:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--resources-shadow-md);
+.kz-extra-tag:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--kz-shadow);
 }
 
 /* ========================================
-   RESPONSIVE DESIGN
+   RESPONSIVE
    ======================================== */
 @media (max-width: 1024px) {
-    .resources-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    .kz-platforms-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 1.5rem;
     }
 }
 
 @media (max-width: 768px) {
-    body {
-        padding-top: 60px;
+    .kz-audio-wrapper {
+        padding: 1.5rem;
+        padding-top: 100px;
     }
-    
-    .resources-wrapper {
-        padding: 1rem;
+
+    .kz-audio-hero {
+        margin-bottom: 3rem;
     }
-    
-    .resources-hero {
-        padding: 2rem 1rem;
-        margin-bottom: 2rem;
+
+    .kz-audio-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
     }
-    
-    .resources-hero__title {
-        font-size: 2.5rem;
-    }
-    
-    .resources-hero__subtitle {
-        font-size: 1rem;
-    }
-    
-    .resources-filter {
-        gap: 0.75rem;
-        margin-bottom: 2rem;
-    }
-    
-    .resources-filter__button {
-        padding: 0.625rem 1.25rem;
-        font-size: 0.875rem;
-    }
-    
-    .resources-grid {
+
+    .kz-platforms-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
+        margin-bottom: 3rem;
     }
-    
-    .resources-card__header {
+
+    .kz-platform-card {
         padding: 1.5rem;
     }
-    
-    .resources-card__icon-wrapper {
-        width: 50px;
-        height: 50px;
+
+    .kz-extras-section {
+        padding: 2rem;
     }
-    
-    .resources-card__icon {
-        width: 32px;
-        height: 32px;
-    }
-    
-    .resources-card__title {
-        font-size: 1.25rem;
-    }
-    
-    .resources-additional {
-        padding: 2rem 1.5rem;
-    }
-    
-    .resources-additional__title {
-        font-size: 1.5rem;
-    }
-    
-    .resources-additional__description {
-        font-size: 1rem;
+
+    .kz-extras-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.875rem;
     }
 }
 
 @media (max-width: 480px) {
-    .resources-hero__title {
-        font-size: 2rem;
+    .kz-audio-wrapper {
+        padding: 1rem;
+        padding-top: 90px;
     }
-    
-    .resources-hero__subtitle {
-        font-size: 0.95rem;
+
+    .kz-audio-hero {
+        margin-bottom: 2rem;
     }
-    
-    .resources-card__header {
-        flex-direction: column;
-        text-align: center;
+
+    .kz-audio-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
     }
-    
-    .resources-card__toggle {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
+
+    .kz-platform-card {
+        padding: 1.25rem;
     }
-    
-    .resources-additional__tags {
+
+    .kz-platform-header {
+        gap: 1rem;
+    }
+
+    .kz-platform-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .kz-platform-info h3 {
+        font-size: 1.25rem;
+    }
+
+    .kz-platform-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+    }
+
+    .kz-extras-section {
+        padding: 1.5rem;
+    }
+
+    .kz-extras-title {
+        font-size: 1.5rem;
+    }
+
+    .kz-extras-desc {
+        font-size: 1rem;
+    }
+
+    .kz-extras-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
     }
-    
-    .resources-additional__tag {
-        padding: 0.5rem 1rem;
-        font-size: 0.85rem;
+
+    .kz-extra-tag {
+        padding: 0.75rem;
+        font-size: 0.875rem;
     }
 }
-
-/* ========================================
-   ANIMATION DELAYS
-   ======================================== */
-.resources-card:nth-child(1) { animation-delay: 0.1s; }
-.resources-card:nth-child(2) { animation-delay: 0.2s; }
-.resources-card:nth-child(3) { animation-delay: 0.3s; }
-.resources-card:nth-child(4) { animation-delay: 0.4s; }
-.resources-card:nth-child(5) { animation-delay: 0.5s; }
-.resources-card:nth-child(6) { animation-delay: 0.6s; }
-
-.resources-additional__tag:nth-child(1) { animation-delay: 0.1s; }
-.resources-additional__tag:nth-child(2) { animation-delay: 0.15s; }
-.resources-additional__tag:nth-child(3) { animation-delay: 0.2s; }
-.resources-additional__tag:nth-child(4) { animation-delay: 0.25s; }
-.resources-additional__tag:nth-child(5) { animation-delay: 0.3s; }
-.resources-additional__tag:nth-child(6) { animation-delay: 0.35s; }
-.resources-additional__tag:nth-child(7) { animation-delay: 0.4s; }
-.resources-additional__tag:nth-child(8) { animation-delay: 0.45s; }
-.resources-additional__tag:nth-child(9) { animation-delay: 0.5s; }
-.resources-additional__tag:nth-child(10) { animation-delay: 0.55s; }
     </style>
 </head>
 
 <body>
-    <!-- Animated Background -->
-    <div class="resources-background" id="resourcesBackground">
-        <% ['spotify', 'soundcloud', 'youtube', 'twitch'].forEach((platform) => { %>
-            <% for(let i = 0; i < 3; i++) { %>
-                <i class="fab fa-<%= platform %> resources-background__icon"
-                   style="top: <%= Math.random() * 100 %>%; 
-                          left: <%= Math.random() * 100 %>%; 
-                          animation-delay: <%= Math.random() * 5 %>s;
-                          font-size: <%= 1.5 + Math.random() * 2 %>rem;"></i>
-            <% } %>
-        <% }) %>
-    </div>
+    <div class="kz-audio-wrapper">
+        <!-- Hero -->
+        <header class="kz-audio-hero">
+            <div class="kz-audio-icon">
+                <span class="material-icons">audiotrack</span>
+            </div>
+            <h1 class="kz-audio-title">Recursos de Audio</h1>
+            <p class="kz-audio-subtitle">
+                Kazuto Bot utiliza múltiples plataformas de streaming para ofrecerte la mejor experiencia musical
+            </p>
+        </header>
 
-    <!-- Main Content -->
-    <div class="resources-wrapper">
-        <div class="resources-container">
-            <!-- Hero Section -->
-            <section class="resources-hero">
-                <h1 class="resources-hero__title">Recursos de Audio</h1>
-                <p class="resources-hero__subtitle">
-                    Kazuto Bot utiliza múltiples plataformas de streaming para ofrecerte la mejor experiencia musical.<br>
-                    Explora todas las fuentes compatibles y descubre nuevas formas de disfrutar tu música favorita.
-                </p>
-                <div class="resources-hero__badge">
-                    <i class="fab fa-spotify"></i>
-                    Motor principal: Spotify
+        <!-- Grid de Plataformas -->
+        <div class="kz-platforms-grid">
+            <!-- Spotify -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://i.imgur.com/qvdqtsc.png" alt="Spotify">
+                    </div>
+                    <div class="kz-platform-info">
+                        <h3>Spotify</h3>
+                        <span class="kz-platform-badge">Principal</span>
+                    </div>
                 </div>
-            </section>
-
-            <!-- Filter Buttons -->
-            <div class="resources-filter">
-                <button class="resources-filter__button resources-filter__button--active" data-filter="all">
-                    Todas las Plataformas
-                </button>
-                <button class="resources-filter__button" data-filter="music">
-                    Música
-                </button>
-                <button class="resources-filter__button" data-filter="streaming">
-                    Streaming
-                </button>
-                <button class="resources-filter__button" data-filter="other">
-                    Otras
-                </button>
+                <p class="kz-platform-desc">
+                    Motor principal de búsqueda. Rápido, confiable y con millones de canciones disponibles.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">speed</span>
+                        </div>
+                        <span>Búsqueda ultra rápida</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">library_music</span>
+                        </div>
+                        <span>Catálogo extenso</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">high_quality</span>
+                        </div>
+                        <span>Alta calidad de audio</span>
+                    </div>
+                </div>
+                <a href="https://spotify.com" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar Spotify
+                </a>
             </div>
 
-            <!-- Resources Grid -->
-            <div class="resources-grid" id="resourcesGrid">
-                <% const resources = [
-                    { name: "Spotify", description: "El principal motor de búsqueda de música. Rápido, confiable y con millones de canciones disponibles.", icon: "https://i.imgur.com/qvdqtsc.png", link: "https://spotify.com", category: "music" },
-                    { name: "SoundCloud", description: "Compatible con miles de pistas y artistas independientes. Perfecto para descubrir música emergente.", icon: "https://d21buns5ku92am.cloudfront.net/26628/documents/54546-1717072325-sc-logo-cloud-black-7412d7.svg", link: "https://soundcloud.com", category: "music" },
-                    { name: "Deezer", description: "Acceso a una biblioteca inmensa y bien organizada con música de todo el mundo.", icon: "https://i.imgur.com/urzbuIq.png", link: "https://www.deezer.com", category: "music" },
-                    { name: "Bandcamp", description: "Ideal para artistas independientes y nichos musicales. Soporte directo a los creadores.", icon: "https://i.imgur.com/VZFUn4w.png", link: "https://bandcamp.com", category: "music" },
-                    { name: "Twitch", description: "Reproducción de streams y clips populares. Perfecto para contenido en vivo y VODs.", icon: "https://i.imgur.com/qUAhC54.png", link: "https://www.twitch.tv", category: "streaming" },
-                    { name: "TikTok", description: "Soporte para videos cortos y populares. Próximamente con más funciones integradas.", icon: "https://i.imgur.com/4wrZzDT.png", link: "https://www.tiktok.com", category: "streaming" },
-                ]; %>
-
-                <% resources.forEach((resource, index) => { %>
-                    <div class="resources-card" data-category="<%= resource.category %>">
-                        <div class="resources-card__header">
-                            <div class="resources-card__icon-wrapper">
-                                <img src="<%= resource.icon %>" alt="<%= resource.name %>" class="resources-card__icon" loading="lazy">
-                            </div>
-                            <h2 class="resources-card__title"><%= resource.name %></h2>
-                            <div class="resources-card__toggle">
-                                <i class="fas fa-chevron-down"></i>
-                            </div>
-                        </div>
-                        <div class="resources-card__content">
-                            <p class="resources-card__description">
-                                <%= resource.description %>
-                            </p>
-                            <a href="<%= resource.link %>" target="_blank" rel="noopener noreferrer" class="resources-card__link">
-                                <i class="fas fa-external-link-alt"></i>
-                                Visitar <%= resource.name %>
-                            </a>
-                        </div>
+            <!-- SoundCloud -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://d21buns5ku92am.cloudfront.net/26628/documents/54546-1717072325-sc-logo-cloud-black-7412d7.svg" alt="SoundCloud">
                     </div>
+                    <div class="kz-platform-info">
+                        <h3>SoundCloud</h3>
+                        <span class="kz-platform-badge">Indie</span>
+                    </div>
+                </div>
+                <p class="kz-platform-desc">
+                    Perfecto para descubrir música emergente y artistas independientes únicos.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">people</span>
+                        </div>
+                        <span>Artistas independientes</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">graphic_eq</span>
+                        </div>
+                        <span>Remixes exclusivos</span>
+                    </div>
+                </div>
+                <a href="https://soundcloud.com" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar SoundCloud
+                </a>
+            </div>
+
+            <!-- Deezer -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://i.imgur.com/urzbuIq.png" alt="Deezer">
+                    </div>
+                    <div class="kz-platform-info">
+                        <h3>Deezer</h3>
+                        <span class="kz-platform-badge">Global</span>
+                    </div>
+                </div>
+                <p class="kz-platform-desc">
+                    Biblioteca inmensa y bien organizada con música de todo el mundo.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">public</span>
+                        </div>
+                        <span>Música internacional</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">collections</span>
+                        </div>
+                        <span>Playlists curadas</span>
+                    </div>
+                </div>
+                <a href="https://www.deezer.com" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar Deezer
+                </a>
+            </div>
+
+            <!-- Bandcamp -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://i.imgur.com/VZFUn4w.png" alt="Bandcamp">
+                    </div>
+                    <div class="kz-platform-info">
+                        <h3>Bandcamp</h3>
+                        <span class="kz-platform-badge">Directo</span>
+                    </div>
+                </div>
+                <p class="kz-platform-desc">
+                    Ideal para nichos musicales y apoyo directo a los creadores.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">volunteer_activism</span>
+                        </div>
+                        <span>Apoyo a artistas</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">album</span>
+                        </div>
+                        <span>Música underground</span>
+                    </div>
+                </div>
+                <a href="https://bandcamp.com" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar Bandcamp
+                </a>
+            </div>
+
+            <!-- Twitch -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://i.imgur.com/qUAhC54.png" alt="Twitch">
+                    </div>
+                    <div class="kz-platform-info">
+                        <h3>Twitch</h3>
+                        <span class="kz-platform-badge">Live</span>
+                    </div>
+                </div>
+                <p class="kz-platform-desc">
+                    Reproducción de streams y clips. Perfecto para contenido en vivo.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">live_tv</span>
+                        </div>
+                        <span>Streams en vivo</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">video_library</span>
+                        </div>
+                        <span>Clips y VODs</span>
+                    </div>
+                </div>
+                <a href="https://www.twitch.tv" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar Twitch
+                </a>
+            </div>
+
+            <!-- TikTok -->
+            <div class="kz-platform-card">
+                <div class="kz-platform-header">
+                    <div class="kz-platform-logo">
+                        <img src="https://i.imgur.com/4wrZzDT.png" alt="TikTok">
+                    </div>
+                    <div class="kz-platform-info">
+                        <h3>TikTok</h3>
+                        <span class="kz-platform-badge">Trending</span>
+                    </div>
+                </div>
+                <p class="kz-platform-desc">
+                    Videos virales y música trending. Próximamente con más funciones.
+                </p>
+                <div class="kz-platform-features">
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">trending_up</span>
+                        </div>
+                        <span>Música viral</span>
+                    </div>
+                    <div class="kz-feature-item">
+                        <div class="kz-feature-icon">
+                            <span class="material-icons">update</span>
+                        </div>
+                        <span>Próximamente</span>
+                    </div>
+                </div>
+                <a href="https://www.tiktok.com" target="_blank" class="kz-platform-link">
+                    <span class="material-icons">open_in_new</span>
+                    Visitar TikTok
+                </a>
+            </div>
+        </div>
+
+        <!-- Extras -->
+        <section class="kz-extras-section">
+            <h2 class="kz-extras-title">Plataformas Adicionales</h2>
+            <p class="kz-extras-desc">
+                Kazuto Bot también soporta estas plataformas adicionales
+            </p>
+            <div class="kz-extras-grid">
+                <% const extras = [
+                    "Vimeo", "Radios", "Nico", "Yandex", "Flowery TTS",
+                    "VK Music", "Getyarn", "Clypit", "Reddit", "Ocremix",
+                    "Mixcloud", "Soundgasm", "Pixeldrain"
+                ]; %>
+                <% extras.forEach(platform => { %>
+                    <div class="kz-extra-tag"><%= platform %></div>
                 <% }); %>
             </div>
-
-            <!-- Additional Platforms -->
-            <section class="resources-additional">
-                <h2 class="resources-additional__title">Plataformas Adicionales</h2>
-                <p class="resources-additional__description">
-                    Kazuto Bot también soporta estas plataformas para brindarte aún más opciones:
-                </p>
-                <div class="resources-additional__tags">
-                    <% const additionalPlatforms = [
-                        "Vimeo", "Radios", "Nico", "Yandex", "Flowery TTS",
-                        "VK Music", "Getyarn", "Clypit", "Reddit", "Ocremix",
-                        "Mixcloud", "Soundgasm", "Pixeldrain"
-                    ]; %>
-                    <% additionalPlatforms.forEach((platform) => { %>
-                        <span class="resources-additional__tag"><%= platform %></span>
-                    <% }); %>
-                </div>
-            </section>
-        </div>
+        </section>
     </div>
 
     <script>
-        // ========================================
-        // INITIALIZE PARTICLES
-        // ========================================
-        function initResourcesParticles() {
-            const background = document.getElementById('resourcesBackground');
-            if (!background) return;
-
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'resources-background__particle';
-                particle.style.left = `${Math.random() * 100}%`;
-                particle.style.top = `${Math.random() * 100}%`;
-                particle.style.animationDelay = `${Math.random() * 20}s`;
-                particle.style.opacity = Math.random() * 0.5 + 0.2;
-                background.appendChild(particle);
-            }
-        }
-
-        // ========================================
-        // ACCORDION FUNCTIONALITY
-        // ========================================
-        function initAccordions() {
-            const cards = document.querySelectorAll('.resources-card');
-            
-            cards.forEach(card => {
-                const header = card.querySelector('.resources-card__header');
-                
-                header.addEventListener('click', () => {
-                    const isExpanded = card.classList.contains('resources-card--expanded');
-                    
-                    // Close all cards
-                    cards.forEach(c => c.classList.remove('resources-card--expanded'));
-                    
-                    // Toggle current card
-                    if (!isExpanded) {
-                        card.classList.add('resources-card--expanded');
-                    }
-                });
+        document.querySelectorAll('.kz-platform-logo img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.src = 'https://ui-avatars.com/api/?name=' + 
+                           encodeURIComponent(this.alt) + 
+                           '&size=60&background=5865F2&color=fff&bold=true';
             });
-        }
-
-        // ========================================
-        // FILTER FUNCTIONALITY
-        // ========================================
-        function initFilters() {
-            const filterButtons = document.querySelectorAll('.resources-filter__button');
-            const cards = document.querySelectorAll('.resources-card');
-            
-            filterButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const filter = button.dataset.filter;
-                    
-                    // Update active button
-                    filterButtons.forEach(btn => btn.classList.remove('resources-filter__button--active'));
-                    button.classList.add('resources-filter__button--active');
-                    
-                    // Filter cards
-                    cards.forEach(card => {
-                        const category = card.dataset.category;
-                        
-                        if (filter === 'all' || category === filter) {
-                            card.style.display = 'block';
-                            card.style.animation = 'resources-fadeInUp 0.5s ease-out forwards';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        }
-
-        // ========================================
-        // IMAGE ERROR HANDLING
-        // ========================================
-        function handleImageErrors() {
-            document.querySelectorAll('.resources-card__icon').forEach(img => {
-                img.addEventListener('error', function() {
-                    this.src = 'https://ui-avatars.com/api/?name=' + 
-                               encodeURIComponent(this.alt) + 
-                               '&size=80&background=5865F2&color=fff&bold=true';
-                });
-            });
-        }
-
-        // ========================================
-        // PARALLAX EFFECT
-        // ========================================
-        function initParallax() {
-            let ticking = false;
-            
-            window.addEventListener('scroll', function() {
-                if (!ticking) {
-                    window.requestAnimationFrame(function() {
-                        const scrolled = window.pageYOffset;
-                        const hero = document.querySelector('.resources-hero');
-                        
-                        if (hero && scrolled < 500) {
-                            hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-                            hero.style.opacity = 1 - (scrolled / 700);
-                        }
-                        
-                        ticking = false;
-                    });
-                    
-                    ticking = true;
-                }
-            });
-        }
-
-        // ========================================
-        // INITIALIZE ALL
-        // ========================================
-        document.addEventListener('DOMContentLoaded', function() {
-            initResourcesParticles();
-            initAccordions();
-            initFilters();
-            handleImageErrors();
-            initParallax();
-            
-            console.log('%c🎵 Kazuto Bot - Audio Resources', 'color: #5865F2; font-size: 16px; font-weight: bold;');
-            console.log('%cResources page loaded successfully!', 'color: #57F287; font-size: 12px;');
-        });
-
-        // ========================================
-        // KEYBOARD SHORTCUTS
-        // ========================================
-        document.addEventListener('keydown', (e) => {
-            // Press Escape to close all accordions
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.resources-card--expanded')
-                    .forEach(card => card.classList.remove('resources-card--expanded'));
-            }
         });
     </script>
 </body>

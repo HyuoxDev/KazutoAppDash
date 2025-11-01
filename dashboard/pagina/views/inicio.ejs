@@ -108,6 +108,102 @@
         </div>
     </section>
 
+    <!-- Leaderboards Section -->
+    <section class="leaderboards" id="leaderboards">
+        <h2 class="section-title">🏆 Clasificación Global</h2>
+        
+        <div class="leaderboard-tabs">
+            <button class="tab-button active" data-tab="levels">
+                <i class="fas fa-chart-line"></i>
+                <span>Top Niveles</span>
+            </button>
+            <button class="tab-button" data-tab="reputation">
+                <i class="fas fa-star"></i>
+                <span>Top Reputación</span>
+            </button>
+        </div>
+
+        <div class="leaderboard-container">
+            <!-- Podio (Top 3) -->
+            <div class="podium-section">
+                <h3 class="podium-title">Podio</h3>
+                <div class="podium">
+ <!-- 2nd Place -->
+<div class="podium-place second" data-rank="2">
+    <div class="podium-avatar-wrapper">
+        <img src="" alt="User 2" class="podium-avatar loading-skeleton">
+        <div class="podium-medal">
+            <i class="fas fa-medal"></i>
+        </div>
+    </div>
+    <div class="podium-info">
+        <div class="podium-rank">#2</div>
+        <div class="podium-username loading-skeleton-text">Cargando...</div>
+        <div class="podium-stat loading-skeleton-text">-</div>
+    </div>
+    <div class="podium-pedestal">
+        <div class="pedestal-top"></div>
+        <div class="pedestal-body"></div>
+    </div>
+</div>
+
+<!-- 1st Place -->
+<div class="podium-place first" data-rank="1">
+    <div class="podium-crown">
+        <i class="fas fa-crown"></i>
+    </div>
+    <div class="podium-avatar-wrapper">
+        <img src="" alt="User 1" class="podium-avatar loading-skeleton">
+        <div class="podium-medal">
+            <i class="fas fa-trophy"></i>
+        </div>
+    </div>
+    <div class="podium-info">
+        <div class="podium-rank">#1</div>
+        <div class="podium-username loading-skeleton-text">Cargando...</div>
+        <div class="podium-stat loading-skeleton-text">-</div>
+    </div>
+    <div class="podium-pedestal">
+        <div class="pedestal-top"></div>
+        <div class="pedestal-body"></div>
+    </div>
+</div>
+
+<!-- 3rd Place -->
+<div class="podium-place third" data-rank="3">
+    <div class="podium-avatar-wrapper">
+        <img src="" alt="User 3" class="podium-avatar loading-skeleton">
+        <div class="podium-medal">
+            <i class="fas fa-medal"></i>
+        </div>
+    </div>
+    <div class="podium-info">
+        <div class="podium-rank">#3</div>
+        <div class="podium-username loading-skeleton-text">Cargando...</div>
+        <div class="podium-stat loading-skeleton-text">-</div>
+    </div>
+    <div class="podium-pedestal">
+        <div class="pedestal-top"></div>
+        <div class="pedestal-body"></div>
+    </div>
+</div>
+
+                </div>
+            </div>
+
+            <!-- Ranking List (4-10) -->
+            <div class="ranking-section">
+                <h3 class="ranking-title">Ranking Completo</h3>
+                <div class="ranking-list">
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando clasificación...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Commands Section -->
     <section class="commands" id="commands">
         <h2 class="section-title"><%= translations.home.popularcommands %></h2>
@@ -268,15 +364,222 @@
             });
         });
 
-        // Efecto de cursor personalizado (opcional)
-        const cursor = document.createElement('div');
-        cursor.className = 'custom-cursor';
-        document.body.appendChild(cursor);
+        // === LEADERBOARDS FUNCTIONALITY ===
+        let currentMode = 'levels';
+        let cachedData = {
+            levels: null,
+            reputation: null
+        };
 
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
+        // Inicializar leaderboards
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLeaderboard('levels');
+            
+            // Event listeners para tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const tab = button.dataset.tab;
+                    if (tab === currentMode) return;
+                    
+                    // Actualizar tabs
+                    document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    currentMode = tab;
+                    loadLeaderboard(tab);
+                });
+            });
         });
+
+        async function loadLeaderboard(mode) {
+            try {
+                // Si ya tenemos los datos en cache, usarlos
+                if (cachedData[mode]) {
+                    renderLeaderboard(cachedData[mode], mode);
+                    return;
+                }
+
+                // Mostrar loading
+                showLoading();
+
+                // Fetch data
+                const response = await fetch(`/api/leaderboard/${mode}`);
+                const result = await response.json();
+
+                if (!result.success) {
+                    showError('Error al cargar los datos');
+                    return;
+                }
+
+                // Obtener información de usuarios
+                const usersData = await Promise.all(
+                    result.data.map(async (user) => {
+                        const userInfo = await fetchUserInfo(user.userId);
+                        return {
+                            ...user,
+                            username: userInfo.username,
+                            avatar: userInfo.avatar
+                        };
+                    })
+                );
+
+                // Guardar en cache
+                cachedData[mode] = usersData;
+
+                // Render
+                renderLeaderboard(usersData, mode);
+
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                showError('Error de conexión');
+            }
+        }
+
+        async function fetchUserInfo(userId) {
+            try {
+                const response = await fetch(`/api/user/${userId}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    return result.data;
+                }
+                return {
+                    username: 'Usuario Desconocido',
+                    avatar: '/files/kazutoicon.png'
+                };
+            } catch (error) {
+                return {
+                    username: 'Usuario Desconocido',
+                    avatar: '/files/kazutoicon.png'
+                };
+            }
+        }
+
+        function renderLeaderboard(data, mode) {
+            // Render podio (top 3)
+            renderPodium(data.slice(0, 3), mode);
+            
+            // Render ranking list (4-10)
+            renderRankingList(data.slice(3, 10), mode);
+        }
+
+// Obtener el idioma actual de la URL
+const currentLang = window.location.pathname.split('/')[1] || 'es';
+
+function renderPodium(topThree, mode) {
+    topThree.forEach((user, index) => {
+        const rank = index + 1;
+        const place = document.querySelector(`.podium-place[data-rank="${rank}"]`);
+        if (!place) return;
+
+        const avatar = place.querySelector('.podium-avatar');
+        const username = place.querySelector('.podium-username');
+        const stat = place.querySelector('.podium-stat');
+
+        avatar.src = user.avatar;
+        avatar.classList.remove('loading-skeleton');
+
+        username.textContent = user.username.length > 12 
+            ? user.username.slice(0, 12) + '...' 
+            : user.username;
+        username.classList.remove('loading-skeleton-text');
+
+        const statValue = mode === 'levels' 
+            ? `Nivel ${user.level}`
+            : `+${user.reputation || 0}`;
+        stat.textContent = statValue;
+        stat.classList.remove('loading-skeleton-text');
+
+        // Agregar onclick para redirigir al perfil
+        place.style.cursor = 'pointer';
+        place.onclick = () => {
+            window.location.href = `/${currentLang}/profile/${user.userId}`;
+        };
+
+        // Agregar efecto hover
+        place.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.05)';
+        });
+        
+        place.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+        });
+    });
+}
+
+function renderRankingList(users, mode) {
+    const rankingList = document.querySelector('.ranking-list');
+    rankingList.innerHTML = '';
+
+    if (users.length === 0) {
+        rankingList.innerHTML = `
+            <div class="loading-message">
+                <i class="fas fa-inbox"></i>
+                <p>No hay más usuarios en el ranking</p>
+            </div>
+        `;
+        return;
+    }
+
+    users.forEach((user, index) => {
+        const rank = index + 4;
+        const statValue = mode === 'levels'
+            ? `<i class="fas fa-chart-line"></i> Nivel ${user.level} • ${user.xp} XP`
+            : `<i class="fas fa-star"></i> ${user.reputation >= 0 ? '+' : ''}${user.reputation || 0} puntos`;
+
+        const item = document.createElement('div');
+        item.className = 'ranking-item';
+        item.style.cursor = 'pointer';
+        
+        item.innerHTML = `
+            <div class="ranking-rank">${rank}</div>
+            <img src="${user.avatar}" alt="${user.username}" class="ranking-avatar" loading="lazy">
+            <div class="ranking-info">
+                <div class="ranking-username">${user.username}</div>
+                <div class="ranking-stat">${statValue}</div>
+            </div>
+        `;
+        
+        // Agregar onclick para redirigir al perfil
+        item.onclick = () => {
+            window.location.href = `/${currentLang}/profile/${user.userId}`;
+        };
+        
+        rankingList.appendChild(item);
+    });
+}
+
+
+        function showLoading() {
+            // Reset podio
+            document.querySelectorAll('.podium-avatar').forEach(el => {
+                el.src = '';
+                el.classList.add('loading-skeleton');
+            });
+            document.querySelectorAll('.podium-username, .podium-stat').forEach(el => {
+                el.textContent = 'Cargando...';
+                el.classList.add('loading-skeleton-text');
+            });
+
+            // Reset ranking list
+            const rankingList = document.querySelector('.ranking-list');
+            rankingList.innerHTML = `
+                <div class="loading-message">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando clasificación...</p>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            const rankingList = document.querySelector('.ranking-list');
+            rankingList.innerHTML = `
+                <div class="loading-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
     </script>
 </body>
 <%- include("partials/footer") %>
